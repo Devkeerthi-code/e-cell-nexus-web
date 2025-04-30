@@ -20,7 +20,7 @@ const Navbar = () => {
   return (
     <header className="fixed top-0 left-0 right-0 z-50">
       <div className="bg-black/90 backdrop-blur-sm">
-        <nav className="container flex items-center justify-between py-8">
+        <nav className="container flex items-center justify-between py-6">
           <div className="flex items-center gap-4">
             <NavLink to="/" className="flex items-center">
               <img 

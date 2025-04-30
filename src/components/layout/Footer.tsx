@@ -16,11 +16,13 @@ const Footer = () => {
                 alt="E-Cell Logo" 
                 className="h-14 w-14" 
               />
-              <h3 className="text-xl font-montserrat font-bold">E-CELL</h3>
+              <div className="flex flex-col">
+                <h3 className="text-xl font-poppins font-medium">E-CELL</h3>
+                <p className="text-gray-400 font-poppins font-light text-sm">
+                  Kindle. Create. Incubate.
+                </p>
+              </div>
             </div>
-            <p className="text-gray-400 mb-6 font-poppins font-light">
-              Kindle. Create. Incubate.
-            </p>
             <div className="flex gap-4">
               <a href="https://www.instagram.com/ecell_rvce/?hl=en" target="_blank" rel="noopener noreferrer" className="social-icon hover:scale-105 transition-transform">
                 <Instagram className="w-5 h-5 text-white" />
@@ -32,19 +34,19 @@ const Footer = () => {
           </div>
           
           <div>
-            <h4 className="text-lg font-bold mb-6">Quick Links</h4>
+            <h4 className="text-lg font-poppins font-medium mb-6">Quick Links</h4>
             <ul className="space-y-3">
-              <li><NavLink to="/" className="text-gray-400 hover:text-white transition">Home</NavLink></li>
-              <li><NavLink to="/about" className="text-gray-400 hover:text-white transition">About Us</NavLink></li>
-              <li><NavLink to="/initiatives" className="text-gray-400 hover:text-white transition">Initiatives</NavLink></li>
-              <li><NavLink to="/team" className="text-gray-400 hover:text-white transition">Team</NavLink></li>
-              <li><NavLink to="/collaborations" className="text-gray-400 hover:text-white transition">Collaborations</NavLink></li>
-              <li><NavLink to="/contact" className="text-gray-400 hover:text-white transition">Contact</NavLink></li>
+              <li><NavLink to="/" className="text-gray-400 hover:text-white transition font-poppins font-light">Home</NavLink></li>
+              <li><NavLink to="/about" className="text-gray-400 hover:text-white transition font-poppins font-light">About Us</NavLink></li>
+              <li><NavLink to="/initiatives" className="text-gray-400 hover:text-white transition font-poppins font-light">Initiatives</NavLink></li>
+              <li><NavLink to="/team" className="text-gray-400 hover:text-white transition font-poppins font-light">Team</NavLink></li>
+              <li><NavLink to="/collaborations" className="text-gray-400 hover:text-white transition font-poppins font-light">Collaborations</NavLink></li>
+              <li><NavLink to="/contact" className="text-gray-400 hover:text-white transition font-poppins font-light">Contact</NavLink></li>
             </ul>
           </div>
           
           <div>
-            <h4 className="text-lg font-bold mb-6">Contact Us</h4>
+            <h4 className="text-lg font-poppins font-medium mb-6">Contact Us</h4>
             <div className="space-y-4">
               <div className="flex items-center gap-3">
                 <Mail size={18} className="text-ecell-blue flex-shrink-0" />
