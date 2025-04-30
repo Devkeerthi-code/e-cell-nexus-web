@@ -1,0 +1,107 @@
+
+import React from 'react';
+
+const About = () => {
+  return (
+    <div className="pt-20">
+      {/* Hero Section */}
+      <section className="gradient-bg text-white py-20">
+        <div className="container mx-auto px-4">
+          <div className="max-w-3xl mx-auto text-center">
+            <h1 className="text-4xl md:text-6xl font-bold mb-6">ABOUT E-CELL RVCE</h1>
+            <div className="w-20 h-1 bg-white mx-auto mb-8"></div>
+          </div>
+        </div>
+      </section>
+
+      {/* Main Content */}
+      <section className="py-20">
+        <div className="container mx-auto px-4">
+          <div className="max-w-4xl mx-auto">
+            <div className="mb-16">
+              <h2 className="text-3xl font-bold mb-8 text-center">WHO WE ARE</h2>
+              <p className="text-lg text-gray-700 mb-6 font-serif">
+                We ignite entrepreneurial passion through a variety of activities, encouraging unconventional solutions and inspiring innovation. Our aim is to empower students to turn their ideas into action.
+              </p>
+              <p className="text-lg text-gray-700 mb-6 font-serif">
+                From inspiring workshops and captivating speaker sessions to vibrant festivals that celebrate innovation, we offer a variety of engaging activities for students to explore their entrepreneurial potential.
+              </p>
+              <p className="text-lg text-gray-700 font-serif">
+                What sets the Entrepreneurship Cell apart is our commitment to holistic skill development. Through carefully curated events, we aim to enhance students' communication, leadership, and problem-solving abilities, equipping them with practical skills that extend beyond textbooks. Whether you're a budding entrepreneur or simply curious about the world of business, E-Cell promises an enriching experience that extends far beyond the classroom.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mb-16">
+              <div className="bg-white p-8 rounded-lg shadow-md">
+                <h3 className="text-2xl font-bold mb-4">OUR VISION</h3>
+                <div className="w-16 h-1 bg-ecell-blue mb-6"></div>
+                <p className="text-gray-700 font-serif">
+                  To create a vibrant ecosystem that fosters innovation and entrepreneurship, empowering students to become job creators rather than job seekers. We envision a community where ideas flourish, collaboration thrives, and entrepreneurial thinking becomes second nature.
+                </p>
+              </div>
+              <div className="bg-white p-8 rounded-lg shadow-md">
+                <h3 className="text-2xl font-bold mb-4">OUR MISSION</h3>
+                <div className="w-16 h-1 bg-ecell-blue mb-6"></div>
+                <p className="text-gray-700 font-serif">
+                  To provide platforms, resources, and mentorship that enable students to explore and pursue entrepreneurial ventures. We strive to build a strong network connecting students with industry experts, successful entrepreneurs, and potential investors, facilitating meaningful interactions and learning opportunities.
+                </p>
+              </div>
+            </div>
+
+            <div className="bg-ecell-gray p-8 md:p-12 rounded-lg">
+              <h3 className="text-2xl font-bold mb-6 text-center">WHY JOIN US?</h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div className="flex">
+                  <div className="mr-4 text-ecell-blue">
+                    <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h4 className="text-lg font-bold mb-2">Skill Development</h4>
+                    <p className="text-gray-700 font-serif">Enhance your leadership, communication, and problem-solving abilities through our workshops and events.</p>
+                  </div>
+                </div>
+                <div className="flex">
+                  <div className="mr-4 text-ecell-blue">
+                    <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h4 className="text-lg font-bold mb-2">Networking Opportunities</h4>
+                    <p className="text-gray-700 font-serif">Connect with industry experts, entrepreneurs, and like-minded peers to expand your professional network.</p>
+                  </div>
+                </div>
+                <div className="flex">
+                  <div className="mr-4 text-ecell-blue">
+                    <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h4 className="text-lg font-bold mb-2">Mentorship</h4>
+                    <p className="text-gray-700 font-serif">Receive guidance from experienced mentors who can help you navigate your entrepreneurial journey.</p>
+                  </div>
+                </div>
+                <div className="flex">
+                  <div className="mr-4 text-ecell-blue">
+                    <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h4 className="text-lg font-bold mb-2">Resource Access</h4>
+                    <p className="text-gray-700 font-serif">Gain access to resources, tools, and facilities that can help turn your innovative ideas into reality.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+};
+
+export default About;
