@@ -1,5 +1,5 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Georgia:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Georgia:wght@400;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -53,7 +53,7 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-montserrat font-bold;
+    @apply font-poppins font-bold;
   }
 
   p {
@@ -62,7 +62,7 @@
 }
 
 .gradient-bg {
-  background: linear-gradient(90deg, #121212 0%, #1a2942 100%);
+  background: linear-gradient(90deg, #0A2647 0%, #144272 50%, #205295 100%);
 }
 
 .event-card {
@@ -91,7 +91,7 @@
 }
 
 .nav-item {
-  @apply relative text-sm uppercase font-montserrat font-medium tracking-wide;
+  @apply relative text-sm uppercase font-poppins font-medium tracking-wide;
 }
 
 .nav-item::after {
@@ -101,4 +101,65 @@
 
 .nav-item:hover::after {
   @apply w-full;
+}
+
+/* Sliding effects */
+.slide-in-right {
+  animation: slide-in-right 0.8s ease-out;
+}
+
+.slide-in-left {
+  animation: slide-in-left 0.8s ease-out;
+}
+
+.slide-in-top {
+  animation: slide-in-top 0.8s ease-out;
+}
+
+.slide-in-bottom {
+  animation: slide-in-bottom 0.8s ease-out;
+}
+
+@keyframes slide-in-right {
+  0% {
+    transform: translateX(50px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-in-left {
+  0% {
+    transform: translateX(-50px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-in-top {
+  0% {
+    transform: translateY(-50px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-in-bottom {
+  0% {
+    transform: translateY(50px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }

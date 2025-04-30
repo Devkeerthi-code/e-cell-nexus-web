@@ -1,7 +1,7 @@
 
 import { useState } from "react";
 import { NavLink } from "react-router-dom";
-import { Menu, X, Instagram, Linkedin } from "lucide-react";
+import { Menu, X, Facebook, Youtube, Instagram, Linkedin } from "lucide-react";
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -20,14 +20,17 @@ const Navbar = () => {
   return (
     <header className="fixed top-0 left-0 right-0 z-50">
       <div className="bg-black/90 backdrop-blur-sm">
-        <nav className="container flex items-center justify-between py-4">
+        <nav className="container flex items-center justify-between py-6">
           <div className="flex items-center gap-4">
             <NavLink to="/" className="flex items-center">
               <img 
-                src="/lovable-uploads/ef75d754-2f96-4331-b328-6460aff6aa1f.png" 
+                src="/lovable-uploads/0b82d4a4-4489-4c88-9b5b-f8126c241dce.png" 
                 alt="E-Cell Logo" 
-                className="h-12 w-12 rounded-full" 
+                className="h-14 w-14" 
               />
+              <span className="text-white font-poppins font-medium ml-3 hidden sm:block">
+                ENTREPRENEURSHIP CELL
+              </span>
             </NavLink>
           </div>
 
@@ -48,6 +51,12 @@ const Navbar = () => {
 
           {/* Social Icons */}
           <div className="hidden md:flex items-center gap-4">
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="social-icon">
+              <Facebook className="w-5 h-5 text-white" />
+            </a>
+            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" className="social-icon">
+              <Youtube className="w-5 h-5 text-white" />
+            </a>
             <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="social-icon">
               <Instagram className="w-5 h-5 text-white" />
             </a>
@@ -82,6 +91,12 @@ const Navbar = () => {
           </div>
 
           <div className="mt-8 flex justify-center gap-6">
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="social-icon">
+              <Facebook className="w-5 h-5 text-white" />
+            </a>
+            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" className="social-icon">
+              <Youtube className="w-5 h-5 text-white" />
+            </a>
             <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="social-icon">
               <Instagram className="w-5 h-5 text-white" />
             </a>

@@ -50,23 +50,23 @@ const Home = () => {
   return (
     <div className="flex flex-col min-h-screen">
       {/* Hero Section */}
-      <section className="gradient-bg text-white pt-32 pb-20">
+      <section className="gradient-bg text-white pt-36 pb-24">
         <div className="container mx-auto px-4">
           <div className="flex flex-col items-center text-center max-w-3xl mx-auto">
-            <h1 className="text-4xl md:text-6xl font-bold mb-6 animate-fade-in">
+            <h1 className="text-4xl md:text-6xl font-bold mb-6 slide-in-top">
               ENTREPRENEURSHIP CELL
             </h1>
-            <p className="text-xl md:text-2xl mb-8 text-gray-300 font-serif italic animate-slide-in">
+            <p className="text-xl md:text-2xl mb-8 text-gray-300 font-serif italic slide-in-left">
               The Spirit of Entrepreneurship
             </p>
-            <h2 className="text-2xl mb-12 tracking-wider animate-slide-in delay-100">
+            <h2 className="text-2xl mb-12 tracking-wider slide-in-right">
               Kindle. Create. Incubate.
             </h2>
-            <p className="text-gray-300 max-w-2xl mx-auto animate-slide-in delay-200 font-serif">
+            <p className="text-gray-300 max-w-2xl mx-auto slide-in-bottom font-serif">
               Situated at the heart of our academic institution, the E-Cell
               is a hub of innovation and creativity.
             </p>
-            <div className="mt-10 flex gap-4 animate-slide-in delay-300">
+            <div className="mt-10 flex gap-4 slide-in-bottom" style={{ animationDelay: "0.3s" }}>
               <Link 
                 to="/about"
                 className="bg-ecell-blue hover:bg-blue-700 text-white px-8 py-3 rounded-md transition duration-300"
@@ -88,15 +88,19 @@ const Home = () => {
       <section className="py-20 bg-ecell-gray">
         <div className="container mx-auto px-4">
           <div className="flex justify-between items-center mb-12">
-            <h2 className="text-3xl font-bold text-ecell-dark">UPCOMING EVENTS</h2>
-            <Link to="/initiatives" className="flex items-center text-ecell-blue hover:text-blue-700 transition-colors">
+            <h2 className="text-3xl font-bold text-ecell-dark slide-in-left">UPCOMING EVENTS</h2>
+            <Link to="/initiatives" className="flex items-center text-ecell-blue hover:text-blue-700 transition-colors slide-in-right">
               View All <ArrowRight size={16} className="ml-1" />
             </Link>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {upcomingEvents.map((event) => (
-              <div key={event.id} className="event-card bg-white rounded-xl shadow-md overflow-hidden group">
+            {upcomingEvents.map((event, index) => (
+              <div 
+                key={event.id} 
+                className="event-card bg-white rounded-xl shadow-md overflow-hidden group slide-in-bottom"
+                style={{ animationDelay: `${0.1 * index}s` }}
+              >
                 <div className="h-60 overflow-hidden">
                   <img 
                     src={event.image} 
@@ -124,15 +128,19 @@ const Home = () => {
       <section className="py-20">
         <div className="container mx-auto px-4">
           <div className="flex justify-between items-center mb-12">
-            <h2 className="text-3xl font-bold text-ecell-dark">LATEST AT E-CELL</h2>
-            <Link to="/updates" className="flex items-center text-ecell-blue hover:text-blue-700 transition-colors">
+            <h2 className="text-3xl font-bold text-ecell-dark slide-in-left">LATEST AT E-CELL</h2>
+            <Link to="/updates" className="flex items-center text-ecell-blue hover:text-blue-700 transition-colors slide-in-right">
               View All <ArrowRight size={16} className="ml-1" />
             </Link>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {latestUpdates.map((update) => (
-              <div key={update.id} className="flex flex-col bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition duration-300">
+            {latestUpdates.map((update, index) => (
+              <div 
+                key={update.id} 
+                className="flex flex-col bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition duration-300 slide-in-bottom"
+                style={{ animationDelay: `${0.1 * index}s` }}
+              >
                 <div className="h-48 overflow-hidden">
                   <img 
                     src={update.image} 

@@ -20,6 +20,7 @@ export default {
 		},
 		extend: {
 			fontFamily: {
+				poppins: ['Poppins', 'sans-serif'],
 				montserrat: ['Montserrat', 'sans-serif'],
 				serif: ['Georgia', 'serif'],
 			},
@@ -61,6 +62,9 @@ export default {
 					dark: '#121212',
 					blue: '#1a73e8',
 					lightblue: '#4285f4',
+					darkblue: '#0A2647',
+					mediumblue: '#144272',
+					lightblue: '#205295',
 					gray: '#f5f5f5',
 				},
 				sidebar: {
