@@ -178,11 +178,11 @@ const Initiatives = () => {
   return (
     <div className="pt-20">
       {/* Hero Section */}
-      <section className="gradient-bg text-white py-20">
+      <section className="gradient-bg text-white py-24">
         <div className="container mx-auto px-4">
-          <div className="max-w-3xl mx-auto text-center">
+          <div className="max-w-3xl mx-auto text-center slide-in-top">
             <h1 className="text-4xl md:text-6xl font-bold mb-6">INITIATIVES</h1>
-            <p className="text-xl text-gray-300 font-serif">Explore our flagship programs and events</p>
+            <p className="text-xl text-gray-300 font-poppins font-light">Explore our flagship programs and events</p>
           </div>
         </div>
       </section>
@@ -191,15 +191,15 @@ const Initiatives = () => {
       <section className="py-16">
         <div className="container mx-auto px-4">
           <Tab.Group>
-            <Tab.List className="flex flex-wrap justify-center space-x-1 space-y-2 sm:space-y-0 rounded-xl mb-8">
+            <Tab.List className="flex flex-wrap justify-center space-x-1 space-y-2 sm:space-y-0 rounded-xl mb-8 slide-in-bottom">
               {initiatives.map((initiative) => (
                 <Tab
                   key={initiative.id}
                   className={({ selected }) =>
-                    `px-4 py-2.5 text-sm font-medium leading-5 rounded-lg transition-all duration-200
+                    `px-5 py-3 text-lg font-medium leading-5 rounded-lg transition-all duration-300
                     ${
                       selected
-                        ? 'bg-ecell-blue text-white shadow'
+                        ? 'bg-ecell-blue text-white shadow-lg scale-105'
                         : 'text-gray-700 hover:bg-ecell-gray hover:text-gray-900'
                     }`
                   }
@@ -209,15 +209,15 @@ const Initiatives = () => {
                 </Tab>
               ))}
             </Tab.List>
-            <Tab.Panels className="mt-8">
+            <Tab.Panels className="mt-10">
               {initiatives.map((initiative) => (
                 <Tab.Panel
                   key={initiative.id}
-                  className="bg-white rounded-xl p-6 shadow-md"
+                  className="bg-white rounded-xl p-8 shadow-lg slide-in-right"
                 >
                   <div className="mb-8">
-                    <h2 className="text-3xl font-bold mb-4">{initiative.name}</h2>
-                    <p className="text-lg text-gray-700 mb-6 font-serif">{initiative.description}</p>
+                    <h2 className="text-4xl md:text-5xl font-bold mb-4 text-ecell-darkblue">{initiative.name}</h2>
+                    <p className="text-lg text-gray-700 mb-6 font-poppins font-light">{initiative.description}</p>
                   </div>
 
                   {/* Years Tabs */}
@@ -227,7 +227,7 @@ const Initiatives = () => {
                         <Tab
                           key={yearItem.year}
                           className={({ selected }) =>
-                            `px-4 py-2.5 text-sm font-medium leading-5 relative 
+                            `px-6 py-3 text-lg font-medium leading-5 relative transition-all duration-300
                             ${
                               selected
                                 ? 'text-ecell-blue border-b-2 border-ecell-blue'
@@ -241,26 +241,26 @@ const Initiatives = () => {
                     </Tab.List>
                     <Tab.Panels>
                       {selectedInitiative.years.map((yearItem, idx) => (
-                        <Tab.Panel key={idx}>
+                        <Tab.Panel key={idx} className="animate-fade-in">
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                             {/* Left Column: Highlights */}
-                            <div>
-                              <h3 className="text-xl font-semibold mb-4">Highlights</h3>
-                              <ul className="space-y-3">
+                            <div className="slide-in-left">
+                              <h3 className="text-2xl font-semibold mb-5">Highlights</h3>
+                              <ul className="space-y-4">
                                 {yearItem.highlights.map((highlight, i) => (
-                                  <li key={i} className="flex items-start space-x-2">
-                                    <span className="text-ecell-blue mt-0.5">•</span>
-                                    <span className="font-serif">{highlight}</span>
+                                  <li key={i} className="flex items-start space-x-2 hover:translate-x-1 transition-transform">
+                                    <span className="text-ecell-blue mt-0.5 text-xl">•</span>
+                                    <span className="font-poppins font-light">{highlight}</span>
                                   </li>
                                 ))}
                               </ul>
                               
-                              <h3 className="text-xl font-semibold mt-8 mb-4">Sponsors</h3>
+                              <h3 className="text-2xl font-semibold mt-10 mb-5">Sponsors</h3>
                               <div className="flex flex-wrap gap-4">
                                 {yearItem.sponsors.map((sponsor, i) => (
                                   <span 
                                     key={i} 
-                                    className="bg-ecell-gray px-4 py-2 rounded-md text-sm"
+                                    className="bg-ecell-gray px-4 py-2 rounded-md text-sm hover:bg-ecell-blue hover:text-white transition-colors"
                                   >
                                     {sponsor}
                                   </span>
@@ -269,11 +269,11 @@ const Initiatives = () => {
                             </div>
                             
                             {/* Right Column: Gallery */}
-                            <div>
-                              <h3 className="text-xl font-semibold mb-4">Gallery</h3>
+                            <div className="slide-in-right">
+                              <h3 className="text-2xl font-semibold mb-5">Gallery</h3>
                               <div className="grid grid-cols-2 gap-4">
                                 {yearItem.photos.map((photo, i) => (
-                                  <div key={i} className="rounded-lg overflow-hidden h-40">
+                                  <div key={i} className="rounded-lg overflow-hidden h-48 shadow-md hover:shadow-xl transition-shadow">
                                     <img 
                                       src={photo} 
                                       alt={`${selectedInitiative.name} ${yearItem.year}`} 
@@ -283,12 +283,12 @@ const Initiatives = () => {
                                 ))}
                               </div>
                               
-                              <div className="mt-8 text-center">
+                              <div className="mt-10 text-center">
                                 <Link 
                                   to={`/initiatives/${initiative.id}/${yearItem.year}`}
-                                  className="inline-flex items-center text-ecell-blue hover:text-blue-700 font-medium"
+                                  className="inline-flex items-center text-ecell-blue hover:text-ecell-darkblue font-medium hover:translate-x-1 transition-transform"
                                 >
-                                  View Full Recap <ArrowRight size={16} className="ml-1" />
+                                  View Full Recap <ArrowRight size={18} className="ml-2" />
                                 </Link>
                               </div>
                             </div>

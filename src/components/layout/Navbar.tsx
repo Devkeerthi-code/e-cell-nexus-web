@@ -20,17 +20,14 @@ const Navbar = () => {
   return (
     <header className="fixed top-0 left-0 right-0 z-50">
       <div className="bg-black/90 backdrop-blur-sm">
-        <nav className="container flex items-center justify-between py-6">
+        <nav className="container flex items-center justify-between py-8">
           <div className="flex items-center gap-4">
             <NavLink to="/" className="flex items-center">
               <img 
                 src="/lovable-uploads/0b82d4a4-4489-4c88-9b5b-f8126c241dce.png" 
                 alt="E-Cell Logo" 
-                className="h-14 w-14" 
+                className="h-16 w-16" 
               />
-              <span className="text-white font-poppins font-medium ml-3 hidden sm:block">
-                ENTREPRENEURSHIP CELL
-              </span>
             </NavLink>
           </div>
 
@@ -51,16 +48,16 @@ const Navbar = () => {
 
           {/* Social Icons */}
           <div className="hidden md:flex items-center gap-4">
-            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="social-icon">
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="social-icon hover:scale-110 transition-transform">
               <Facebook className="w-5 h-5 text-white" />
             </a>
-            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" className="social-icon">
+            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" className="social-icon hover:scale-110 transition-transform">
               <Youtube className="w-5 h-5 text-white" />
             </a>
-            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="social-icon">
+            <a href="https://www.instagram.com/ecell_rvce/?hl=en" target="_blank" rel="noopener noreferrer" className="social-icon hover:scale-110 transition-transform">
               <Instagram className="w-5 h-5 text-white" />
             </a>
-            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="social-icon">
+            <a href="https://www.linkedin.com/company/entrepreneurship-cell-rvce/posts/?feedView=all" target="_blank" rel="noopener noreferrer" className="social-icon hover:scale-110 transition-transform">
               <Linkedin className="w-5 h-5 text-white" />
             </a>
           </div>
@@ -97,10 +94,10 @@ const Navbar = () => {
             <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" className="social-icon">
               <Youtube className="w-5 h-5 text-white" />
             </a>
-            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="social-icon">
+            <a href="https://www.instagram.com/ecell_rvce/?hl=en" target="_blank" rel="noopener noreferrer" className="social-icon">
               <Instagram className="w-5 h-5 text-white" />
             </a>
-            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="social-icon">
+            <a href="https://www.linkedin.com/company/entrepreneurship-cell-rvce/posts/?feedView=all" target="_blank" rel="noopener noreferrer" className="social-icon">
               <Linkedin className="w-5 h-5 text-white" />
             </a>
           </div>
