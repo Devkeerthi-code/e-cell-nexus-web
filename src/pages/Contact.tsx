@@ -1,21 +1,23 @@
-
 import React, { useState } from 'react';
 import { Instagram, Linkedin, Mail, Phone, Send, MapPin } from 'lucide-react';
 import { toast } from 'sonner';
-
 const Contact = () => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     subject: '',
-    message: '',
+    message: ''
   });
-
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+    const {
+      name,
+      value
+    } = e.target;
+    setFormData(prev => ({
+      ...prev,
+      [name]: value
+    }));
   };
-
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     console.log('Form submitted:', formData);
@@ -24,12 +26,10 @@ const Contact = () => {
       name: '',
       email: '',
       subject: '',
-      message: '',
+      message: ''
     });
   };
-
-  return (
-    <div className="pt-20">
+  return <div className="pt-20">
       {/* Hero Section */}
       <section className="gradient-bg text-white py-20">
         <div className="container mx-auto px-4">
@@ -49,7 +49,7 @@ const Contact = () => {
             {/* Contact Info */}
             <div className="lg:w-2/5">
               <h2 className="text-3xl font-bold mb-8">Let's Connect</h2>
-              <p className="text-gray-700 mb-10 font-serif">
+              <p className="text-gray-700 mb-10 font-poppins">
                 Have questions or want to collaborate? Reach out to us through any of the channels below or fill out the form.
               </p>
 
@@ -96,20 +96,10 @@ const Contact = () => {
               <div className="mt-12">
                 <h3 className="font-semibold text-lg mb-4">Follow us</h3>
                 <div className="flex gap-4">
-                  <a 
-                    href="https://instagram.com" 
-                    target="_blank" 
-                    rel="noopener noreferrer" 
-                    className="bg-ecell-blue/10 hover:bg-ecell-blue hover:text-white p-3 rounded-full transition"
-                  >
+                  <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="bg-ecell-blue/10 hover:bg-ecell-blue hover:text-white p-3 rounded-full transition">
                     <Instagram size={24} />
                   </a>
-                  <a 
-                    href="https://linkedin.com" 
-                    target="_blank" 
-                    rel="noopener noreferrer" 
-                    className="bg-ecell-blue/10 hover:bg-ecell-blue hover:text-white p-3 rounded-full transition"
-                  >
+                  <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="bg-ecell-blue/10 hover:bg-ecell-blue hover:text-white p-3 rounded-full transition">
                     <Linkedin size={24} />
                   </a>
                 </div>
@@ -125,29 +115,13 @@ const Contact = () => {
                     <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">
                       Name
                     </label>
-                    <input
-                      type="text"
-                      id="name"
-                      name="name"
-                      value={formData.name}
-                      onChange={handleChange}
-                      className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-ecell-blue focus:border-transparent"
-                      required
-                    />
+                    <input type="text" id="name" name="name" value={formData.name} onChange={handleChange} className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-ecell-blue focus:border-transparent" required />
                   </div>
                   <div>
                     <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
                       Email
                     </label>
-                    <input
-                      type="email"
-                      id="email"
-                      name="email"
-                      value={formData.email}
-                      onChange={handleChange}
-                      className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-ecell-blue focus:border-transparent"
-                      required
-                    />
+                    <input type="email" id="email" name="email" value={formData.email} onChange={handleChange} className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-ecell-blue focus:border-transparent" required />
                   </div>
                 </div>
 
@@ -155,36 +129,17 @@ const Contact = () => {
                   <label htmlFor="subject" className="block text-sm font-medium text-gray-700 mb-1">
                     Subject
                   </label>
-                  <input
-                    type="text"
-                    id="subject"
-                    name="subject"
-                    value={formData.subject}
-                    onChange={handleChange}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-ecell-blue focus:border-transparent"
-                    required
-                  />
+                  <input type="text" id="subject" name="subject" value={formData.subject} onChange={handleChange} className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-ecell-blue focus:border-transparent" required />
                 </div>
 
                 <div className="mb-6">
                   <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-1">
                     Message
                   </label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    value={formData.message}
-                    onChange={handleChange}
-                    rows={5}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-ecell-blue focus:border-transparent"
-                    required
-                  ></textarea>
+                  <textarea id="message" name="message" value={formData.message} onChange={handleChange} rows={5} className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-ecell-blue focus:border-transparent" required></textarea>
                 </div>
 
-                <button
-                  type="submit"
-                  className="bg-ecell-blue hover:bg-blue-700 text-white px-8 py-3 rounded-md transition duration-300 flex items-center justify-center"
-                >
+                <button type="submit" className="bg-ecell-blue hover:bg-blue-700 text-white px-8 py-3 rounded-md transition duration-300 flex items-center justify-center">
                   Send Message <Send size={16} className="ml-2" />
                 </button>
               </form>
@@ -192,8 +147,6 @@ const Contact = () => {
           </div>
         </div>
       </section>
-    </div>
-  );
+    </div>;
 };
-
 export default Contact;
