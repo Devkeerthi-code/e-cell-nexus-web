@@ -1,3 +1,4 @@
+
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 const Home = () => {
@@ -42,12 +43,13 @@ const Home = () => {
         <div className="container mx-auto px-4">
           <div className="flex flex-col items-center text-center max-w-3xl mx-auto">
             <h1 className="text-4xl md:text-6xl font-bold mb-6 slide-in-top">ENTREPRENEURSHIP CELL</h1>
-            <p className="text-xl md:text-2xl mb-8 text-gray-300 font-serif italic slide-in-left">
-          </p>
-            <h2 className="mb-12 tracking-wider slide-in-right font-light text-2xl">
+            <p className="text-xl md:text-2xl mb-8 text-gray-300 font-poppins font-regular slide-in-left">
+              RV College of Engineering
+            </p>
+            <h2 className="mb-12 tracking-wider slide-in-right font-medium text-2xl font-poppins">
               Kindle. Create. Incubate.
             </h2>
-            <p className="text-gray-300 max-w-2xl mx-auto slide-in-bottom font-serif">
+            <p className="text-gray-300 max-w-2xl mx-auto slide-in-bottom font-poppins font-light">
               Situated at the heart of our academic institution, the E-Cell
               is a hub of innovation and creativity.
             </p>
