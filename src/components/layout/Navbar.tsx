@@ -9,7 +9,7 @@ const Navbar = () => {
   const navItems = [
     { name: "HOME", path: "/" },
     { name: "ABOUT US", path: "/about" },
-    { name: "INITIATIVES", path: "/initiatives" },
+    { name: "EVENTS", path: "/initiatives" }, // Changed from "INITIATIVES" to "EVENTS"
     { name: "TEAM", path: "/team" },
     { name: "COLLABORATIONS", path: "/collaborations" },
     { name: "CONTACT US", path: "/contact" },

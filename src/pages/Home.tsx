@@ -1,3 +1,4 @@
+
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 const Home = () => {
@@ -36,6 +37,31 @@ const Home = () => {
     content: "Recap: E-Cell Orientation for First Year Students",
     image: "https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&q=80"
   }];
+
+  // Sample blog posts
+  const blogPosts = [{
+    id: 1,
+    title: "The Rise of Student Startups",
+    excerpt: "How college entrepreneurs are changing the business landscape",
+    author: "Riya Sharma",
+    date: "April 25, 2025",
+    image: "https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?auto=format&fit=crop&q=80"
+  }, {
+    id: 2,
+    title: "Funding 101: A Guide for First-Time Founders",
+    excerpt: "Understanding the basics of startup funding rounds",
+    author: "Arjun Patel",
+    date: "April 18, 2025",
+    image: "https://images.unsplash.com/photo-1579532537598-459ecdaf39cc?auto=format&fit=crop&q=80"
+  }, {
+    id: 3,
+    title: "Building Your MVP on a Student Budget",
+    excerpt: "Resources and strategies for lean product development",
+    author: "Neha Reddy",
+    date: "April 10, 2025",
+    image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&q=80"
+  }];
+  
   return <div className="flex flex-col min-h-screen">
       {/* Hero Section */}
       <section className="gradient-bg text-white pt-36 pb-24">
@@ -59,7 +85,7 @@ const Home = () => {
                 Learn More
               </Link>
               <Link to="/initiatives" className="border border-white hover:bg-white hover:text-black text-white px-8 py-3 rounded-md transition duration-300">
-                Our Initiatives
+                Our Events
               </Link>
             </div>
           </div>
@@ -120,6 +146,73 @@ const Home = () => {
                   </Link>
                 </div>
               </div>)}
+          </div>
+        </div>
+      </section>
+
+      {/* Blogs Section */}
+      <section className="py-20 bg-ecell-gray">
+        <div className="container mx-auto px-4">
+          <div className="flex justify-between items-center mb-12">
+            <h2 className="text-3xl font-bold text-ecell-dark slide-in-left">BLOGS</h2>
+            <Link to="/blogs" className="flex items-center text-ecell-blue hover:text-blue-700 transition-colors slide-in-right">
+              View All <ArrowRight size={16} className="ml-1" />
+            </Link>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {blogPosts.map((post, index) => <div key={post.id} className="flex flex-col bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition duration-300 slide-in-bottom" style={{
+            animationDelay: `${0.1 * index}s`
+          }}>
+                <div className="h-48 overflow-hidden">
+                  <img src={post.image} alt={post.title} className="w-full h-full object-cover transition-transform duration-500 hover:scale-110" />
+                </div>
+                <div className="p-6 flex flex-col flex-grow">
+                  <span className="text-sm text-gray-500 mb-2">{post.date} • By {post.author}</span>
+                  <h3 className="text-xl font-bold mb-2">{post.title}</h3>
+                  <p className="text-gray-600 mb-4 line-clamp-2">{post.excerpt}</p>
+                  <Link to={`/blogs/${post.id}`} className="text-ecell-blue hover:text-blue-700 font-medium flex items-center mt-auto">
+                    Read article <ArrowRight size={16} className="ml-1" />
+                  </Link>
+                </div>
+              </div>)}
+          </div>
+        </div>
+      </section>
+
+      {/* Weekly Newsletter Section */}
+      <section className="py-20">
+        <div className="container mx-auto px-4">
+          <div className="bg-ecell-darkblue rounded-xl p-8 md:p-12">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+              <div className="slide-in-left">
+                <h2 className="text-3xl font-bold text-white mb-4">WEEKLY NEWSLETTER</h2>
+                <p className="text-gray-300 mb-6 font-poppins font-light">
+                  Stay updated with the latest entrepreneurship news, events, and opportunities. 
+                  Subscribe to our weekly newsletter.
+                </p>
+                <form className="flex flex-col sm:flex-row gap-4 max-w-md">
+                  <input 
+                    type="email" 
+                    placeholder="Enter your email" 
+                    className="px-4 py-3 rounded-md flex-grow focus:outline-none focus:ring-2 focus:ring-ecell-blue"
+                  />
+                  <button 
+                    type="submit" 
+                    className="bg-ecell-blue hover:bg-blue-700 text-white px-6 py-3 rounded-md transition duration-300"
+                  >
+                    Subscribe
+                  </button>
+                </form>
+              </div>
+              <div className="hidden md:block slide-in-right">
+                <img 
+                  src="https://images.unsplash.com/photo-1596526131083-e8c633c948d2?auto=format&fit=crop&q=80" 
+                  alt="Newsletter" 
+                  className="rounded-lg w-full h-64 object-cover" 
+                />
+              </div>
+            </div>
           </div>
         </div>
       </section>

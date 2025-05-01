@@ -181,7 +181,7 @@ const Initiatives = () => {
       <section className="gradient-bg text-white py-24">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center slide-in-top">
-            <h1 className="text-4xl md:text-6xl font-bold mb-6">INITIATIVES</h1>
+            <h1 className="text-4xl md:text-6xl font-bold mb-6">FLAGSHIP EVENTS</h1>
             <p className="text-xl text-gray-300 font-poppins font-light">Explore our flagship programs and events</p>
           </div>
         </div>
