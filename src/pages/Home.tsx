@@ -1,4 +1,3 @@
-
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 const Home = () => {
@@ -41,9 +40,9 @@ const Home = () => {
       {/* Hero Section */}
       <section className="gradient-bg text-white pt-36 pb-24">
         <div className="container mx-auto px-4">
-          <div className="flex flex-col items-center text-center max-w-3xl mx-auto">
-            <h1 className="text-4xl md:text-6xl font-bold mb-6 slide-in-top">ENTREPRENEURSHIP CELL</h1>
-            <p className="text-xl md:text-2xl mb-8 text-gray-300 font-poppins font-regular slide-in-left">
+          <div className="flex flex-col items-center text-center max-w-3xl mx-auto my-[10px]">
+            <h1 className="text-4xl font-bold mb-6 slide-in-top my-[2px] md:text-6xl">ENTREPRENEURSHIP CELL</h1>
+            <p className="text-xl md:text-2xl mb-8 text-gray-300 font-poppins font-regular slide-in-left py-0 text-left mx-0 my-[-25px]">
               RV College of Engineering
             </p>
             <h2 className="mb-12 tracking-wider slide-in-right font-medium text-2xl font-poppins">
