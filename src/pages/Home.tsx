@@ -41,12 +41,10 @@ const Home = () => {
       <section className="gradient-bg text-white pt-36 pb-24">
         <div className="container mx-auto px-4">
           <div className="flex flex-col items-center text-center max-w-3xl mx-auto">
-            <h1 className="text-4xl md:text-6xl font-bold mb-6 slide-in-top">
-              ENTREPRENEURSHIP CELL
-            </h1>
+            <h1 className="text-4xl md:text-6xl font-bold mb-6 slide-in-top">ENTREPRENEURSHIP CELL</h1>
             <p className="text-xl md:text-2xl mb-8 text-gray-300 font-serif italic slide-in-left">
           </p>
-            <h2 className="text-2xl mb-12 tracking-wider slide-in-right">
+            <h2 className="mb-12 tracking-wider slide-in-right font-light text-2xl">
               Kindle. Create. Incubate.
             </h2>
             <p className="text-gray-300 max-w-2xl mx-auto slide-in-bottom font-serif">
