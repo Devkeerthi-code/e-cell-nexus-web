@@ -1,4 +1,3 @@
-
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 const Home = () => {
@@ -60,6 +59,27 @@ const Home = () => {
     author: "Neha Reddy",
     date: "April 10, 2025",
     image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&q=80"
+  }];
+  
+  // Sample newsletter issues
+  const newsletterIssues = [{
+    id: 1,
+    title: "May 2025 Newsletter",
+    excerpt: "Updates on startup funding opportunities and campus events",
+    date: "May 1, 2025",
+    image: "https://images.unsplash.com/photo-1596526131083-e8c633c948d2?auto=format&fit=crop&q=80"
+  }, {
+    id: 2,
+    title: "April 2025 Newsletter",
+    excerpt: "Highlights from our entrepreneurship workshop series",
+    date: "April 1, 2025",
+    image: "https://images.unsplash.com/photo-1512758017271-d7b84c2113f1?auto=format&fit=crop&q=80"
+  }, {
+    id: 3,
+    title: "March 2025 Newsletter",
+    excerpt: "Interviews with successful alumni entrepreneurs",
+    date: "March 1, 2025",
+    image: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&q=80"
   }];
   
   return <div className="flex flex-col min-h-screen">
@@ -183,36 +203,30 @@ const Home = () => {
       {/* Weekly Newsletter Section */}
       <section className="py-20">
         <div className="container mx-auto px-4">
-          <div className="bg-ecell-darkblue rounded-xl p-8 md:p-12">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-              <div className="slide-in-left">
-                <h2 className="text-3xl font-bold text-white mb-4">WEEKLY NEWSLETTER</h2>
-                <p className="text-gray-300 mb-6 font-poppins font-light">
-                  Stay updated with the latest entrepreneurship news, events, and opportunities. 
-                  Subscribe to our weekly newsletter.
-                </p>
-                <form className="flex flex-col sm:flex-row gap-4 max-w-md">
-                  <input 
-                    type="email" 
-                    placeholder="Enter your email" 
-                    className="px-4 py-3 rounded-md flex-grow focus:outline-none focus:ring-2 focus:ring-ecell-blue"
-                  />
-                  <button 
-                    type="submit" 
-                    className="bg-ecell-blue hover:bg-blue-700 text-white px-6 py-3 rounded-md transition duration-300"
-                  >
-                    Subscribe
-                  </button>
-                </form>
-              </div>
-              <div className="hidden md:block slide-in-right">
-                <img 
-                  src="https://images.unsplash.com/photo-1596526131083-e8c633c948d2?auto=format&fit=crop&q=80" 
-                  alt="Newsletter" 
-                  className="rounded-lg w-full h-64 object-cover" 
-                />
-              </div>
-            </div>
+          <div className="flex justify-between items-center mb-12">
+            <h2 className="text-3xl font-bold text-ecell-dark slide-in-left">WEEKLY NEWSLETTER</h2>
+            <Link to="/newsletter" className="flex items-center text-ecell-blue hover:text-blue-700 transition-colors slide-in-right">
+              View All <ArrowRight size={16} className="ml-1" />
+            </Link>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {newsletterIssues.map((issue, index) => <div key={issue.id} className="flex flex-col bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition duration-300 slide-in-bottom" style={{
+            animationDelay: `${0.1 * index}s`
+          }}>
+                <div className="h-48 overflow-hidden">
+                  <img src={issue.image} alt={issue.title} className="w-full h-full object-cover transition-transform duration-500 hover:scale-110" />
+                </div>
+                <div className="p-6 flex flex-col flex-grow">
+                  <span className="text-sm text-ecell-blue font-semibold uppercase mb-2">Newsletter</span>
+                  <h3 className="text-lg font-bold mb-2">{issue.title}</h3>
+                  <p className="text-gray-600 mb-4 line-clamp-2">{issue.excerpt}</p>
+                  <span className="text-sm text-gray-500 mb-4">{issue.date}</span>
+                  <Link to={`/newsletter/${issue.id}`} className="text-ecell-blue hover:text-blue-700 font-medium flex items-center mt-auto">
+                    Read issue <ArrowRight size={16} className="ml-1" />
+                  </Link>
+                </div>
+              </div>)}
           </div>
         </div>
       </section>
