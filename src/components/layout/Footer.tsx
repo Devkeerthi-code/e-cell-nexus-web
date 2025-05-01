@@ -1,21 +1,13 @@
-
 import { NavLink } from "react-router-dom";
 import { Instagram, Linkedin, Mail, Phone, X, Twitter } from "lucide-react";
-
 const Footer = () => {
   const currentYear = new Date().getFullYear();
-  
-  return (
-    <footer className="bg-black text-white pt-16 pb-8">
+  return <footer className="bg-black text-white pt-16 pb-8">
       <div className="container mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
           <div>
             <div className="flex items-center gap-4 mb-6">
-              <img 
-                src="/lovable-uploads/0b82d4a4-4489-4c88-9b5b-f8126c241dce.png" 
-                alt="E-Cell Logo" 
-                className="h-14 w-14" 
-              />
+              <img src="/lovable-uploads/0b82d4a4-4489-4c88-9b5b-f8126c241dce.png" alt="E-Cell Logo" className="h-14 w-14" />
               <div className="flex flex-col">
                 <h3 className="text-xl font-poppins font-medium">E-CELL</h3>
                 <p className="text-gray-400 font-poppins font-light text-sm">
@@ -34,7 +26,7 @@ const Footer = () => {
                 <X className="w-5 h-5 text-white" />
               </a>
               <a href="https://www.facebook.com/ecellrvce" target="_blank" rel="noopener noreferrer" className="social-icon hover:scale-105 transition-transform">
-                <Twitter className="w-5 h-5 text-white" />
+                
               </a>
             </div>
           </div>
@@ -70,8 +62,6 @@ const Footer = () => {
           <p className="font-poppins font-light">© {currentYear} Entrepreneurship Cell. All rights reserved.</p>
         </div>
       </div>
-    </footer>
-  );
+    </footer>;
 };
-
 export default Footer;
