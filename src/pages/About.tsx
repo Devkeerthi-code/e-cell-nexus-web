@@ -33,18 +33,36 @@ const About = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mb-16">
               <div className="bg-white p-8 rounded-lg shadow-md">
-                <h3 className="text-2xl font-bold mb-4">OUR VISION</h3>
-                <div className="w-16 h-1 bg-ecell-blue mb-6"></div>
-                <p className="text-gray-700 font-serif">
-                  To create a vibrant ecosystem that fosters innovation and entrepreneurship, empowering students to become job creators rather than job seekers. We envision a community where ideas flourish, collaboration thrives, and entrepreneurial thinking becomes second nature.
-                </p>
+                <div className="flex flex-col md:flex-row gap-6 items-center mb-6">
+                  <img 
+                    src="https://images.unsplash.com/photo-1581090464777-f3220bbe1b8b" 
+                    alt="Our Vision" 
+                    className="rounded-lg w-full md:w-1/3 h-48 object-cover shadow-md"
+                  />
+                  <div>
+                    <h3 className="text-2xl font-bold mb-4">OUR VISION</h3>
+                    <div className="w-16 h-1 bg-ecell-blue mb-6"></div>
+                    <p className="text-gray-700 font-serif">
+                      To create a vibrant ecosystem that fosters innovation and entrepreneurship, empowering students to become job creators rather than job seekers. We envision a community where ideas flourish, collaboration thrives, and entrepreneurial thinking becomes second nature.
+                    </p>
+                  </div>
+                </div>
               </div>
               <div className="bg-white p-8 rounded-lg shadow-md">
-                <h3 className="text-2xl font-bold mb-4">OUR MISSION</h3>
-                <div className="w-16 h-1 bg-ecell-blue mb-6"></div>
-                <p className="text-gray-700 font-serif">
-                  To provide platforms, resources, and mentorship that enable students to explore and pursue entrepreneurial ventures. We strive to build a strong network connecting students with industry experts, successful entrepreneurs, and potential investors, facilitating meaningful interactions and learning opportunities.
-                </p>
+                <div className="flex flex-col md:flex-row gap-6 items-center mb-6">
+                  <img 
+                    src="https://images.unsplash.com/photo-1519389950473-47ba0277781c" 
+                    alt="Our Mission" 
+                    className="rounded-lg w-full md:w-1/3 h-48 object-cover shadow-md"
+                  />
+                  <div>
+                    <h3 className="text-2xl font-bold mb-4">OUR MISSION</h3>
+                    <div className="w-16 h-1 bg-ecell-blue mb-6"></div>
+                    <p className="text-gray-700 font-serif">
+                      To provide platforms, resources, and mentorship that enable students to explore and pursue entrepreneurial ventures. We strive to build a strong network connecting students with industry experts, successful entrepreneurs, and potential investors, facilitating meaningful interactions and learning opportunities.
+                    </p>
+                  </div>
+                </div>
               </div>
             </div>
 

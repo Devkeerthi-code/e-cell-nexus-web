@@ -1,6 +1,6 @@
 
 import { NavLink } from "react-router-dom";
-import { Instagram, Linkedin, Mail, Phone } from "lucide-react";
+import { Instagram, Linkedin, Mail, Phone, X, Twitter } from "lucide-react";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -29,6 +29,12 @@ const Footer = () => {
               </a>
               <a href="https://www.linkedin.com/company/entrepreneurship-cell-rvce/posts/?feedView=all" target="_blank" rel="noopener noreferrer" className="social-icon hover:scale-105 transition-transform">
                 <Linkedin className="w-5 h-5 text-white" />
+              </a>
+              <a href="https://twitter.com/ecell_rvce" target="_blank" rel="noopener noreferrer" className="social-icon hover:scale-105 transition-transform">
+                <X className="w-5 h-5 text-white" />
+              </a>
+              <a href="https://www.facebook.com/ecellrvce" target="_blank" rel="noopener noreferrer" className="social-icon hover:scale-105 transition-transform">
+                <Twitter className="w-5 h-5 text-white" />
               </a>
             </div>
           </div>

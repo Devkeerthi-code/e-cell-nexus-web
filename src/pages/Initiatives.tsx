@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Tab } from '@headlessui/react';
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 
 const Initiatives = () => {
   const initiatives = [
@@ -190,117 +191,120 @@ const Initiatives = () => {
       {/* Initiatives Tabs */}
       <section className="py-16">
         <div className="container mx-auto px-4">
-          <Tab.Group>
-            <Tab.List className="flex flex-wrap justify-center space-x-1 space-y-2 sm:space-y-0 rounded-xl mb-8 slide-in-bottom">
+          <div className="flex justify-center mb-12 slide-in-bottom">
+            <ToggleGroup 
+              type="single" 
+              defaultValue={initiatives[0].id} 
+              onValueChange={(value) => {
+                if (value) {
+                  const selected = initiatives.find(initiative => initiative.id === value);
+                  if (selected) setSelectedInitiative(selected);
+                }
+              }}
+              className="flex flex-wrap justify-center gap-2 p-2 bg-ecell-gray rounded-xl"
+            >
               {initiatives.map((initiative) => (
-                <Tab
+                <ToggleGroupItem
                   key={initiative.id}
-                  className={({ selected }) =>
-                    `px-5 py-3 text-lg font-medium leading-5 rounded-lg transition-all duration-300
-                    ${
-                      selected
-                        ? 'bg-ecell-blue text-white shadow-lg scale-105'
-                        : 'text-gray-700 hover:bg-ecell-gray hover:text-gray-900'
-                    }`
-                  }
-                  onClick={() => setSelectedInitiative(initiative)}
+                  value={initiative.id}
+                  className="px-5 py-3 text-lg font-medium leading-5 rounded-lg transition-all duration-300 data-[state=on]:bg-ecell-blue data-[state=on]:text-white data-[state=on]:shadow-lg data-[state=on]:scale-105"
                 >
                   {initiative.name}
-                </Tab>
+                </ToggleGroupItem>
               ))}
-            </Tab.List>
-            <Tab.Panels className="mt-10">
-              {initiatives.map((initiative) => (
-                <Tab.Panel
-                  key={initiative.id}
-                  className="bg-white rounded-xl p-8 shadow-lg slide-in-right"
-                >
-                  <div className="mb-8">
-                    <h2 className="text-4xl md:text-5xl font-bold mb-4 text-ecell-darkblue">{initiative.name}</h2>
-                    <p className="text-lg text-gray-700 mb-6 font-poppins font-light">{initiative.description}</p>
-                  </div>
+            </ToggleGroup>
+          </div>
+          
+          {/* Selected Initiative Content */}
+          <div className="mt-10">
+            <div
+              key={selectedInitiative.id}
+              className="bg-white rounded-xl p-8 shadow-lg slide-in-right"
+            >
+              <div className="mb-8">
+                <h2 className="text-4xl md:text-5xl font-bold mb-4 text-ecell-darkblue">{selectedInitiative.name}</h2>
+                <p className="text-lg text-gray-700 mb-6 font-poppins font-light">{selectedInitiative.description}</p>
+              </div>
 
-                  {/* Years Tabs */}
-                  <Tab.Group>
-                    <Tab.List className="flex space-x-1 border-b border-gray-200 mb-8">
-                      {selectedInitiative.years.map((yearItem) => (
-                        <Tab
-                          key={yearItem.year}
-                          className={({ selected }) =>
-                            `px-6 py-3 text-lg font-medium leading-5 relative transition-all duration-300
-                            ${
-                              selected
-                                ? 'text-ecell-blue border-b-2 border-ecell-blue'
-                                : 'text-gray-500 hover:text-gray-700'
-                            }`
-                          }
-                        >
-                          {yearItem.year}
-                        </Tab>
-                      ))}
-                    </Tab.List>
-                    <Tab.Panels>
-                      {selectedInitiative.years.map((yearItem, idx) => (
-                        <Tab.Panel key={idx} className="animate-fade-in">
-                          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                            {/* Left Column: Highlights */}
-                            <div className="slide-in-left">
-                              <h3 className="text-2xl font-semibold mb-5">Highlights</h3>
-                              <ul className="space-y-4">
-                                {yearItem.highlights.map((highlight, i) => (
-                                  <li key={i} className="flex items-start space-x-2 hover:translate-x-1 transition-transform">
-                                    <span className="text-ecell-blue mt-0.5 text-xl">•</span>
-                                    <span className="font-poppins font-light">{highlight}</span>
-                                  </li>
-                                ))}
-                              </ul>
-                              
-                              <h3 className="text-2xl font-semibold mt-10 mb-5">Sponsors</h3>
-                              <div className="flex flex-wrap gap-4">
-                                {yearItem.sponsors.map((sponsor, i) => (
-                                  <span 
-                                    key={i} 
-                                    className="bg-ecell-gray px-4 py-2 rounded-md text-sm hover:bg-ecell-blue hover:text-white transition-colors"
-                                  >
-                                    {sponsor}
-                                  </span>
-                                ))}
-                              </div>
-                            </div>
-                            
-                            {/* Right Column: Gallery */}
-                            <div className="slide-in-right">
-                              <h3 className="text-2xl font-semibold mb-5">Gallery</h3>
-                              <div className="grid grid-cols-2 gap-4">
-                                {yearItem.photos.map((photo, i) => (
-                                  <div key={i} className="rounded-lg overflow-hidden h-48 shadow-md hover:shadow-xl transition-shadow">
-                                    <img 
-                                      src={photo} 
-                                      alt={`${selectedInitiative.name} ${yearItem.year}`} 
-                                      className="w-full h-full object-cover hover:scale-110 transition-transform duration-500" 
-                                    />
-                                  </div>
-                                ))}
-                              </div>
-                              
-                              <div className="mt-10 text-center">
-                                <Link 
-                                  to={`/initiatives/${initiative.id}/${yearItem.year}`}
-                                  className="inline-flex items-center text-ecell-blue hover:text-ecell-darkblue font-medium hover:translate-x-1 transition-transform"
-                                >
-                                  View Full Recap <ArrowRight size={18} className="ml-2" />
-                                </Link>
-                              </div>
-                            </div>
+              {/* Years Tabs */}
+              <Tab.Group>
+                <Tab.List className="flex space-x-1 border-b border-gray-200 mb-8">
+                  {selectedInitiative.years.map((yearItem) => (
+                    <Tab
+                      key={yearItem.year}
+                      className={({ selected }) =>
+                        `px-6 py-3 text-lg font-medium leading-5 relative transition-all duration-300
+                        ${
+                          selected
+                            ? 'text-ecell-blue border-b-2 border-ecell-blue'
+                            : 'text-gray-500 hover:text-gray-700'
+                        }`
+                      }
+                    >
+                      {yearItem.year}
+                    </Tab>
+                  ))}
+                </Tab.List>
+                <Tab.Panels>
+                  {selectedInitiative.years.map((yearItem, idx) => (
+                    <Tab.Panel key={idx} className="animate-fade-in">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        {/* Left Column: Highlights */}
+                        <div className="slide-in-left">
+                          <h3 className="text-2xl font-semibold mb-5">Highlights</h3>
+                          <ul className="space-y-4">
+                            {yearItem.highlights.map((highlight, i) => (
+                              <li key={i} className="flex items-start space-x-2 hover:translate-x-1 transition-transform">
+                                <span className="text-ecell-blue mt-0.5 text-xl">•</span>
+                                <span className="font-poppins font-light">{highlight}</span>
+                              </li>
+                            ))}
+                          </ul>
+                          
+                          <h3 className="text-2xl font-semibold mt-10 mb-5">Sponsors</h3>
+                          <div className="flex flex-wrap gap-4">
+                            {yearItem.sponsors.map((sponsor, i) => (
+                              <span 
+                                key={i} 
+                                className="bg-ecell-gray px-4 py-2 rounded-md text-sm hover:bg-ecell-blue hover:text-white transition-colors"
+                              >
+                                {sponsor}
+                              </span>
+                            ))}
                           </div>
-                        </Tab.Panel>
-                      ))}
-                    </Tab.Panels>
-                  </Tab.Group>
-                </Tab.Panel>
-              ))}
-            </Tab.Panels>
-          </Tab.Group>
+                        </div>
+                        
+                        {/* Right Column: Gallery */}
+                        <div className="slide-in-right">
+                          <h3 className="text-2xl font-semibold mb-5">Gallery</h3>
+                          <div className="grid grid-cols-2 gap-4">
+                            {yearItem.photos.map((photo, i) => (
+                              <div key={i} className="rounded-lg overflow-hidden h-48 shadow-md hover:shadow-xl transition-shadow">
+                                <img 
+                                  src={photo} 
+                                  alt={`${selectedInitiative.name} ${yearItem.year}`} 
+                                  className="w-full h-full object-cover hover:scale-110 transition-transform duration-500" 
+                                />
+                              </div>
+                            ))}
+                          </div>
+                          
+                          <div className="mt-10 text-center">
+                            <Link 
+                              to={`/initiatives/${selectedInitiative.id}/${yearItem.year}`}
+                              className="inline-flex items-center text-ecell-blue hover:text-ecell-darkblue font-medium hover:translate-x-1 transition-transform"
+                            >
+                              View Full Recap <ArrowRight size={18} className="ml-2" />
+                            </Link>
+                          </div>
+                        </div>
+                      </div>
+                    </Tab.Panel>
+                  ))}
+                </Tab.Panels>
+              </Tab.Group>
+            </div>
+          </div>
         </div>
       </section>
     </div>
