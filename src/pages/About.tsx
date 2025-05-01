@@ -1,9 +1,6 @@
-
 import React from 'react';
-
 const About = () => {
-  return (
-    <div className="pt-20">
+  return <div className="pt-20">
       {/* Hero Section */}
       <section className="gradient-bg text-white py-20">
         <div className="container mx-auto px-4">
@@ -20,13 +17,13 @@ const About = () => {
           <div className="max-w-4xl mx-auto">
             <div className="mb-16">
               <h2 className="text-3xl font-bold mb-8 text-center">WHO WE ARE</h2>
-              <p className="text-lg text-gray-700 mb-6 font-serif">
+              <p className="text-lg text-gray-700 mb-6 font-poppins\n">
                 We ignite entrepreneurial passion through a variety of activities, encouraging unconventional solutions and inspiring innovation. Our aim is to empower students to turn their ideas into action.
               </p>
-              <p className="text-lg text-gray-700 mb-6 font-serif">
+              <p className="text-lg text-gray-700 mb-6 font-poppins">
                 From inspiring workshops and captivating speaker sessions to vibrant festivals that celebrate innovation, we offer a variety of engaging activities for students to explore their entrepreneurial potential.
               </p>
-              <p className="text-lg text-gray-700 font-serif">
+              <p className="text-lg text-gray-700 font-poppins">
                 What sets the Entrepreneurship Cell apart is our commitment to holistic skill development. Through carefully curated events, we aim to enhance students' communication, leadership, and problem-solving abilities, equipping them with practical skills that extend beyond textbooks. Whether you're a budding entrepreneur or simply curious about the world of business, E-Cell promises an enriching experience that extends far beyond the classroom.
               </p>
             </div>
@@ -34,11 +31,7 @@ const About = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mb-16">
               <div className="bg-white p-8 rounded-lg shadow-md">
                 <div className="flex flex-col md:flex-row gap-6 items-center mb-6">
-                  <img 
-                    src="https://images.unsplash.com/photo-1581090464777-f3220bbe1b8b" 
-                    alt="Our Vision" 
-                    className="rounded-lg w-full md:w-1/3 h-48 object-cover shadow-md"
-                  />
+                  <img src="https://images.unsplash.com/photo-1581090464777-f3220bbe1b8b" alt="Our Vision" className="rounded-lg w-full md:w-1/3 h-48 object-cover shadow-md" />
                   <div>
                     <h3 className="text-2xl font-bold mb-4">OUR VISION</h3>
                     <div className="w-16 h-1 bg-ecell-blue mb-6"></div>
@@ -50,11 +43,7 @@ const About = () => {
               </div>
               <div className="bg-white p-8 rounded-lg shadow-md">
                 <div className="flex flex-col md:flex-row gap-6 items-center mb-6">
-                  <img 
-                    src="https://images.unsplash.com/photo-1519389950473-47ba0277781c" 
-                    alt="Our Mission" 
-                    className="rounded-lg w-full md:w-1/3 h-48 object-cover shadow-md"
-                  />
+                  <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c" alt="Our Mission" className="rounded-lg w-full md:w-1/3 h-48 object-cover shadow-md" />
                   <div>
                     <h3 className="text-2xl font-bold mb-4">OUR MISSION</h3>
                     <div className="w-16 h-1 bg-ecell-blue mb-6"></div>
@@ -77,7 +66,7 @@ const About = () => {
                   </div>
                   <div>
                     <h4 className="text-lg font-bold mb-2">Skill Development</h4>
-                    <p className="text-gray-700 font-serif">Enhance your leadership, communication, and problem-solving abilities through our workshops and events.</p>
+                    <p className="text-gray-700 font-poppins">Enhance your leadership, communication, and problem-solving abilities through our workshops and events.</p>
                   </div>
                 </div>
                 <div className="flex">
@@ -88,7 +77,7 @@ const About = () => {
                   </div>
                   <div>
                     <h4 className="text-lg font-bold mb-2">Networking Opportunities</h4>
-                    <p className="text-gray-700 font-serif">Connect with industry experts, entrepreneurs, and like-minded peers to expand your professional network.</p>
+                    <p className="text-gray-700 font-poppins">Connect with industry experts, entrepreneurs, and like-minded peers to expand your professional network.</p>
                   </div>
                 </div>
                 <div className="flex">
@@ -99,7 +88,7 @@ const About = () => {
                   </div>
                   <div>
                     <h4 className="text-lg font-bold mb-2">Mentorship</h4>
-                    <p className="text-gray-700 font-serif">Receive guidance from experienced mentors who can help you navigate your entrepreneurial journey.</p>
+                    <p className="text-gray-700 font-poppins">Receive guidance from experienced mentors who can help you navigate your entrepreneurial journey.</p>
                   </div>
                 </div>
                 <div className="flex">
@@ -110,7 +99,7 @@ const About = () => {
                   </div>
                   <div>
                     <h4 className="text-lg font-bold mb-2">Resource Access</h4>
-                    <p className="text-gray-700 font-serif">Gain access to resources, tools, and facilities that can help turn your innovative ideas into reality.</p>
+                    <p className="text-gray-700 font-poppins">Gain access to resources, tools, and facilities that can help turn your innovative ideas into reality.</p>
                   </div>
                 </div>
               </div>
@@ -118,8 +107,6 @@ const About = () => {
           </div>
         </div>
       </section>
-    </div>
-  );
+    </div>;
 };
-
 export default About;
