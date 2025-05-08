@@ -1,9 +1,8 @@
-
 import { useState } from 'react';
 import { Tab } from '@headlessui/react';
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
+import EventTabs from '@/components/ui/EventTabs';
 
 const Initiatives = () => {
   const initiatives = [
@@ -192,27 +191,14 @@ const Initiatives = () => {
       <section className="py-16">
         <div className="container mx-auto px-4">
           <div className="flex justify-center mb-12 slide-in-bottom">
-            <ToggleGroup 
-              type="single" 
-              defaultValue={initiatives[0].id} 
-              onValueChange={(value) => {
-                if (value) {
-                  const selected = initiatives.find(initiative => initiative.id === value);
-                  if (selected) setSelectedInitiative(selected);
-                }
+            <EventTabs 
+              tabs={initiatives.map(initiative => ({ id: initiative.id, name: initiative.name }))}
+              activeTab={selectedInitiative.id}
+              onTabChange={(id) => {
+                const selected = initiatives.find(initiative => initiative.id === id);
+                if (selected) setSelectedInitiative(selected);
               }}
-              className="flex flex-wrap justify-center gap-2 p-2 bg-ecell-gray rounded-xl"
-            >
-              {initiatives.map((initiative) => (
-                <ToggleGroupItem
-                  key={initiative.id}
-                  value={initiative.id}
-                  className="px-5 py-3 text-lg font-medium leading-5 rounded-lg transition-all duration-300 data-[state=on]:bg-ecell-blue data-[state=on]:text-white data-[state=on]:shadow-lg data-[state=on]:scale-105"
-                >
-                  {initiative.name}
-                </ToggleGroupItem>
-              ))}
-            </ToggleGroup>
+            />
           </div>
           
           {/* Selected Initiative Content */}

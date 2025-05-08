@@ -1,34 +1,9 @@
-import React, { useState } from 'react';
-import { Instagram, Linkedin, Mail, Phone, Send, MapPin } from 'lucide-react';
-import { toast } from 'sonner';
+
+import React from 'react';
+import { Instagram, Linkedin, Mail, Phone, MapPin, ExternalLink } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+
 const Contact = () => {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    subject: '',
-    message: ''
-  });
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const {
-      name,
-      value
-    } = e.target;
-    setFormData(prev => ({
-      ...prev,
-      [name]: value
-    }));
-  };
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    console.log('Form submitted:', formData);
-    toast.success('Message sent! We will get back to you soon.');
-    setFormData({
-      name: '',
-      email: '',
-      subject: '',
-      message: ''
-    });
-  };
   return <div className="pt-20">
       {/* Hero Section */}
       <section className="gradient-bg text-white py-20">
@@ -42,15 +17,15 @@ const Contact = () => {
         </div>
       </section>
 
-      {/* Contact Form and Info */}
+      {/* Contact Info */}
       <section className="py-20">
         <div className="container mx-auto px-4">
           <div className="flex flex-col lg:flex-row gap-10 max-w-6xl mx-auto">
             {/* Contact Info */}
-            <div className="lg:w-2/5">
+            <div className="lg:w-1/2">
               <h2 className="text-3xl font-bold mb-8">Let's Connect</h2>
               <p className="text-gray-700 mb-10 font-poppins">
-                Have questions or want to collaborate? Reach out to us through any of the channels below or fill out the form.
+                Have questions or want to collaborate? Reach out to us through any of the channels below or fill out our Google Form.
               </p>
 
               <div className="space-y-6">
@@ -106,43 +81,22 @@ const Contact = () => {
               </div>
             </div>
 
-            {/* Contact Form */}
-            <div className="lg:w-3/5 bg-white p-8 rounded-xl shadow-md">
-              <h2 className="text-2xl font-bold mb-6">Send us a message</h2>
-              <form onSubmit={handleSubmit}>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                  <div>
-                    <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">
-                      Name
-                    </label>
-                    <input type="text" id="name" name="name" value={formData.name} onChange={handleChange} className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-ecell-blue focus:border-transparent" required />
-                  </div>
-                  <div>
-                    <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
-                      Email
-                    </label>
-                    <input type="email" id="email" name="email" value={formData.email} onChange={handleChange} className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-ecell-blue focus:border-transparent" required />
-                  </div>
-                </div>
-
-                <div className="mb-6">
-                  <label htmlFor="subject" className="block text-sm font-medium text-gray-700 mb-1">
-                    Subject
-                  </label>
-                  <input type="text" id="subject" name="subject" value={formData.subject} onChange={handleChange} className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-ecell-blue focus:border-transparent" required />
-                </div>
-
-                <div className="mb-6">
-                  <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-1">
-                    Message
-                  </label>
-                  <textarea id="message" name="message" value={formData.message} onChange={handleChange} rows={5} className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-ecell-blue focus:border-transparent" required></textarea>
-                </div>
-
-                <button type="submit" className="bg-ecell-blue hover:bg-blue-700 text-white px-8 py-3 rounded-md transition duration-300 flex items-center justify-center">
-                  Send Message <Send size={16} className="ml-2" />
-                </button>
-              </form>
+            {/* Google Form section */}
+            <div className="lg:w-1/2 bg-white p-8 rounded-xl shadow-md flex flex-col justify-center items-center">
+              <h2 className="text-2xl font-bold mb-6">Reach Out To Us</h2>
+              <p className="text-gray-700 mb-8 text-center">
+                Fill out our Google Form to send us your message. We'll get back to you as soon as possible!
+              </p>
+              <a 
+                href="https://forms.google.com/your-google-form-url" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="no-underline"
+              >
+                <Button className="bg-ecell-blue hover:bg-blue-700 text-white px-8 py-6 rounded-md transition duration-300 flex items-center justify-center text-lg">
+                  Go to Contact Form <ExternalLink size={16} className="ml-2" />
+                </Button>
+              </a>
             </div>
           </div>
         </div>

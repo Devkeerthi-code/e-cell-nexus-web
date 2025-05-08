@@ -1,7 +1,7 @@
 
 import { useState } from "react";
 import { NavLink } from "react-router-dom";
-import { Menu, X, Youtube, Instagram, Linkedin } from "lucide-react";
+import { Menu, X, Youtube, Instagram, Linkedin, Twitter } from "lucide-react";
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -9,7 +9,7 @@ const Navbar = () => {
   const navItems = [
     { name: "HOME", path: "/" },
     { name: "ABOUT US", path: "/about" },
-    { name: "EVENTS", path: "/initiatives" }, // Changed from "INITIATIVES" to "EVENTS"
+    { name: "EVENTS", path: "/initiatives" }, 
     { name: "TEAM", path: "/team" },
     { name: "COLLABORATIONS", path: "/collaborations" },
     { name: "CONTACT US", path: "/contact" },
@@ -48,7 +48,9 @@ const Navbar = () => {
 
           {/* Social Icons */}
           <div className="hidden md:flex items-center gap-4">
-          
+            <a href="https://twitter.com/ecell_rvce" target="_blank" rel="noopener noreferrer" className="social-icon hover:scale-110 transition-transform">
+              <Twitter className="w-5 h-5 text-white" />
+            </a>
             <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" className="social-icon hover:scale-110 transition-transform">
               <Youtube className="w-5 h-5 text-white" />
             </a>
@@ -86,7 +88,9 @@ const Navbar = () => {
           </div>
 
           <div className="mt-8 flex justify-center gap-6">
-          
+            <a href="https://twitter.com/ecell_rvce" target="_blank" rel="noopener noreferrer" className="social-icon">
+              <Twitter className="w-5 h-5 text-white" />
+            </a>
             <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" className="social-icon">
               <Youtube className="w-5 h-5 text-white" />
             </a>
