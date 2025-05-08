@@ -16,11 +16,15 @@ interface VerticalCardProps {
 const VerticalCard = ({ title, description, icon: Icon, color, route }: VerticalCardProps) => {
   const navigate = useNavigate();
 
+  const handleClick = () => {
+    navigate(route);
+  };
+
   return (
     <Card 
       className={`relative overflow-hidden transition-all duration-300 hover:-translate-y-2 hover:shadow-lg cursor-pointer border-t-4 h-full`}
       style={{ borderTopColor: color }}
-      onClick={() => navigate(route)}
+      onClick={handleClick}
     >
       <CardContent className="pt-6 pb-4 flex flex-col h-full">
         <div className="flex items-center gap-3 mb-3">

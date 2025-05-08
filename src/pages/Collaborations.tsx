@@ -1,31 +1,37 @@
+
 import React from 'react';
 const Collaborations = () => {
   // Brand Partnerships
-  const partnerLogos = [{
-    name: 'Google',
-    logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Google_%22G%22_Logo.svg/800px-Google_%22G%22_Logo.svg.png'
-  }, {
-    name: 'Microsoft',
-    logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Microsoft_logo.svg/800px-Microsoft_logo.svg.png'
-  }, {
-    name: 'Amazon',
-    logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Amazon_logo.svg/1024px-Amazon_logo.svg.png'
-  }, {
-    name: 'IBM',
-    logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/IBM_logo.svg/800px-IBM_logo.svg.png'
-  }, {
-    name: 'Adobe',
-    logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Adobe_Systems_logo_and_wordmark.svg/800px-Adobe_Systems_logo_and_wordmark.svg.png'
-  }, {
-    name: 'Oracle',
-    logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Oracle_logo.svg/800px-Oracle_logo.svg.png'
-  }, {
-    name: 'Intel',
-    logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Intel-logo.svg/800px-Intel-logo.svg.png'
-  }, {
-    name: 'Cisco',
-    logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Cisco_logo_blue_2016.svg/800px-Cisco_logo_blue_2016.svg.png'
-  }];
+  const partnerLogos = [
+    {
+      name: 'Google',
+      logo: 'public/lovable-uploads/71f7587a-b1fa-44e6-99ac-d7854afa20fd.png'
+    }, {
+      name: 'Intel',
+      logo: 'public/lovable-uploads/96a996b6-9bb3-4824-9b16-8a6f272e0fd8.png'
+    }, {
+      name: 'Ingersoll Rand',
+      logo: 'public/lovable-uploads/0c9332ad-728c-4f06-b1fd-6b08600f246a.png'
+    }, {
+      name: 'Campus',
+      logo: 'public/lovable-uploads/3abd5051-bb7c-4b03-9804-0390bc874cab.png'
+    }, {
+      name: 'Coca-Cola',
+      logo: 'public/lovable-uploads/8038310f-1c77-4036-8156-9e9d254585c0.png'
+    }, {
+      name: 'InsightsIAS',
+      logo: 'public/lovable-uploads/fe09dad3-80bc-4af7-921f-8902290491b3.png'
+    }, {
+      name: 'MG',
+      logo: 'public/lovable-uploads/42c618db-7423-4745-a5e2-9c46d4f0dd57.png'
+    }, {
+      name: 'Mirchi',
+      logo: 'public/lovable-uploads/7fa31aba-6cfb-4f0b-a6a2-1fe62c73cf16.png'
+    }, {
+      name: 'Cisco',
+      logo: 'public/lovable-uploads/3a6206eb-83a2-4c76-8b91-064a403a99ef.png'
+    }
+  ];
 
   // Ongoing Partnership Events
   const ongoingPartnerships = [{
@@ -54,19 +60,19 @@ const Collaborations = () => {
     programName: 'IBM Skills Academy',
     description: 'A comprehensive program providing students with training on emerging technologies like AI, blockchain, and cloud computing.',
     benefits: ['Access to IBM Cloud credits', 'Certification opportunities', 'Mentorship from IBM professionals', 'Exclusive workshops and webinars'],
-    logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/IBM_logo.svg/800px-IBM_logo.svg.png'
+    logo: 'public/lovable-uploads/24a6eb3d-bd9a-4045-8db7-73a0161614fd.png'
   }, {
     partnerName: 'Oracle',
     programName: 'Oracle Student Innovation Program',
     description: 'A year-long program supporting student innovation projects with Oracle technologies and mentorship.',
     benefits: ['Oracle Cloud credits worth $5000', 'Technical support and guidance', 'Exposure to industry experts', 'Project showcase opportunities'],
-    logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Oracle_logo.svg/800px-Oracle_logo.svg.png'
+    logo: 'public/lovable-uploads/c2806e78-a10f-4142-bfc0-dffc7e6c6700.png'
   }, {
     partnerName: 'Y Combinator',
     programName: 'YC Startup School Access',
     description: 'Special access to Y Combinator\'s Startup School resources and network for E-Cell members.',
     benefits: ['Exclusive YC Startup School content', 'Networking with YC partners', 'Guidance on startup fundraising', 'Pitch deck reviews'],
-    logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Y_Combinator_logo.svg/800px-Y_Combinator_logo.svg.png'
+    logo: 'public/lovable-uploads/1aebbd6a-e6e4-4ed9-b632-497a25486395.png'
   }];
   return <div className="pt-20">
       {/* Hero Section */}
@@ -85,7 +91,7 @@ const Collaborations = () => {
       <section className="py-16 bg-white">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold mb-12 text-center">Our Brand Partners</h2>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-8 items-center max-w-4xl mx-auto">
+          <div className="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-3 gap-6 items-center max-w-5xl mx-auto">
             {partnerLogos.map((partner, index) => <div key={index} className="flex justify-center items-center p-6 bg-white rounded-lg shadow-sm hover:shadow-md transition duration-300">
                 <img src={partner.logo} alt={partner.name} className="h-16 object-contain" />
               </div>)}
