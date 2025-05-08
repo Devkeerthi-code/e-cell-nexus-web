@@ -2,7 +2,6 @@ import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 const Home = () => {
   // Sample upcoming events
-  
 
   // Sample latest updates
   const latestUpdates = [{
@@ -45,7 +44,7 @@ const Home = () => {
     date: "April 10, 2025",
     image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&q=80"
   }];
-  
+
   // Sample newsletter issues
   const newsletterIssues = [{
     id: 1,
@@ -66,10 +65,9 @@ const Home = () => {
     date: "March 1, 2025",
     image: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&q=80"
   }];
-  
   return <div className="flex flex-col min-h-screen">
       {/* Hero Section */}
-      <section className="gradient-bg text-white pt-36 pb-24">
+      <section className="gradient-bg text-white pt-36 pb-24 py-[160px]">
         <div className="container mx-auto px-4">
           <div className="flex flex-col items-center text-center max-w-3xl mx-auto my-[10px]">
             <h1 className="text-4xl font-bold mb-6 slide-in-top my-[2px] md:text-6xl">ENTREPRENEURSHIP CELL</h1>
