@@ -1,8 +1,6 @@
-
 import React from 'react';
 import { Instagram, Linkedin, Mail, Phone, MapPin, ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-
 const Contact = () => {
   return <div className="pt-20">
       {/* Hero Section */}
@@ -71,12 +69,8 @@ const Contact = () => {
               <div className="mt-12">
                 <h3 className="font-semibold text-lg mb-4">Follow us</h3>
                 <div className="flex gap-4">
-                  <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="bg-ecell-blue/10 hover:bg-ecell-blue hover:text-white p-3 rounded-full transition">
-                    <Instagram size={24} />
-                  </a>
-                  <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="bg-ecell-blue/10 hover:bg-ecell-blue hover:text-white p-3 rounded-full transition">
-                    <Linkedin size={24} />
-                  </a>
+                  
+                  
                 </div>
               </div>
             </div>
@@ -87,12 +81,7 @@ const Contact = () => {
               <p className="text-gray-700 mb-8 text-center">
                 Fill out our Google Form to send us your message. We'll get back to you as soon as possible!
               </p>
-              <a 
-                href="https://forms.google.com/your-google-form-url" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="no-underline"
-              >
+              <a href="https://forms.google.com/your-google-form-url" target="_blank" rel="noopener noreferrer" className="no-underline">
                 <Button className="bg-ecell-blue hover:bg-blue-700 text-white px-8 py-6 rounded-md transition duration-300 flex items-center justify-center text-lg">
                   Go to Contact Form <ExternalLink size={16} className="ml-2" />
                 </Button>
