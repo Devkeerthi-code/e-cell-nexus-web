@@ -2,7 +2,7 @@
 import React from 'react';
 import { Button } from '@/components/ui/button';
 import { useNavigate } from 'react-router-dom';
-import { Icon as DesignIcon } from 'lucide-react';
+import { Paintbrush } from 'lucide-react';
 
 const Design = () => {
   const navigate = useNavigate();
@@ -14,7 +14,7 @@ const Design = () => {
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center">
             <div className="inline-block p-3 rounded-full bg-white/10 mb-6">
-              <DesignIcon className="h-12 w-12" />
+              <Paintbrush className="h-12 w-12" />
             </div>
             <h1 className="text-4xl md:text-6xl font-bold mb-6">Design & Tech</h1>
             <div className="w-20 h-1 bg-white mx-auto mb-8"></div>
