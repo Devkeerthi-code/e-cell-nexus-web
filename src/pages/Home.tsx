@@ -2,22 +2,7 @@ import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 const Home = () => {
   // Sample upcoming events
-  const upcomingEvents = [{
-    id: 1,
-    name: "E-Summit 2025",
-    date: "May 15-16, 2025",
-    image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&q=80"
-  }, {
-    id: 2,
-    name: "Startup Pitch Competition",
-    date: "June 5, 2025",
-    image: "https://images.unsplash.com/photo-1551818905-29c07d4802d0?auto=format&fit=crop&q=80"
-  }, {
-    id: 3,
-    name: "HULT Prize Campus Round",
-    date: "September 20, 2025",
-    image: "https://images.unsplash.com/photo-1559223607-a43c990c692c?auto=format&fit=crop&q=80"
-  }];
+  
 
   // Sample latest updates
   const latestUpdates = [{
@@ -112,34 +97,7 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Upcoming Events Section */}
-      <section className="py-20 bg-ecell-gray">
-        <div className="container mx-auto px-4">
-          <div className="flex justify-between items-center mb-12">
-            <h2 className="text-3xl font-bold text-ecell-dark slide-in-left">UPCOMING EVENTS</h2>
-            <Link to="/initiatives" className="flex items-center text-ecell-blue hover:text-blue-700 transition-colors slide-in-right">
-              View All <ArrowRight size={16} className="ml-1" />
-            </Link>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {upcomingEvents.map((event, index) => <div key={event.id} className="event-card bg-white rounded-xl shadow-md overflow-hidden group slide-in-bottom" style={{
-            animationDelay: `${0.1 * index}s`
-          }}>
-                <div className="h-60 overflow-hidden">
-                  <img src={event.image} alt={event.name} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
-                </div>
-                <div className="p-6">
-                  <h3 className="text-xl font-bold mb-2">{event.name}</h3>
-                  <p className="text-gray-500 mb-4">{event.date}</p>
-                  <Link to={`/initiatives/event/${event.id}`} className="text-ecell-blue hover:text-blue-700 font-medium flex items-center">
-                    Learn more <ArrowRight size={16} className="ml-1" />
-                  </Link>
-                </div>
-              </div>)}
-          </div>
-        </div>
-      </section>
+      
 
       {/* Latest Updates Section */}
       <section className="py-20">
