@@ -12,7 +12,7 @@ const EventTab = ({
   active,
   onClick
 }: EventTabProps) => {
-  return <button onClick={onClick} className="bg-gray-100 text-xl text-[#0090c6] px-[7px] rounded">
+  return <button onClick={onClick} className="bg-gray-100 text-xl text-[#0090c6] rounded font-medium px-[10px]">
       {name}
       {active && <motion.div layoutId="activeTab" className="absolute inset-0 bg-ecell-blue rounded-lg shadow-lg -z-10" initial={{
       opacity: 0
