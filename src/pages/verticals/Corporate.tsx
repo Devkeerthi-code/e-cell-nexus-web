@@ -1,16 +1,12 @@
-
 import React from 'react';
 import { Button } from '@/components/ui/button';
 import { useNavigate } from 'react-router-dom';
 import { Handshake } from 'lucide-react';
-
 const Corporate = () => {
   const navigate = useNavigate();
-  
-  return (
-    <div className="pt-20">
+  return <div className="pt-20">
       {/* Hero Section */}
-      <section className="bg-gradient-to-r from-indigo-700 to-blue-700 text-white py-20">
+      <section className="bg-gradient-to-r from-indigo-700 to-blue-700 text-white py-20 my-[26px]">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center">
             <div className="inline-block p-3 rounded-full bg-white/10 mb-6">
@@ -31,11 +27,7 @@ const Corporate = () => {
               <h2 className="text-3xl font-bold mb-8 text-center">WHAT WE DO</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
                 <div>
-                  <img 
-                    src="https://images.unsplash.com/photo-1605810230434-7631ac76ec81" 
-                    alt="Corporate Partnership Team" 
-                    className="rounded-lg shadow-md w-full h-64 object-cover mb-6"
-                  />
+                  <img src="https://images.unsplash.com/photo-1605810230434-7631ac76ec81" alt="Corporate Partnership Team" className="rounded-lg shadow-md w-full h-64 object-cover mb-6" />
                 </div>
                 <div>
                   <ul className="space-y-4">
@@ -89,25 +81,16 @@ const Corporate = () => {
             </div>
             
             <div className="text-center">
-              <Button 
-                onClick={() => navigate('/about')} 
-                variant="outline" 
-                className="mr-4"
-              >
+              <Button onClick={() => navigate('/about')} variant="outline" className="mr-4">
                 Back to All Verticals
               </Button>
-              <Button 
-                onClick={() => navigate('/contact')} 
-                className="bg-blue-600 hover:bg-blue-700"
-              >
+              <Button onClick={() => navigate('/contact')} className="bg-blue-600 hover:bg-blue-700">
                 Join This Vertical
               </Button>
             </div>
           </div>
         </div>
       </section>
-    </div>
-  );
+    </div>;
 };
-
 export default Corporate;

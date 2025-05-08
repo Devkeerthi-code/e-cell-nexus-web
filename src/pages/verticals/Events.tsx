@@ -1,16 +1,12 @@
-
 import React from 'react';
 import { Button } from '@/components/ui/button';
 import { useNavigate } from 'react-router-dom';
 import { CalendarDays } from 'lucide-react';
-
 const Events = () => {
   const navigate = useNavigate();
-  
-  return (
-    <div className="pt-20">
+  return <div className="pt-20">
       {/* Hero Section */}
-      <section className="bg-gradient-to-r from-gray-800 to-gray-900 text-white py-20">
+      <section className="bg-gradient-to-r from-gray-800 to-gray-900 text-white py-20 my-[26px]">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center">
             <div className="inline-block p-3 rounded-full bg-white/10 mb-6">
@@ -31,11 +27,7 @@ const Events = () => {
               <h2 className="text-3xl font-bold mb-8 text-center">WHAT WE DO</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
                 <div>
-                  <img 
-                    src="https://images.unsplash.com/photo-1488590528505-98d2b5aba04b" 
-                    alt="Events Team" 
-                    className="rounded-lg shadow-md w-full h-64 object-cover mb-6"
-                  />
+                  <img src="https://images.unsplash.com/photo-1488590528505-98d2b5aba04b" alt="Events Team" className="rounded-lg shadow-md w-full h-64 object-cover mb-6" />
                 </div>
                 <div>
                   <ul className="space-y-4">
@@ -89,25 +81,16 @@ const Events = () => {
             </div>
             
             <div className="text-center">
-              <Button 
-                onClick={() => navigate('/about')} 
-                variant="outline" 
-                className="mr-4"
-              >
+              <Button onClick={() => navigate('/about')} variant="outline" className="mr-4">
                 Back to All Verticals
               </Button>
-              <Button 
-                onClick={() => navigate('/contact')} 
-                className="bg-gray-800 hover:bg-gray-900"
-              >
+              <Button onClick={() => navigate('/contact')} className="bg-gray-800 hover:bg-gray-900">
                 Join This Vertical
               </Button>
             </div>
           </div>
         </div>
       </section>
-    </div>
-  );
+    </div>;
 };
-
 export default Events;

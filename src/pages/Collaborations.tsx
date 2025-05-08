@@ -70,7 +70,7 @@ const Collaborations = () => {
   }];
   return <div className="pt-20">
       {/* Hero Section */}
-      <section className="gradient-bg text-white py-20">
+      <section className="gradient-bg text-white py-20 my-[26px]">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center">
             <h1 className="text-4xl md:text-6xl font-bold mb-6">COLLABORATIONS</h1>

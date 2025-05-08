@@ -67,7 +67,7 @@ const Home = () => {
   }];
   return <div className="flex flex-col min-h-screen">
       {/* Hero Section */}
-      <section className="gradient-bg text-white pt-36 pb-24 py-[160px]">
+      <section className="gradient-bg text-white pt-36 pb-24 py-[160px] my-[26px]">
         <div className="container mx-auto px-4">
           <div className="flex flex-col items-center text-center max-w-3xl mx-auto my-[10px]">
             <h1 className="text-4xl font-bold mb-6 slide-in-top my-[2px] md:text-6xl">ENTREPRENEURSHIP CELL</h1>
