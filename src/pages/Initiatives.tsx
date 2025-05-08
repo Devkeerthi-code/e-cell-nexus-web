@@ -93,7 +93,7 @@ const Initiatives = () => {
       </section>
 
       {/* Initiatives Tabs */}
-      <section className="py-16">
+      <section className="py-16 bg-zinc-200">
         <div className="container mx-auto px-4">
           <div className="flex justify-center mb-12 slide-in-bottom">
             <EventTabs tabs={initiatives.map(initiative => ({
