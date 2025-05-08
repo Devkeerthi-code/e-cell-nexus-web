@@ -72,7 +72,7 @@ const Team = () => {
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center">
             <h1 className="text-4xl md:text-6xl font-bold mb-6">OUR TEAM</h1>
-            <p className="text-xl text-gray-300 font-serif">
+            <p className="text-xl text-gray-300 font-poppins\n">
               Meet the passionate individuals driving innovation and entrepreneurship on campus
             </p>
           </div>
