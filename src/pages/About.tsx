@@ -1,12 +1,10 @@
-
 import React from 'react';
 import VerticalCard from '@/components/VerticalCard';
 import { Megaphone, Handshake, Calendar, Rocket, Paintbrush } from 'lucide-react';
-
 const About = () => {
   return <div className="pt-20">
       {/* Hero Section */}
-      <section className="gradient-bg text-white py-20">
+      <section className="gradient-bg text-white py-20 my-[26px]">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center">
             <h1 className="text-4xl md:text-6xl font-bold mb-6">ABOUT E-CELL RVCE</h1>
@@ -112,41 +110,11 @@ const About = () => {
                 E-Cell RVCE operates through five specialized verticals, each focused on different aspects of entrepreneurship and innovation.
               </p>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <VerticalCard 
-                  title="Marketing & PR"
-                  description="Promoting entrepreneurial activities and managing E-Cell's brand identity across various platforms."
-                  icon={Megaphone}
-                  color="#9b87f5"
-                  route="/verticals/marketing"
-                />
-                <VerticalCard 
-                  title="Corporate Partnerships"
-                  description="Building relationships with companies and securing sponsorships for E-Cell activities."
-                  icon={Handshake}
-                  color="#7E69AB"
-                  route="/verticals/corporate"
-                />
-                <VerticalCard 
-                  title="Design & Tech"
-                  description="Creating digital assets and managing technical aspects of E-Cell's initiatives."
-                  icon={Paintbrush}
-                  color="#6E59A5"
-                  route="/verticals/design"
-                />
-                <VerticalCard 
-                  title="Events & Operations"
-                  description="Planning, organizing, and executing entrepreneurial events, competitions, and workshops."
-                  icon={Calendar}
-                  color="#1A1F2C"
-                  route="/verticals/events"
-                />
-                <VerticalCard 
-                  title="Startups & Innovations"
-                  description="Supporting student startups and fostering innovation through mentorship and resources."
-                  icon={Rocket}
-                  color="#D6BCFA"
-                  route="/verticals/startups"
-                />
+                <VerticalCard title="Marketing & PR" description="Promoting entrepreneurial activities and managing E-Cell's brand identity across various platforms." icon={Megaphone} color="#9b87f5" route="/verticals/marketing" />
+                <VerticalCard title="Corporate Partnerships" description="Building relationships with companies and securing sponsorships for E-Cell activities." icon={Handshake} color="#7E69AB" route="/verticals/corporate" />
+                <VerticalCard title="Design & Tech" description="Creating digital assets and managing technical aspects of E-Cell's initiatives." icon={Paintbrush} color="#6E59A5" route="/verticals/design" />
+                <VerticalCard title="Events & Operations" description="Planning, organizing, and executing entrepreneurial events, competitions, and workshops." icon={Calendar} color="#1A1F2C" route="/verticals/events" />
+                <VerticalCard title="Startups & Innovations" description="Supporting student startups and fostering innovation through mentorship and resources." icon={Rocket} color="#D6BCFA" route="/verticals/startups" />
               </div>
             </div>
           </div>
