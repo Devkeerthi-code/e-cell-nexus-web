@@ -1,7 +1,7 @@
 
 import React from 'react';
 import VerticalCard from '@/components/VerticalCard';
-import { Megaphone, Handshake, Calendar, Rocket, Icon } from 'lucide-react';
+import { Megaphone, Handshake, Calendar, Rocket, Paintbrush } from 'lucide-react';
 
 const About = () => {
   return <div className="pt-20">
@@ -129,7 +129,7 @@ const About = () => {
                 <VerticalCard 
                   title="Design & Tech"
                   description="Creating digital assets and managing technical aspects of E-Cell's initiatives."
-                  icon={Icon}
+                  icon={Paintbrush}
                   color="#6E59A5"
                   route="/verticals/design"
                 />
