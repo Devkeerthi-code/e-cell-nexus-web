@@ -1,5 +1,8 @@
 
 import React from 'react';
+import VerticalCard from '@/components/VerticalCard';
+import { Megaphone, Handshake, Calendar, Rocket, Icon } from 'lucide-react';
+
 const About = () => {
   return <div className="pt-20">
       {/* Hero Section */}
@@ -30,20 +33,20 @@ const About = () => {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mb-16">
-              <div className="bg-white p-8 rounded-lg shadow-md">
+              <div className="flex flex-col bg-white p-8 rounded-lg shadow-md">
                 <h3 className="text-2xl font-bold mb-4">OUR VISION</h3>
                 <div className="w-16 h-1 bg-ecell-blue mb-6"></div>
-                <div className="flex gap-6 items-center mb-6">
+                <div className="w-full mb-6">
                   <img src="https://images.unsplash.com/photo-1581090464777-f3220bbe1b8b" alt="Our Vision" className="rounded-lg w-full h-48 object-cover shadow-md" />
                 </div>
                 <p className="text-gray-700 font-serif">
                   To create a vibrant ecosystem that fosters innovation and entrepreneurship, empowering students to become job creators rather than job seekers. We envision a community where ideas flourish, collaboration thrives, and entrepreneurial thinking becomes second nature.
                 </p>
               </div>
-              <div className="bg-white p-8 rounded-lg shadow-md">
+              <div className="flex flex-col bg-white p-8 rounded-lg shadow-md">
                 <h3 className="text-2xl font-bold mb-4">OUR MISSION</h3>
                 <div className="w-16 h-1 bg-ecell-blue mb-6"></div>
-                <div className="flex gap-6 items-center mb-6">
+                <div className="w-full mb-6">
                   <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c" alt="Our Mission" className="rounded-lg w-full h-48 object-cover shadow-md" />
                 </div>
                 <p className="text-gray-700 font-serif">
@@ -52,7 +55,7 @@ const About = () => {
               </div>
             </div>
 
-            <div className="bg-ecell-gray p-8 md:p-12 rounded-lg">
+            <div className="bg-ecell-gray p-8 md:p-12 rounded-lg mb-16">
               <h3 className="text-2xl font-bold mb-6 text-center">WHY JOIN US?</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div className="flex">
@@ -99,6 +102,51 @@ const About = () => {
                     <p className="text-gray-700 font-poppins">Gain access to resources, tools, and facilities that can help turn your innovative ideas into reality.</p>
                   </div>
                 </div>
+              </div>
+            </div>
+            
+            {/* Our Verticals Section */}
+            <div className="mb-16">
+              <h2 className="text-3xl font-bold mb-8 text-center">OUR VERTICALS</h2>
+              <p className="text-lg text-gray-700 mb-8 text-center">
+                E-Cell RVCE operates through five specialized verticals, each focused on different aspects of entrepreneurship and innovation.
+              </p>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <VerticalCard 
+                  title="Marketing & PR"
+                  description="Promoting entrepreneurial activities and managing E-Cell's brand identity across various platforms."
+                  icon={Megaphone}
+                  color="#9b87f5"
+                  route="/verticals/marketing"
+                />
+                <VerticalCard 
+                  title="Corporate Partnerships"
+                  description="Building relationships with companies and securing sponsorships for E-Cell activities."
+                  icon={Handshake}
+                  color="#7E69AB"
+                  route="/verticals/corporate"
+                />
+                <VerticalCard 
+                  title="Design & Tech"
+                  description="Creating digital assets and managing technical aspects of E-Cell's initiatives."
+                  icon={Icon}
+                  color="#6E59A5"
+                  route="/verticals/design"
+                />
+                <VerticalCard 
+                  title="Events & Operations"
+                  description="Planning, organizing, and executing entrepreneurial events, competitions, and workshops."
+                  icon={Calendar}
+                  color="#1A1F2C"
+                  route="/verticals/events"
+                />
+                <VerticalCard 
+                  title="Startups & Innovations"
+                  description="Supporting student startups and fostering innovation through mentorship and resources."
+                  icon={Rocket}
+                  color="#D6BCFA"
+                  route="/verticals/startups"
+                />
               </div>
             </div>
           </div>

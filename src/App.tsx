@@ -16,6 +16,13 @@ import Collaborations from "./pages/Collaborations";
 import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
 
+// Vertical Pages
+import Marketing from "./pages/verticals/Marketing";
+import Corporate from "./pages/verticals/Corporate";
+import Design from "./pages/verticals/Design";
+import Events from "./pages/verticals/Events";
+import Startups from "./pages/verticals/Startups";
+
 const queryClient = new QueryClient();
 
 const App = () => (
@@ -34,6 +41,14 @@ const App = () => (
               <Route path="/team" element={<Team />} />
               <Route path="/collaborations" element={<Collaborations />} />
               <Route path="/contact" element={<Contact />} />
+              
+              {/* Vertical Routes */}
+              <Route path="/verticals/marketing" element={<Marketing />} />
+              <Route path="/verticals/corporate" element={<Corporate />} />
+              <Route path="/verticals/design" element={<Design />} />
+              <Route path="/verticals/events" element={<Events />} />
+              <Route path="/verticals/startups" element={<Startups />} />
+              
               <Route path="*" element={<NotFound />} />
             </Routes>
           </main>
