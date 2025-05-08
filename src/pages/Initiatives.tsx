@@ -83,7 +83,7 @@ const Initiatives = () => {
   const [selectedInitiative, setSelectedInitiative] = useState(initiatives[0]);
   return <div className="pt-20">
       {/* Hero Section */}
-      <section className="gradient-bg text-white py-[96px] my-[28px]">
+      <section className="gradient-bg text-white py-[96px] my-[2px]">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center slide-in-top">
             <h1 className="text-4xl md:text-6xl font-bold mb-6">FLAGSHIP EVENTS</h1>
