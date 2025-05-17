@@ -27,6 +27,10 @@ const Navbar = () => {
                 src="/lovable-uploads/0b82d4a4-4489-4c88-9b5b-f8126c241dce.png" 
                 alt="E-Cell Logo" 
                 className="h-16 w-16" 
+                onError={(e) => {
+                  console.error("Failed to load E-Cell logo");
+                  e.currentTarget.src = "/placeholder.svg";
+                }}
               />
             </NavLink>
           </div>
