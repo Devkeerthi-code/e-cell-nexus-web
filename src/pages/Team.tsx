@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { Linkedin } from 'lucide-react';
 
@@ -6,187 +7,187 @@ const Team = () => {
     {
       name: 'Ruta Bhanage',
       position: 'Co-Convenor',
-      image: 'public/lovable-uploads/Ruta Bhanage.png',
+      image: '/lovable-uploads/Ruta Bhanage.png',
       linkedin: 'https://linkedin.com'
     },
     {
       name: 'Pranjal Agarwal',
       position: 'Co-Convenor',
-      image: 'public/lovable-uploads/Pranjal Agarwal.png',
+      image: '/lovable-uploads/Pranjal Agarwal.png',
       linkedin: 'https://linkedin.com'
     }
    ];
   const humanResources = [ {
     name: 'Dev Mandoli',
     position: 'Executive',
-    image: 'public/lovable-uploads/DEv Mandoli.png',
+    image: '/lovable-uploads/Dev Mandoli.png',
     linkedin: 'https://linkedin.com'
   },
   {
     name: 'Vansh Goel',
     position: 'Executive',
-    image: 'public/lovable-uploads/Vansh goel.png',
+    image: '/lovable-uploads/Vansh goel.png',
     linkedin: 'https://linkedin.com'
   } ];
   const financeAndManagement = [ 
     {
       name: 'Vachana P',
       position: 'Executive',
-      image: 'public/lovable-uploads/Vachana P.png',
+      image: '/lovable-uploads/Vachana P.png',
       linkedin: 'https://linkedin.com'
     }
    ];
   const corporatePartnership = [ {
       name: 'Ankshith Shetty',
       position: 'Executive',
-      image: 'public/lovable-uploads/Ankshith Shetty.png',
+      image: '/lovable-uploads/Ankshith Shetty.png',
       linkedin: 'https://linkedin.com'
     },
     {
       name: 'Sinchan Rai',
       position: 'Executive',
-      image: 'public/lovable-uploads/Sinchan Rai.png',
+      image: '/lovable-uploads/Sinchan Rai.png',
       linkedin: 'https://linkedin.com'
     },
     {
       name: 'Bhavik Bafna',
       position: 'Executive',
-      image: 'public/lovable-uploads/Bhavik Bafna.png',
+      image: '/lovable-uploads/Bhavik Bafna.png',
       linkedin: 'https://linkedin.com'
     } ];
   const eventsAndOperations = [
     {
       name: 'Shiksha Pandey',
       position: 'Executive',
-      image: 'public/lovable-uploads/Shiksha Pandey.png',
+      image: '/lovable-uploads/Shiksha Pandey.png',
       linkedin: 'https://linkedin.com'
     },
     {
       name: 'Vishnu Singh',
       position: 'Executive',
-      image: 'public/lovable-uploads/Vishnu Singh.png',
+      image: '/lovable-uploads/Vishnu Singh.png',
       linkedin: 'https://linkedin.com'
     },
     {
       name: 'Atreyo C',
       position: 'Executive',
-      image: 'public/lovable-uploads/Atreyo C.png',
+      image: '/lovable-uploads/Atreyo C.png',
       linkedin: 'https://linkedin.com'
     },
     {
       name: 'Ashima Garg',
       position: 'Coordinator',
-      image: 'public/lovable-uploads/Ashima Garg.png',
+      image: '/lovable-uploads/Ashima Garg.png',
       linkedin: 'https://linkedin.com'
     },
     {
       name: 'N Jashvanth Reddy',
       position: 'Coordinator',
-      image: 'public/lovable-uploads/N Jashvanth Reddy.png',
+      image: '/lovable-uploads/N Jashvanth Reddy.png',
       linkedin: 'https://linkedin.com'
     },
     {
       name: 'Sailesh Kumar',
       position: 'Coordinator',
-      image: 'public/lovable-uploads/Sailesh Kumar.png',
+      image: '/lovable-uploads/Sailesh Kumar.png',
       linkedin: 'https://linkedin.com'
     }
    ];
   const marketingAndPR = [ {
     name: 'Kaustabh Bhardwaj',
     position: 'Executive',
-    image: 'public/lovable-uploads/Kaustabh Bhardwaj.png',
+    image: '/lovable-uploads/Kaustabh Bhardwaj.png',
     linkedin: 'https://linkedin.com'
   },
   {
     name: 'Vineeth Kumar',
     position: 'Executive',
-    image: 'public/lovable-uploads/Vineeth Kumar.png',
+    image: '/lovable-uploads/Vineeth kumar.png',
     linkedin: 'https://linkedin.com'
   },
   {
     name: 'Rhythm Agarwal',
     position: 'Coordinator',
-    image: 'public/lovable-uploads/Rhythm agarwal.png',
+    image: '/lovable-uploads/Rhythm agarwal.png',
     linkedin: 'https://linkedin.com'
   },
   {
     name: 'Riya Singh',
     position: 'Coordinator',
-    image: 'public/lovable-uploads/Riya Singh.png',
+    image: '/lovable-uploads/Riya Singh.png',
     linkedin: 'https://linkedin.com'
   },
   {
     name: 'Yash Lohia',
     position: 'Coordinator',
-    image: 'public/lovable-uploads/Yash Lohia.png',
+    image: '/lovable-uploads/Yash Lohia.png',
     linkedin: 'https://linkedin.com'
   }
   ];
   const designAndTech = [ {
     name: 'Lekha Bagalkot',
     position: 'Executive',
-    image: 'public/lovable-uploads/Lekha Bagalkot.png',
+    image: '/lovable-uploads/Lekha Bagalkot.png',
     linkedin: 'https://linkedin.com'
   },
   {
     name: 'Pranav Rao',
     position: 'Executive',
-    image: 'public/lovable-uploads/Pranav Rao.png',
+    image: '/lovable-uploads/Pranav Rao.png',
     linkedin: 'https://linkedin.com'
   },
   {
     name: 'Tushar Kompella',
     position: 'Executive',
-    image: 'public/lovable-uploads/Tushar Kompella.png',
+    image: '/lovable-uploads/Tushar Kompella.png',
     linkedin: 'https://linkedin.com'
   },
   {
     name: 'Arnav Jain',
     position: 'Coordinator',
-    image: 'public/lovable-uploads/Arnav Jain.png',
+    image: '/lovable-uploads/Arnav Jain.png',
     linkedin: 'https://linkedin.com'
   },
   {
     name: 'Aryan',
     position: 'Coordinator',
-    image: 'public/lovable-uploads/Aryan.png',
+    image: '/lovable-uploads/Aryan.png',
     linkedin: 'https://linkedin.com'
   } ];
   const startupsAndInnovation = [  {
     name: 'Harshith Kothari',
     position: 'Executive',
-    image: 'public/lovable-uploads/Harshith Kothari.png',
+    image: '/lovable-uploads/Harshith Kothari.png',
     linkedin: 'https://linkedin.com'
   },
   {
     name: 'Deva Dikshith',
     position: 'Executive',
-    image: 'public/lovable-uploads/Deva Dikshith.png',
+    image: '/lovable-uploads/Deva Dikshith.png',
     linkedin: 'https://linkedin.com'
   },
   {
     name: 'Rohit Suresh',
     position: 'Executive',
-    image: 'public/lovable-uploads/Rohit Suresh.png',
+    image: '/lovable-uploads/Rohit Suresh.png',
     linkedin: 'https://linkedin.com'
   },
   {
     name: 'Eshwar T',
     position: 'Coordinator',
-    image: 'public/lovable-uploads/Eshwar T.png',
+    image: '/lovable-uploads/Eshwar T.png',
     linkedin: 'https://linkedin.com'
   },
   {
     name: 'Balesh T',
     position: 'Coordinator',
-    image: 'public/lovable-uploads/Balesh T.png',
+    image: '/lovable-uploads/Balesh T.png',
     linkedin: 'https://linkedin.com'
   },
   {
     name: 'Syed Farhan Ashraf',
     position: 'Coordinator',
-    image: 'public/lovable-uploads/Syed Farhan Ashraf.png',
+    image: '/lovable-uploads/Syed Farhan Ashraf.png',
     linkedin: 'https://linkedin.com'
   }];
 
