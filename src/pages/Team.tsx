@@ -200,7 +200,15 @@ const Team = () => {
             {team.map((member, index) => (
               <div key={index} className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition duration-300">
                 <div className="h-64 overflow-hidden">
-                  <img src={member.image} alt={member.name} className="w-full h-full object-cover object-center" />
+                  <img 
+                    src={member.image} 
+                    alt={member.name} 
+                    className="w-full h-full object-cover object-center" 
+                    onError={(e) => {
+                      console.error(`Failed to load image: ${member.image}`);
+                      e.currentTarget.src = "/placeholder.svg";
+                    }}
+                  />
                 </div>
                 <div className="p-6">
                   <h3 className="font-bold text-lg mb-1">{member.name}</h3>
