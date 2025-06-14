@@ -24,7 +24,7 @@ const Navbar = () => {
           <div className="flex items-center gap-4">
             <NavLink to="/" className="flex items-center">
               <img 
-                src="/lovable-uploads/0b82d4a4-4489-4c88-9b5b-f8126c241dce.png" 
+                src="lovable-uploads/ecell-logo.png" 
                 alt="E-Cell Logo" 
                 className="h-16 w-16" 
                 onError={(e) => {
