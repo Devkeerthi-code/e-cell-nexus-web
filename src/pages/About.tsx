@@ -109,7 +109,7 @@ const About = () => {
               <p className="text-lg text-gray-700 mb-8 text-center">
                 E-Cell RVCE operates through five specialized verticals, each focused on different aspects of entrepreneurship and innovation.
               </p>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 justify-center">
                 <VerticalCard title="Marketing & PR" description="Promoting entrepreneurial activities and managing E-Cell's brand identity across various platforms." icon={Megaphone} color="#9b87f5" route="/verticals/marketing" />
                 <VerticalCard title="Corporate Partnerships" description="Building relationships with companies and securing sponsorships for E-Cell activities." icon={Handshake} color="#7E69AB" route="/verticals/corporate" />
                 <VerticalCard title="Design & Tech" description="Creating digital assets and managing technical aspects of E-Cell's initiatives." icon={Paintbrush} color="#6E59A5" route="/verticals/design" />

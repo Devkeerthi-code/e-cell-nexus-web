@@ -1,6 +1,7 @@
 import React from 'react';
 import { Instagram, Linkedin, Mail, Phone, MapPin, ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+
 const Contact = () => {
   return <div className="pt-20">
       {/* Hero Section */}
@@ -33,8 +34,8 @@ const Contact = () => {
                   </div>
                   <div>
                     <h3 className="font-semibold text-lg">Email</h3>
-                    <a href="mailto:ecell@example.com" className="text-gray-700 hover:text-ecell-blue transition">
-                      ecell@example.com
+                    <a href="mailto:e_cell@rvce.edu.in" className="text-gray-700 hover:text-ecell-blue transition">
+                    e_cell@rvce.edu.in
                     </a>
                   </div>
                 </div>
@@ -45,9 +46,9 @@ const Contact = () => {
                   </div>
                   <div>
                     <h3 className="font-semibold text-lg">Phone</h3>
-                    <a href="tel:+1234567890" className="text-gray-700 hover:text-ecell-blue transition">
-                      +1 (234) 567-890
-                    </a>
+                    
+                    tel: +91 6265673155, +91 82375 21779
+                    
                   </div>
                 </div>
 
@@ -58,16 +59,16 @@ const Contact = () => {
                   <div>
                     <h3 className="font-semibold text-lg">Location</h3>
                     <p className="text-gray-700">
-                      E-Cell Office, Campus Center<br />
-                      University Campus<br />
-                      City, State, Country
+                      RV College of Engineering<br />
+                      Bangalore, Karnataka - 560059<br />
+                      India
                     </p>
                   </div>
                 </div>
               </div>
 
               <div className="mt-12">
-                <h3 className="font-semibold text-lg mb-4">Follow us</h3>
+                
                 <div className="flex gap-4">
                   
                   
@@ -81,7 +82,7 @@ const Contact = () => {
               <p className="text-gray-700 mb-8 text-center">
                 Fill out our Google Form to send us your message. We'll get back to you as soon as possible!
               </p>
-              <a href="https://forms.google.com/your-google-form-url" target="_blank" rel="noopener noreferrer" className="no-underline">
+              <a href="https://docs.google.com/forms/d/e/1FAIpQLSfAMN5yzDoLJKFiP76MSO9GgEd0r2GQ2OCBQ6XSUV1Flpu5NQ/viewform?usp=sharing&ouid=100252265395895566323" target="_blank" rel="noopener noreferrer" className="no-underline">
                 <Button className="bg-ecell-blue hover:bg-blue-700 text-white px-8 py-6 rounded-md transition duration-300 flex items-center justify-center text-lg">
                   Go to Contact Form <ExternalLink size={16} className="ml-2" />
                 </Button>
@@ -92,4 +93,5 @@ const Contact = () => {
       </section>
     </div>;
 };
+
 export default Contact;
