@@ -166,12 +166,12 @@ const Team = () => {
           <h2 className="text-3xl font-bold mb-16 text-center">{title}</h2>
           <div className="flex justify-center">
             <div
-              className={`grid gap-x-8 gap-y-12 ${
+              className={`grid gap-x-4 gap-y-8 ${
                 team.length === 1
                   ? 'grid-cols-1'
                   : team.length === 2
-                  ? 'grid-cols-1 sm:grid-cols-2'
-                  : 'grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4'
+                  ? 'grid-cols-2'
+                  : 'grid-cols-2 md:grid-cols-3 lg:grid-cols-4'
               }`}
             >
               {team.map((member, index) => (
@@ -179,7 +179,7 @@ const Team = () => {
                   key={index}
                   className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition duration-300 transform hover:-translate-y-1"
                 >
-                  <div className="w-48 h-48 mx-auto overflow-hidden flex items-center justify-center p-4">
+                  <div className="w-36 h-36 sm:w-48 sm:h-48 mx-auto overflow-hidden flex items-center justify-center p-3">
                     <img
                       src={member.image}
                       alt={member.name}
@@ -190,9 +190,9 @@ const Team = () => {
                       }}
                     />
                   </div>
-                  <div className="p-6 text-center">
-                    <h3 className="font-bold text-lg mb-2">{member.name}</h3>
-                    <p className="text-gray-600">{member.position}</p>
+                  <div className="p-4 sm:p-6 text-center">
+                    <h3 className="font-bold text-base sm:text-lg mb-2">{member.name}</h3>
+                    <p className="text-gray-600 text-sm sm:text-base">{member.position}</p>
                   </div>
                 </div>
               ))}
