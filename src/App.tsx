@@ -1,62 +1,34 @@
-
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Navbar from "@/components/layout/Navbar";
-import Footer from "@/components/layout/Footer";
-
-// Pages
-import Home from "./pages/Home";
-import About from "./pages/About";
-import Initiatives from "./pages/Initiatives";
-import Team from "./pages/Team";
-import Collaborations from "./pages/Collaborations";
-import Contact from "./pages/Contact";
-import NotFound from "./pages/NotFound";
-
-// Vertical Pages
-import Marketing from "./pages/verticals/Marketing";
-import Corporate from "./pages/verticals/Corporate";
-import Design from "./pages/verticals/Design";
-import Events from "./pages/verticals/Events";
-import Startups from "./pages/verticals/Startups";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import Layout from "@/components/layout/Layout";
+import Home from "@/pages/Home";
+import Events from "@/pages/Events";
+import Programs from "@/pages/Programs";
+import Join from "@/pages/Join";
+import Gallery from "@/pages/Gallery";
+import Kit from "@/pages/Kit";
+import Faq from "@/pages/Faq";
+import NotFound from "@/pages/NotFound";
 
 const queryClient = new QueryClient();
 
-const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
+export default function App() {
+  return (
+    <QueryClientProvider client={queryClient}>
       <BrowserRouter>
-        <div className="flex flex-col min-h-screen">
-          <Navbar />
-          <main className="flex-grow">
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/about" element={<About />} />
-              <Route path="/initiatives" element={<Initiatives />} />
-              <Route path="/team" element={<Team />} />
-              <Route path="/collaborations" element={<Collaborations />} />
-              <Route path="/contact" element={<Contact />} />
-              
-              {/* Vertical Routes */}
-              <Route path="/verticals/marketing" element={<Marketing />} />
-              <Route path="/verticals/corporate" element={<Corporate />} />
-              <Route path="/verticals/design" element={<Design />} />
-              <Route path="/verticals/events" element={<Events />} />
-              <Route path="/verticals/startups" element={<Startups />} />
-              
-              <Route path="*" element={<NotFound />} />
-            </Routes>
-          </main>
-          <Footer />
-        </div>
+        <Routes>
+          <Route element={<Layout />}>
+            <Route path="/" element={<Home />} />
+            <Route path="/events" element={<Events />} />
+            <Route path="/programs" element={<Programs />} />
+            <Route path="/join" element={<Join />} />
+            <Route path="/gallery" element={<Gallery />} />
+            <Route path="/kit" element={<Kit />} />
+            <Route path="/faq" element={<Faq />} />
+            <Route path="*" element={<NotFound />} />
+          </Route>
+        </Routes>
       </BrowserRouter>
-    </TooltipProvider>
-  </QueryClientProvider>
-);
-
-export default App;
+    </QueryClientProvider>
+  );
+}

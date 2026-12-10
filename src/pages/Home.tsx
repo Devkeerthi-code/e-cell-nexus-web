@@ -1,191 +1,63 @@
-import { ArrowRight } from "lucide-react";
-import { Link } from "react-router-dom";
-const Home = () => {
-  // Sample upcoming events
+import { useRef } from "react";
+import { usePageContent } from "@/content";
+import { usePageMeta } from "@/lib/usePageMeta";
+import { SmartLink } from "@/components/SmartLink";
+import { Hero } from "@/components/home/Hero";
+import { Marquee } from "@/components/home/Marquee";
+import { Summit } from "@/components/home/Summit";
+import { Chronometer } from "@/components/home/Chronometer";
+import { Maglev } from "@/components/home/Maglev";
+import { Speakers, Sponsors } from "@/components/home/Monoliths";
+import { Orbit } from "@/components/home/Orbit";
+import { DropLine } from "@/components/home/DropLine";
 
-  // Sample latest updates
-  const latestUpdates = [{
-    id: 1,
-    title: "Blog Post",
-    content: "How our E-Cell is fostering entrepreneurial talent on campus",
-    image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&q=80"
-  }, {
-    id: 2,
-    title: "Workshop",
-    content: "Design Thinking and Innovation: A Practical Approach",
-    image: "https://images.unsplash.com/photo-1558403194-611308249627?auto=format&fit=crop&q=80"
-  }, {
-    id: 3,
-    title: "Event",
-    content: "Recap: E-Cell Orientation for First Year Students",
-    image: "https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&q=80"
-  }];
+export default function Home() {
+  const home = usePageContent("home");
+  usePageMeta(home.meta);
+  const page = useRef<HTMLDivElement>(null);
 
-  // Sample blog posts
-  const blogPosts = [{
-    id: 1,
-    title: "The Rise of Student Startups",
-    excerpt: "How college entrepreneurs are changing the business landscape",
-    author: "Riya Sharma",
-    date: "April 25, 2025",
-    image: "https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?auto=format&fit=crop&q=80"
-  }, {
-    id: 2,
-    title: "Funding 101: A Guide for First-Time Founders",
-    excerpt: "Understanding the basics of startup funding rounds",
-    author: "Arjun Patel",
-    date: "April 18, 2025",
-    image: "https://images.unsplash.com/photo-1579532537598-459ecdaf39cc?auto=format&fit=crop&q=80"
-  }, {
-    id: 3,
-    title: "Building Your MVP on a Student Budget",
-    excerpt: "Resources and strategies for lean product development",
-    author: "Neha Reddy",
-    date: "April 10, 2025",
-    image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&q=80"
-  }];
-
-  // Sample newsletter issues
-  const newsletterIssues = [{
-    id: 1,
-    title: "May 2025 Newsletter",
-    excerpt: "Updates on startup funding opportunities and campus events",
-    date: "May 1, 2025",
-    image: "https://images.unsplash.com/photo-1596526131083-e8c633c948d2?auto=format&fit=crop&q=80"
-  }, {
-    id: 2,
-    title: "April 2025 Newsletter",
-    excerpt: "Highlights from our entrepreneurship workshop series",
-    date: "April 1, 2025",
-    image: "https://images.unsplash.com/photo-1512758017271-d7b84c2113f1?auto=format&fit=crop&q=80"
-  }, {
-    id: 3,
-    title: "March 2025 Newsletter",
-    excerpt: "Interviews with successful alumni entrepreneurs",
-    date: "March 1, 2025",
-    image: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&q=80"
-  }];
-  return <div className="flex flex-col min-h-screen">
-      {/* Hero Section */}
-      <section className="gradient-bg text-white pt-36 pb-24 py-[120px] my-[105px]">
-        <div className="container mx-auto px-4">
-          <div className="flex flex-col items-center text-center max-w-3xl mx-auto my-[10px]">
-            <h1 className="text-4xl font-bold mb-6 slide-in-top my-[2px] md:text-6xl">ENTREPRENEURSHIP CELL</h1>
-            <p className="text-xl md:text-2xl mb-8 text-gray-300 font-poppins font-regular slide-in-left py-0 text-left mx-0 my-[-25px]">
-              RV College of Engineering
-            </p>
-            <h2 className="mb-12 tracking-wider slide-in-right font-medium text-2xl font-poppins">
-              Kindle. Create. Incubate.
-            </h2>
-            <p className="text-gray-300 max-w-2xl mx-auto slide-in-bottom font-poppins font-light">
-              Situated at the heart of our academic institution, the E-Cell
-              is a hub of innovation and creativity.
-            </p>
-            <div className="mt-10 flex gap-4 slide-in-bottom" style={{
-            animationDelay: "0.3s"
-          }}>
-              <Link to="/about" className="bg-ecell-blue hover:bg-blue-700 text-white px-8 py-3 rounded-md transition duration-300">
-                Learn More
-              </Link>
-              <Link to="/initiatives" className="border border-white hover:bg-white hover:text-black text-white px-8 py-3 rounded-md transition duration-300">
-                Our Events
-              </Link>
-            </div>
+  return (
+    <div ref={page} className="relative overflow-hidden">
+      <Hero hero={home.hero} />
+      <div aria-hidden="true" className="relative z-[1] bg-cream text-graphite">
+        <Marquee
+          items={home.hero.ticker}
+          duration={24 / 2}
+          minItems={5}
+          trackClassName="flex gap-10 py-[18px] pr-10 font-display text-[40px] leading-none tracking-[0.04em]"
+          staticClassName="justify-center"
+          render={(word, i) => (
+            <span key={`${word}-${i}`} className="flex gap-10">
+              <span>{word}</span>
+              <span className="text-gold-deep">✦</span>
+            </span>
+          )}
+        />
+      </div>
+      <Summit summit={home.summit} />
+      <Chronometer milestones={home.milestones} />
+      <Maglev startups={home.startups} />
+      <Speakers speakers={home.speakers} />
+      <Orbit team={home.team} />
+      <Sponsors sponsors={home.sponsors} />
+      <section id="contact" className="relative z-[1] px-6 py-11 text-center md:py-[120px]">
+        <div className="mx-auto max-w-[900px] bg-graphite py-6">
+          <h2 className="m-0 font-display text-[clamp(64px,9vw,136px)] font-normal leading-[0.88]">
+            {home.contact.line1}
+            <br />
+            <span className="text-gold">{home.contact.line2}</span>
+          </h2>
+          <div className="mt-11 flex flex-wrap justify-center gap-3">
+            <SmartLink href={home.contact.primaryCta.href} className="btn btn-gold px-8">
+              {home.contact.primaryCta.label}
+            </SmartLink>
+            <SmartLink href={home.contact.secondaryCta.href} className="btn btn-outline px-8">
+              {home.contact.secondaryCta.label}
+            </SmartLink>
           </div>
         </div>
       </section>
-
-      
-
-      {/* Latest Updates Section */}
-      <section className="py-20">
-        <div className="container mx-auto px-4">
-          <div className="flex justify-between items-center mb-12">
-            <h2 className="text-3xl font-bold text-ecell-dark slide-in-left">LATEST AT E-CELL</h2>
-            <Link to="/updates" className="flex items-center text-ecell-blue hover:text-blue-700 transition-colors slide-in-right">
-              View All <ArrowRight size={16} className="ml-1" />
-            </Link>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {latestUpdates.map((update, index) => <div key={update.id} className="flex flex-col bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition duration-300 slide-in-bottom" style={{
-            animationDelay: `${0.1 * index}s`
-          }}>
-                <div className="h-48 overflow-hidden">
-                  <img src={update.image} alt={update.title} className="w-full h-full object-cover transition-transform duration-500 hover:scale-110" />
-                </div>
-                <div className="p-6 flex flex-col flex-grow">
-                  <span className="text-sm text-ecell-blue font-semibold uppercase mb-2">{update.title}</span>
-                  <h3 className="text-lg font-bold mb-4">{update.content}</h3>
-                  <Link to={`/updates/${update.id}`} className="text-ecell-blue hover:text-blue-700 font-medium flex items-center mt-auto">
-                    Read more <ArrowRight size={16} className="ml-1" />
-                  </Link>
-                </div>
-              </div>)}
-          </div>
-        </div>
-      </section>
-
-      {/* Blogs Section */}
-      <section className="py-20 bg-ecell-gray">
-        <div className="container mx-auto px-4">
-          <div className="flex justify-between items-center mb-12">
-            <h2 className="text-3xl font-bold text-ecell-dark slide-in-left">BLOGS</h2>
-            <Link to="/blogs" className="flex items-center text-ecell-blue hover:text-blue-700 transition-colors slide-in-right">
-              View All <ArrowRight size={16} className="ml-1" />
-            </Link>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {blogPosts.map((post, index) => <div key={post.id} className="flex flex-col bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition duration-300 slide-in-bottom" style={{
-            animationDelay: `${0.1 * index}s`
-          }}>
-                <div className="h-48 overflow-hidden">
-                  <img src={post.image} alt={post.title} className="w-full h-full object-cover transition-transform duration-500 hover:scale-110" />
-                </div>
-                <div className="p-6 flex flex-col flex-grow">
-                  <span className="text-sm text-gray-500 mb-2">{post.date} • By {post.author}</span>
-                  <h3 className="text-xl font-bold mb-2">{post.title}</h3>
-                  <p className="text-gray-600 mb-4 line-clamp-2">{post.excerpt}</p>
-                  <Link to={`/blogs/${post.id}`} className="text-ecell-blue hover:text-blue-700 font-medium flex items-center mt-auto">
-                    Read article <ArrowRight size={16} className="ml-1" />
-                  </Link>
-                </div>
-              </div>)}
-          </div>
-        </div>
-      </section>
-
-      {/* Weekly Newsletter Section */}
-      <section className="py-20">
-        <div className="container mx-auto px-4">
-          <div className="flex justify-between items-center mb-12">
-            <h2 className="text-3xl font-bold text-ecell-dark slide-in-left">WEEKLY NEWSLETTER</h2>
-            <Link to="/newsletter" className="flex items-center text-ecell-blue hover:text-blue-700 transition-colors slide-in-right">
-              View All <ArrowRight size={16} className="ml-1" />
-            </Link>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {newsletterIssues.map((issue, index) => <div key={issue.id} className="flex flex-col bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition duration-300 slide-in-bottom" style={{
-            animationDelay: `${0.1 * index}s`
-          }}>
-                <div className="h-48 overflow-hidden">
-                  <img src={issue.image} alt={issue.title} className="w-full h-full object-cover transition-transform duration-500 hover:scale-110" />
-                </div>
-                <div className="p-6 flex flex-col flex-grow">
-                  <span className="text-sm text-ecell-blue font-semibold uppercase mb-2">Newsletter</span>
-                  <h3 className="text-lg font-bold mb-2">{issue.title}</h3>
-                  <p className="text-gray-600 mb-4 line-clamp-2">{issue.excerpt}</p>
-                  <span className="text-sm text-gray-500 mb-4">{issue.date}</span>
-                  <Link to={`/newsletter/${issue.id}`} className="text-ecell-blue hover:text-blue-700 font-medium flex items-center mt-auto">
-                    Read issue <ArrowRight size={16} className="ml-1" />
-                  </Link>
-                </div>
-              </div>)}
-          </div>
-        </div>
-      </section>
-    </div>;
-};
-export default Home;
+      <DropLine page={page} />
+    </div>
+  );
+}

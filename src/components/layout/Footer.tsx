@@ -1,101 +1,58 @@
-import React from "react";
-import { NavLink } from "react-router-dom";
-import { Instagram, Linkedin, Mail, Phone, Youtube } from "lucide-react";
-import XLogo from "@/components/ui/XLogo";
+import { usePageContent } from "@/content";
+import { SmartLink } from "@/components/SmartLink";
 
-const Footer = () => {
-  const currentYear = new Date().getFullYear();
+export function Footer() {
+  const site = usePageContent("site");
+  const socials = [
+    { label: "Instagram", href: site.socials.instagram },
+    { label: "LinkedIn", href: site.socials.linkedin },
+    { label: "X", href: site.socials.x },
+    { label: "Facebook", href: site.socials.facebook },
+    { label: "YouTube", href: site.socials.youtube },
+  ].filter((s): s is { label: string; href: string } => !!s.href);
+
   return (
-    <footer className="bg-black text-white pt-16 pb-8">
-      <div className="container mx-auto px-4">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
-          <div>
-            <div className="flex items-center gap-4 mb-8">
-              <img src="/lovable-uploads/ecell-logo.png" alt="E-Cell Logo" className="h-16 w-16" />
-              <div className="flex flex-col">
-                <h3 className="text-xl font-poppins font-semibold">E-CELL RVCE</h3>
-                <p className="text-gray-400 font-poppins text-sm">
-                  Kindle. Create. Incubate.
-                </p>
-              </div>
+    <>
+      <footer className="relative z-[1] border-t border-line-soft bg-graphite">
+        <div className="mx-auto grid max-w-page grid-cols-2 gap-6 px-6 pb-8 pt-11 text-[15px] md:grid-cols-[repeat(auto-fit,minmax(200px,1fr))] md:gap-9 md:pt-16">
+          <div className="col-span-2 md:col-span-1">
+            <div className="font-display text-[34px] leading-none">
+              E-CELL <span className="text-gold">RVCE</span>
             </div>
-            <div className="flex gap-6">
-              <a 
-                href="https://www.instagram.com/ecell_rvce/?hl=en" 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                className="hover:text-ecell-blue transition-colors"
-              >
-                <Instagram className="w-6 h-6" />
-              </a>
-              <a 
-                href="https://www.linkedin.com/company/entrepreneurship-cell-rvce/posts/?feedView=all" 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                className="hover:text-ecell-blue transition-colors"
-              >
-                <Linkedin className="w-6 h-6" />
-              </a>
-              <a 
-                href="https://twitter.com/ecell_rvce" 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                className="hover:text-ecell-blue transition-colors"
-              >
-                <XLogo className="w-5 h-5" />
-              </a>
-              <a 
-                href="https://youtube.com/@e-cellrvce" 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                className="hover:text-ecell-blue transition-colors"
-              >
-                <Youtube className="w-6 h-6" />
-              </a>
-            </div>
+            <address className="m-0 mt-2.5 not-italic leading-relaxed text-muted">
+              {site.address.map((line) => (
+                <span key={line} className="block">
+                  {line}
+                </span>
+              ))}
+              <span className="block">{site.facultyCoordinator}</span>
+            </address>
+            <a href={`mailto:${site.email}`} className="mt-2.5 inline-block text-gold">
+              {site.email}
+            </a>
           </div>
-          
-          <div>
-            <h4 className="text-lg font-poppins font-semibold mb-6">Quick Links</h4>
-            <ul className="space-y-4">
-              <li><NavLink to="/" className="text-gray-400 hover:text-white transition font-poppins">Home</NavLink></li>
-              <li><NavLink to="/about" className="text-gray-400 hover:text-white transition font-poppins">About Us</NavLink></li>
-              <li><NavLink to="/initiatives" className="text-gray-400 hover:text-white transition font-poppins">Initiatives</NavLink></li>
-              <li><NavLink to="/team" className="text-gray-400 hover:text-white transition font-poppins">Team</NavLink></li>
-              <li><NavLink to="/collaborations" className="text-gray-400 hover:text-white transition font-poppins">Collaborations</NavLink></li>
-              <li><NavLink to="/contact" className="text-gray-400 hover:text-white transition font-poppins">Contact</NavLink></li>
-            </ul>
-          </div>
-          
-          <div>
-            <h4 className="text-lg font-poppins font-semibold mb-6">Contact Us</h4>
-            <div className="space-y-4">
-              <div className="flex items-center gap-3">
-                <Mail className="w-5 h-5 text-ecell-blue flex-shrink-0" />
-                <a 
-                  href="mailto:e_cell@rvce.edu.in" 
-                  className="text-gray-400 hover:text-white transition font-poppins"
-                >
-                  e_cell@rvce.edu.in
-                </a>
-              </div>
-              <div className="flex items-start gap-3">
-                <Phone className="w-5 h-5 text-ecell-blue flex-shrink-0 mt-1" />
-                <div className="text-gray-400 font-poppins">
-                  +91 6265673155<br />
-                  +91 8237521779
-                </div>
-              </div>
-            </div>
-          </div>
+          {site.footerColumns.map((col) => (
+            <nav key={col.title} aria-label={col.title} className="flex flex-col gap-2.5">
+              <div className="kicker text-gold">{col.title.toUpperCase()}</div>
+              {col.links.map((l) => (
+                <SmartLink key={l.href} href={l.href} className="no-underline">
+                  {l.label}
+                </SmartLink>
+              ))}
+            </nav>
+          ))}
+          <nav aria-label="Social" className="flex flex-col gap-2.5">
+            <div className="kicker text-gold">FOLLOW</div>
+            {socials.map((s) => (
+              <SmartLink key={s.label} href={s.href} className="no-underline">
+                {s.label}
+              </SmartLink>
+            ))}
+          </nav>
         </div>
-        
-        <div className="pt-8 border-t border-gray-800 text-center text-gray-500">
-          <p className="font-poppins">© {currentYear} E-Cell RVCE. All rights reserved.</p>
-        </div>
-      </div>
-    </footer>
+        <div className="mx-auto max-w-page border-t border-line-soft p-6 text-sm text-dim">{site.copyright}</div>
+      </footer>
+      <p className="m-0 bg-graphite px-4 pb-2.5 pt-3.5 text-center text-[9px] tracking-[0.12em] text-ghost">{site.credit}</p>
+    </>
   );
-};
-
-export default Footer;
+}

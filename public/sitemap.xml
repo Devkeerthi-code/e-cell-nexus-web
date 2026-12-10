@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- [Replace https://example.com with the live domain before launch] -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://example.com/</loc></url>
+  <url><loc>https://example.com/events</loc></url>
+  <url><loc>https://example.com/programs</loc></url>
+  <url><loc>https://example.com/join</loc></url>
+  <url><loc>https://example.com/gallery</loc></url>
+  <url><loc>https://example.com/kit</loc></url>
+  <url><loc>https://example.com/faq</loc></url>
+</urlset>
