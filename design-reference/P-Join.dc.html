@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Apply and join</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0A0A}
+a{color:#F2F0EA}a:hover{color:#E3C48E}
+input,select,textarea{font:inherit}
+.nav-menu{display:none !important}
+@media (max-width: 760px){
+.nav-links{display:none !important}
+.nav-join{display:none !important}
+.nav-menu{display:inline-flex !important}
+.pad-m{padding:24px !important}
+.tabs-scroll{display:flex !important;flex-wrap:nowrap !important;overflow-x:auto;scrollbar-width:none}
+.tabs-scroll > *{flex:0 0 auto;min-width:150px}
+.ig-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+.cd-num{font-size:38px !important}
+.st-num{font-size:26px !important}
+.orb-name{font-size:18px !important}
+.orb-lead{display:none !important}
+.hero-min{min-height:680px !important}
+.join-card{min-height:0 !important}
+}
+</style>
+</helmet>
+<div style="background: #0A0A0A; color: #F2F0EA; font-family: 'DM Sans', system-ui, sans-serif">
+
+<header style="position: relative; border-bottom: 1px solid #262626">
+<nav aria-label="Main" style="max-width: 1320px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px">
+<a href="Obsidian.dc.html" style="font-family: 'Bebas Neue', sans-serif; font-size: 30px; letter-spacing: 0.04em; text-decoration: none; line-height: 1">E-CELL <span style="color: #C9A46A">RVCE</span></a>
+<div class="nav-links" style="display: flex; flex-wrap: wrap; gap: 26px; font-size: 14px; font-weight: 500; color: #B8B5AC">
+<a href="P-Programs.dc.html" style="text-decoration: none">Programs</a>
+<a href="P-Events.dc.html" style="text-decoration: none">Events</a>
+<a href="P-Gallery.dc.html" style="text-decoration: none">Gallery</a>
+<a href="P-Kit.dc.html" style="text-decoration: none">Resource Kit</a>
+<a href="P-FAQ.dc.html" style="text-decoration: none">FAQ</a>
+</div>
+<button type="button" class="nav-menu" aria-expanded="{{menuExp}}" aria-controls="m-menu" onClick="{{toggleMenu}}" style="align-items: center; gap: 8px; height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #555555; background: transparent; color: #F2F0EA; font: inherit; font-weight: 700; font-size: 14px; cursor: pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>{{menuLabel}}</button>
+<a href="P-Join.dc.html" class="nav-join" aria-current="page" style="text-decoration: none; background: #F2F0EA; color: #0A0A0A; padding: 13px 22px; border-radius: 999px; font-weight: 700; font-size: 14px">Join E-Cell</a>
+</nav>
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
+<div id="m-menu" style="position: relative; z-index: 5; padding: 0 20px 20px; display: flex; flex-direction: column; border-bottom: 1px solid #262626; background: #0A0A0A">
+<a href="Obsidian.dc.html" style="display: block; padding: 14px 4px; border-top: 1px solid #262626; font-family: 'Bebas Neue', sans-serif; font-size: 30px; line-height: 1; text-decoration: none">Home</a>
+<a href="P-Programs.dc.html" style="display: block; padding: 14px 4px; border-top: 1px solid #262626; font-family: 'Bebas Neue', sans-serif; font-size: 30px; line-height: 1; text-decoration: none">Programs</a>
+<a href="P-Events.dc.html" style="display: block; padding: 14px 4px; border-top: 1px solid #262626; font-family: 'Bebas Neue', sans-serif; font-size: 30px; line-height: 1; text-decoration: none">Events</a>
+<a href="P-Gallery.dc.html" style="display: block; padding: 14px 4px; border-top: 1px solid #262626; font-family: 'Bebas Neue', sans-serif; font-size: 30px; line-height: 1; text-decoration: none">Gallery</a>
+<a href="P-Kit.dc.html" style="display: block; padding: 14px 4px; border-top: 1px solid #262626; font-family: 'Bebas Neue', sans-serif; font-size: 30px; line-height: 1; text-decoration: none">Resource Kit</a>
+<a href="P-FAQ.dc.html" style="display: block; padding: 14px 4px; border-top: 1px solid #262626; font-family: 'Bebas Neue', sans-serif; font-size: 30px; line-height: 1; text-decoration: none">FAQ</a>
+<a href="P-Join.dc.html" style="margin-top: 14px; text-align: center; text-decoration: none; background: #C9A46A; color: #0A0A0A; padding: 16px; border-radius: 999px; font-weight: 700">Join E-Cell</a>
+</div>
+</sc-if>
+<div style="max-width: 1280px; margin: 0 auto; padding: 56px 24px 72px">
+<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.16em; color: #C9A46A">EVERY FORM, ONE PLACE</p>
+<h1 style="margin: 14px 0 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: clamp(72px, 10vw, 150px); line-height: 0.88">Apply &amp; join</h1>
+<p style="margin: 20px 0 0; max-width: 560px; font-size: 18px; line-height: 1.6; color: #B8B5AC">Become a member, join the core team, pitch your startup or represent E-Cell at your college. Pick what you're here for.</p>
+</div>
+<div aria-hidden="true" style="position: absolute; left: 50%; bottom: 0; width: 1px; height: 56px; background: linear-gradient(180deg, rgba(201,164,106,0), #C9A46A)"></div>
+</header>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 64px 24px 0">
+<div role="radiogroup" aria-label="Choose an application" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px">
+<sc-for list="{{forms}}" as="f" hint-placeholder-count="4">
+<button type="button" role="radio" class="join-card" aria-checked="{{f.sel}}" onClick="{{f.pick}}" style="{{f.style}}">
+<span style="{{f.badge}}">{{f.status}}</span>
+<span style="font-family: 'Bebas Neue', sans-serif; font-size: 38px; line-height: 0.95; margin-top: 14px">{{f.t}}</span>
+<span style="font-size: 15px; line-height: 1.5; color: #B8B5AC; margin-top: 8px">{{f.d}}</span>
+<span style="font-size: 13px; font-weight: 700; color: #C9A46A; margin-top: auto; padding-top: 14px">{{f.time}}</span>
+</button>
+</sc-for>
+</div>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 40px 24px 0; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+<div class="pad-m" style="flex: 999 1 560px; min-width: 0; background: #111111; border: 1px solid #333333; border-radius: 28px; padding: 40px">
+<sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 20px 0">
+<div style="width: 64px; height: 64px; border-radius: 50%; background: #C9A46A; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg></div>
+<h2 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 52px; line-height: 0.95">Application received</h2>
+<p style="margin: 0; color: #B8B5AC; font-size: 17px; line-height: 1.6; max-width: 520px">You'll get a confirmation on your RVCE email. {{cur.next}}</p>
+<button type="button" onClick="{{reset}}" style="margin-top: 6px; background: transparent; color: #F2F0EA; border: 1px solid #555555; padding: 13px 22px; border-radius: 999px; font-weight: 700; cursor: pointer">Fill another form</button>
+</div>
+</sc-if>
+<sc-if value="{{showForm}}" hint-placeholder-val="{{ true }}">
+<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.16em; color: #C9A46A">{{cur.kicker}}</p>
+<h2 style="margin: 10px 0 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: clamp(44px, 4.5vw, 64px); line-height: 0.92">{{cur.t}}</h2>
+<sc-if value="{{closed}}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 24px; border: 1px solid #333333; border-radius: 18px; padding: 24px">
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #B8B5AC">Applications are closed right now. Leave your email and we'll tell you the day they reopen.</p>
+<form onSubmit="{{submit}}" style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px">
+<label for="n-email" style="position: absolute; left: -9999px">Email</label>
+<input id="n-email" type="email" required placeholder="you@college.edu" style="flex: 1 1 220px; padding: 15px 18px; background: #0A0A0A; border: 1px solid #333333; border-radius: 14px; color: #F2F0EA; font-size: 16px">
+<button type="submit" style="background: #F2F0EA; color: #0A0A0A; border: 0; padding: 15px 24px; border-radius: 999px; font-weight: 700; cursor: pointer">Notify me</button>
+</form>
+</div>
+</sc-if>
+<sc-if value="{{open}}" hint-placeholder-val="{{ true }}">
+<form onSubmit="{{submit}}" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 18px; margin-top: 28px">
+<sc-for list="{{fields}}" as="fd" hint-placeholder-count="6">
+<div style="{{fd.wrap}}">
+<label for="{{fd.id}}" style="font-size: 14px; font-weight: 700">{{fd.label}}</label>
+<sc-if value="{{fd.isText}}" hint-placeholder-val="{{ true }}"><input id="{{fd.id}}" type="{{fd.type}}" required="{{fd.req}}" pattern="{{fd.pattern}}" title="{{fd.title}}" placeholder="{{fd.ph}}" style="padding: 15px 18px; background: #0A0A0A; border: 1px solid #333333; border-radius: 14px; color: #F2F0EA; font-size: 16px"></sc-if>
+<sc-if value="{{fd.isSelect}}" hint-placeholder-val="{{ false }}"><select id="{{fd.id}}" required="{{fd.req}}" style="padding: 15px 18px; background: #0A0A0A; border: 1px solid #333333; border-radius: 14px; color: #F2F0EA; font-size: 16px"><sc-for list="{{fd.options}}" as="o" hint-placeholder-count="4"><option value="{{o.v}}">{{o.l}}</option></sc-for></select></sc-if>
+<sc-if value="{{fd.isArea}}" hint-placeholder-val="{{ false }}"><textarea id="{{fd.id}}" rows="4" placeholder="{{fd.ph}}" style="padding: 15px 18px; background: #0A0A0A; border: 1px solid #333333; border-radius: 14px; color: #F2F0EA; font-size: 16px; resize: vertical"></textarea></sc-if>
+</div>
+</sc-for>
+<div style="grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 6px">
+<button type="submit" style="background: #C9A46A; color: #0A0A0A; border: 0; padding: 17px 30px; border-radius: 999px; font-weight: 700; font-size: 16px; cursor: pointer">Submit application</button>
+<span style="font-size: 13px; color: #8C8A83">Only used for E-Cell RVCE. Never shared.</span>
+</div>
+</form>
+</sc-if>
+</sc-if>
+</div>
+
+<aside style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 34px">What happens next</h3>
+<sc-for list="{{steps}}" as="st" hint-placeholder-count="3">
+<div style="display: flex; gap: 16px; padding: 18px 0; border-top: 1px solid #333333">
+<span style="font-family: 'Bebas Neue', sans-serif; font-size: 32px; line-height: 1; color: #C9A46A">{{st.n}}</span>
+<div><div style="font-weight: 700">{{st.t}}</div><div style="margin-top: 4px; font-size: 14px; line-height: 1.55; color: #B8B5AC">{{st.d}}</div></div>
+</div>
+</sc-for>
+<a href="P-FAQ.dc.html" style="margin-top: 8px; font-weight: 700">Questions? Read the FAQ →</a>
+</aside>
+</section>
+
+<footer style="margin-top: 96px; border-top: 1px solid #262626">
+<div style="max-width: 1280px; margin: 0 auto; padding: 48px 24px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; font-size: 14px; color: #B8B5AC">
+<div><div style="font-family: 'Bebas Neue', sans-serif; font-size: 30px; line-height: 1; color: #F2F0EA">E-CELL <span style="color: #C9A46A">RVCE</span></div><div style="margin-top: 8px">RV College of Engineering, Mysuru Road, Bengaluru 560059</div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: flex-start"><a href="P-FAQ.dc.html">FAQ</a><a href="P-Events.dc.html">Events</a><a href="https://www.instagram.com/ecell_rvce/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.linkedin.com/company/entrepreneurship-cell-rvce/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="P-SignIn.dc.html" style="color: #8C8A83">Operator login</a></div>
+</div>
+</footer>
+<p style="margin: 0; padding: 14px 16px 10px; text-align: center; font-size: 9px; letter-spacing: 0.12em; color: #141414; background: #0A0A0A">Engineered and developed for E-Cell RVCE by Dev Keerthi P</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2100}}'>
+var BADGE = {
+  open: 'align-self: flex-start; background: #C9A46A; color: #0A0A0A; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700',
+  soon: 'align-self: flex-start; background: #F2F0EA; color: #0A0A0A; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700',
+  rolling: 'align-self: flex-start; border: 1px solid #C9A46A; color: #C9A46A; padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 700',
+  closed: 'align-self: flex-start; background: #262626; color: #B8B5AC; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700'
+};
+var BRANCHES = ['Choose your branch', 'CSE', 'ISE', 'ECE', 'EEE', 'ME', 'CV', 'AIML', 'Other'];
+var YEARS = ['Choose your year', '1st year', '2nd year', '3rd year', '4th year', 'MBA / M.Tech'];
+var COMMON = [
+  { id: 'name', label: 'Full name', type: 'text', ph: '[Your name]' },
+  { id: 'email', label: 'RVCE email', type: 'email', ph: 'you@rvce.edu.in', pattern: '[^@\\s]+@rvce\\.edu\\.in', title: 'Use your @rvce.edu.in email' },
+  { id: 'branch', label: 'Branch', select: BRANCHES },
+  { id: 'year', label: 'Year', select: YEARS }
+];
+var FORMS = [
+  { key: 'member', t: 'Become a member', kind: 'open', status: 'Open', d: 'Get early access to events, the newsletter and the members group.', time: 'Takes 2 minutes', kicker: 'MEMBERSHIP · FREE',
+    next: 'You will be added to the members group within a week.',
+    extra: [{ id: 'want', label: 'What do you want from E-Cell?', area: true, ph: 'Meet co-founders, learn to pitch, find an internship…' }] },
+  { key: 'core', t: 'Join E-Cell', kind: 'closed', status: 'Closed · reopens [Oct 2027]', d: 'Pick a vertical — Corporate Partnerships, Events & Operations, Startup & Innovation, Media & Tech or Marketing & PR.', time: 'Recruitment runs once a year', kicker: 'RECRUITMENT · 2026 INTAKE COMPLETE',
+    next: 'Shortlisted applicants are invited to a group discussion, then an interview.',
+    steps: [{ n: '01', t: 'Google Form', d: 'Fill in your details and choose the vertical you want to join.' }, { n: '02', t: 'Group discussion', d: 'A topic on recent trends or current affairs — we look at communication, awareness and attentiveness.' }, { n: '03', t: 'Interview', d: 'Strategic questions and real-life scenarios to see how you think on your feet.' }],
+    extra: [{ id: 'vert', label: 'Vertical', select: ['Choose a vertical', 'Corporate Partnerships', 'Events & Operations', 'Startup & Innovation', 'Media & Tech', 'Marketing & PR'] }, { id: 'why', label: 'Why this vertical?', area: true, ph: 'A few lines is enough.' }] },
+  { key: 'pitch', t: 'Pitch your startup', kind: 'rolling', status: 'Rolling', d: 'Get feedback from the Startup & Innovation team and a path into events like Hult Prize and SCALE Access.', time: 'Takes 6 minutes', kicker: 'FOUNDERS',
+    next: 'A mentor will review your pitch and reply within 10 days.',
+    extra: [{ id: 'sname', label: 'Startup name', type: 'text', ph: '[Startup]' }, { id: 'stage', label: 'Stage', select: ['Choose a stage', 'Idea', 'Prototype / MVP', 'Early revenue', 'Raising'] }, { id: 'deck', label: 'Pitch deck link', type: 'url', ph: 'https://' }, { id: 'prob', label: 'The problem, in two lines', area: true, ph: '' }] },
+  { key: 'ca', t: 'Campus Ambassador', kind: 'closed', status: 'Closed', d: 'Represent E-Cell RVCE at your college and bring teams to E-Summit.', time: 'Reopens [MON]', kicker: 'FOR OTHER COLLEGES', next: 'We will email you when applications reopen.', extra: [] }
+];
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { f: 0, sent: false }; }
+  _rv() {
+    var self = this;
+    var forms = FORMS.map(function (f, i) {
+      var on = i === self.state.f;
+      return { t: f.t, d: f.d, time: f.time, status: f.status, badge: BADGE[f.kind], sel: on ? 'true' : 'false',
+        pick: function () { self.setState({ f: i, sent: false }); },
+        style: 'display: flex; flex-direction: column; align-items: flex-start; text-align: left; min-height: 230px; padding: 26px; border-radius: 24px; font: inherit; cursor: pointer; color: #F2F0EA; background: #111111; border: ' + (on ? '2px solid #C9A46A; box-shadow: 0 0 0 4px rgba(201,164,106,0.15)' : '1px solid #333333') };
+    });
+    var cur = FORMS[this.state.f];
+    var all = COMMON.concat(cur.extra);
+    var fields = all.map(function (fd) {
+      var kind = fd.select ? 'select' : (fd.area ? 'area' : 'text');
+      return { id: cur.key + '-' + fd.id, label: fd.label, type: fd.type || 'text', ph: fd.ph || '', req: !fd.opt, pattern: fd.pattern, title: fd.title,
+        options: (fd.select || []).map(function (o, i) { return { v: i === 0 ? '' : o, l: o }; }),
+        isText: kind === 'text', isSelect: kind === 'select', isArea: kind === 'area',
+        wrap: 'display: flex; flex-direction: column; gap: 8px' + (kind === 'area' ? '; grid-column: 1 / -1' : '') };
+    });
+    return {
+      forms: forms, cur: cur, fields: fields,
+      sent: this.state.sent, showForm: !this.state.sent,
+      closed: cur.kind === 'closed', open: cur.kind !== 'closed',
+      submit: function (e) { if (e && e.preventDefault) e.preventDefault(); self.setState({ sent: true }); },
+      reset: function () { self.setState({ sent: false }); },
+      steps: cur.steps || [
+        { n: '01', t: 'Confirmation', d: 'An email to your RVCE address the moment you submit.' },
+        { n: '02', t: 'Review', d: 'The relevant vertical head reads every application — no bots.' },
+        { n: '03', t: 'You hear back', d: 'Within two weeks, whatever the answer.' }
+      ]
+    };
+  }
+  renderVals() {
+    var r = this._rv(), self = this, open = !!this.state.menu;
+    r.menuOpen = open; r.menuExp = open ? 'true' : 'false'; r.menuLabel = open ? 'Close' : 'Menu';
+    r.toggleMenu = function () { self.setState({ menu: !self.state.menu }); };
+    return r;
+  }
+}
+</script>
+</body>
+</html>

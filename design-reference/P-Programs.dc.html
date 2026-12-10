@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Programs</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0A0A}
+a{color:#F2F0EA}a:hover{color:#E3C48E}
+.nav-menu{display:none !important}
+@media (max-width: 760px){
+.nav-links{display:none !important}
+.nav-join{display:none !important}
+.nav-menu{display:inline-flex !important}
+.pad-m{padding:24px !important}
+.tabs-scroll{display:flex !important;flex-wrap:nowrap !important;overflow-x:auto;scrollbar-width:none}
+.tabs-scroll > *{flex:0 0 auto;min-width:150px}
+.ig-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+.cd-num{font-size:38px !important}
+.st-num{font-size:26px !important}
+.orb-name{font-size:18px !important}
+.orb-lead{display:none !important}
+.hero-min{min-height:680px !important}
+.join-card{min-height:0 !important}
+}
+</style>
+</helmet>
+<div style="background: #0A0A0A; color: #F2F0EA; font-family: 'DM Sans', system-ui, sans-serif">
+
+<header style="position: relative; border-bottom: 1px solid #262626">
+<nav aria-label="Main" style="max-width: 1320px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px">
+<a href="Obsidian.dc.html" style="font-family: 'Bebas Neue', sans-serif; font-size: 30px; letter-spacing: 0.04em; text-decoration: none; line-height: 1">E-CELL <span style="color: #C9A46A">RVCE</span></a>
+<div class="nav-links" style="display: flex; flex-wrap: wrap; gap: 26px; font-size: 14px; font-weight: 500; color: #B8B5AC">
+<a href="P-Programs.dc.html" aria-current="page" style="text-decoration: none; color: #C9A46A; font-weight: 700">Programs</a>
+<a href="P-Events.dc.html" style="text-decoration: none">Events</a>
+<a href="P-Gallery.dc.html" style="text-decoration: none">Gallery</a>
+<a href="P-Kit.dc.html" style="text-decoration: none">Resource Kit</a>
+<a href="P-FAQ.dc.html" style="text-decoration: none">FAQ</a>
+</div>
+<button type="button" class="nav-menu" aria-expanded="{{menuExp}}" aria-controls="m-menu" onClick="{{toggleMenu}}" style="align-items: center; gap: 8px; height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #555555; background: transparent; color: #F2F0EA; font: inherit; font-weight: 700; font-size: 14px; cursor: pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>{{menuLabel}}</button>
+<a href="P-Join.dc.html" class="nav-join" style="text-decoration: none; background: #C9A46A; color: #0A0A0A; padding: 13px 22px; border-radius: 999px; font-weight: 700; font-size: 14px">Join E-Cell</a>
+</nav>
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
+<div id="m-menu" style="position: relative; z-index: 5; padding: 0 20px 20px; display: flex; flex-direction: column; border-bottom: 1px solid #262626; background: #0A0A0A">
+<a href="Obsidian.dc.html" style="display: block; padding: 14px 4px; border-top: 1px solid #262626; font-family: 'Bebas Neue', sans-serif; font-size: 30px; line-height: 1; text-decoration: none">Home</a>
+<a href="P-Programs.dc.html" style="display: block; padding: 14px 4px; border-top: 1px solid #262626; font-family: 'Bebas Neue', sans-serif; font-size: 30px; line-height: 1; text-decoration: none">Programs</a>
+<a href="P-Events.dc.html" style="display: block; padding: 14px 4px; border-top: 1px solid #262626; font-family: 'Bebas Neue', sans-serif; font-size: 30px; line-height: 1; text-decoration: none">Events</a>
+<a href="P-Gallery.dc.html" style="display: block; padding: 14px 4px; border-top: 1px solid #262626; font-family: 'Bebas Neue', sans-serif; font-size: 30px; line-height: 1; text-decoration: none">Gallery</a>
+<a href="P-Kit.dc.html" style="display: block; padding: 14px 4px; border-top: 1px solid #262626; font-family: 'Bebas Neue', sans-serif; font-size: 30px; line-height: 1; text-decoration: none">Resource Kit</a>
+<a href="P-FAQ.dc.html" style="display: block; padding: 14px 4px; border-top: 1px solid #262626; font-family: 'Bebas Neue', sans-serif; font-size: 30px; line-height: 1; text-decoration: none">FAQ</a>
+<a href="P-Join.dc.html" style="margin-top: 14px; text-align: center; text-decoration: none; background: #C9A46A; color: #0A0A0A; padding: 16px; border-radius: 999px; font-weight: 700">Join E-Cell</a>
+</div>
+</sc-if>
+<div style="max-width: 1280px; margin: 0 auto; padding: 56px 24px 72px">
+<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.16em; color: #C9A46A">BUILT FOR EVERY STAGE</p>
+<h1 style="margin: 14px 0 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: clamp(72px, 10vw, 150px); line-height: 0.88">Programs</h1>
+<p style="margin: 20px 0 0; max-width: 560px; font-size: 18px; line-height: 1.6; color: #B8B5AC">From your first workshop to pitching on the E-Summit stage — the events E-Cell RVCE runs every year, sorted by where you are.</p>
+</div>
+<div aria-hidden="true" style="position: absolute; left: 50%; bottom: 0; width: 1px; height: 56px; background: linear-gradient(180deg, rgba(201,164,106,0), #C9A46A)"></div>
+</header>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 72px 24px 0">
+<h2 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: clamp(48px, 5vw, 72px); line-height: 0.95">Where are you right now?</h2>
+<div role="tablist" aria-label="Founder stage" class="tabs-scroll" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-top: 40px; border-top: 1px solid #333333">
+<sc-for list="{{stages}}" as="s" hint-placeholder-count="4">
+<button type="button" role="tab" aria-selected="{{s.sel}}" onClick="{{s.pick}}" style="{{s.style}}"><span style="font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: 0.06em">{{s.num}}</span><span style="font-family: 'Bebas Neue', sans-serif; font-size: 44px; line-height: 1">{{s.name}}</span><span style="font-size: 15px; color: #B8B5AC">{{s.who}}</span></button>
+</sc-for>
+</div>
+<div role="tabpanel" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 18px; margin-top: 36px">
+<sc-for list="{{cur.programs}}" as="p" hint-placeholder-count="3">
+<article style="background: #111111; border: 1px solid #333333; border-radius: 24px; padding: 30px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: #C9A46A">{{p.format}}</span><span style="{{p.badge}}">{{p.status}}</span></div>
+<h3 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 40px; line-height: 0.95">{{p.t}}</h3>
+<p style="margin: 0; color: #B8B5AC; font-size: 15px; line-height: 1.6">{{p.d}}</p>
+<dl style="margin: 6px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; border-top: 1px solid #333333; padding-top: 16px">
+<div><dt style="font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: #8C8A83">DURATION</dt><dd style="margin: 4px 0 0; font-size: 15px">{{p.len}}</dd></div>
+<div><dt style="font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: #8C8A83">NEXT INTAKE</dt><dd style="margin: 4px 0 0; font-size: 15px">{{p.next}}</dd></div>
+<div><dt style="font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: #8C8A83">WHO</dt><dd style="margin: 4px 0 0; font-size: 15px">{{p.who}}</dd></div>
+<div><dt style="font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: #8C8A83">FEE</dt><dd style="margin: 4px 0 0; font-size: 15px">TBA</dd></div>
+</dl>
+<a href="{{p.href}}" style="margin-top: auto; text-decoration: none; align-self: flex-start; background: #F2F0EA; color: #0A0A0A; padding: 13px 22px; border-radius: 999px; font-weight: 700; font-size: 14px">{{p.cta}}</a>
+</article>
+</sc-for>
+</div>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 96px 24px 0">
+<h2 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: clamp(48px, 5vw, 72px); line-height: 0.95">All programs at a glance</h2>
+<div style="margin-top: 32px; overflow-x: auto; border: 1px solid #333333; border-radius: 20px">
+<table style="width: 100%; min-width: 720px; border-collapse: collapse; font-size: 15px">
+<thead><tr style="text-align: left; color: #8C8A83; font-size: 12px; letter-spacing: 0.12em">
+<th scope="col" style="padding: 18px 22px; font-weight: 700">PROGRAM</th><th scope="col" style="padding: 18px 22px; font-weight: 700">STAGE</th><th scope="col" style="padding: 18px 22px; font-weight: 700">DURATION</th><th scope="col" style="padding: 18px 22px; font-weight: 700">NEXT INTAKE</th><th scope="col" style="padding: 18px 22px; font-weight: 700">STATUS</th>
+</tr></thead>
+<tbody>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="10">
+<tr style="border-top: 1px solid #262626"><th scope="row" style="padding: 16px 22px; text-align: left; font-weight: 700">{{r.t}}</th><td style="padding: 16px 22px; color: #B8B5AC">{{r.stage}}</td><td style="padding: 16px 22px; color: #B8B5AC">{{r.len}}</td><td style="padding: 16px 22px; color: #B8B5AC">{{r.next}}</td><td style="padding: 16px 22px"><span style="{{r.badge}}">{{r.status}}</span></td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 96px 24px 0">
+<div class="pad-m" style="background: #C9A46A; color: #0A0A0A; border-radius: 28px; padding: 44px 40px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
+<div style="max-width: 560px"><h2 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: clamp(40px, 4.5vw, 64px); line-height: 0.92">Not sure which one fits?</h2><p style="margin: 10px 0 0; font-size: 17px">Message E-Cell RVCE on Instagram and the Startup &amp; Innovation team will point you to the right one.</p></div>
+<a href="https://ig.me/m/ecell_rvce" target="_blank" rel="noopener noreferrer" style="text-decoration: none; background: #0A0A0A; color: #F2F0EA; padding: 17px 30px; border-radius: 999px; font-weight: 700">Message us on Instagram</a>
+</div>
+</section>
+
+<footer style="margin-top: 96px; border-top: 1px solid #262626">
+<div style="max-width: 1280px; margin: 0 auto; padding: 48px 24px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; font-size: 14px; color: #B8B5AC">
+<div><div style="font-family: 'Bebas Neue', sans-serif; font-size: 30px; line-height: 1; color: #F2F0EA">E-CELL <span style="color: #C9A46A">RVCE</span></div><div style="margin-top: 8px">RV College of Engineering, Mysuru Road, Bengaluru 560059</div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: flex-start"><a href="P-FAQ.dc.html">FAQ</a><a href="P-Join.dc.html">Join</a><a href="https://www.instagram.com/ecell_rvce/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.linkedin.com/company/entrepreneurship-cell-rvce/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="P-SignIn.dc.html" style="color: #8C8A83">Operator login</a></div>
+</div>
+</footer>
+<p style="margin: 0; padding: 14px 16px 10px; text-align: center; font-size: 9px; letter-spacing: 0.12em; color: #141414; background: #0A0A0A">Engineered and developed for E-Cell RVCE by Dev Keerthi P</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2900}}'>
+var BADGE = {
+  Open: 'background: #C9A46A; color: #0A0A0A; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700',
+  Rolling: 'border: 1px solid #C9A46A; color: #C9A46A; padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 700',
+  Soon: 'background: #F2F0EA; color: #0A0A0A; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700',
+  Closed: 'background: #262626; color: #B8B5AC; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700'
+};
+var STAGES = [
+  { num: '01', name: 'Explore', who: 'New to startups', programs: [
+    { t: 'Workshops & speaker sessions', format: 'LEARN', status: 'Rolling', d: 'Hands-on sessions with partners — like Beyond AI Systems with Dots-In — and founders who have done it.', len: '2–3 hours', next: 'Through the year', who: 'Everyone', cta: 'See upcoming events' },
+    { t: 'Mock IPL Auction', format: 'STRATEGY GAME', status: 'Soon', d: 'Clear a cricket quiz, then bid on players with a virtual budget and build a team on their skill points.', len: '1 day', next: '26–27 FEB 2027', who: 'Teams', cta: 'Register' },
+    { t: 'TRADEVERSE', format: 'TRADING LEAGUE', status: 'Soon', d: 'Real-time market simulations, solo or in teams: execute trades and grow a portfolio, guided by industry experts.', len: '1 day', next: '26–27 FEB 2027', who: 'Everyone', cta: 'Get notified' } ] },
+  { num: '02', name: 'Ideate', who: 'Have an idea', programs: [
+    { t: 'Business Marathon', format: 'OVERNIGHT SPRINT', status: 'Soon', d: 'The flagship event: teams tackle problems in global development and design sustainable solutions, guided by experts in planning and ideation.', len: 'Overnight', next: '26–27 FEB 2027', who: 'Teams of 4–5', cta: 'Register a team' },
+    { t: 'SCALE Access Startup Accelerator', format: 'ONE-DAY ACCELERATOR', status: 'Soon', d: 'With SCALE Access Network: six challenges from problem to a 60-second pitch. No idea needed.', len: '1 day', next: 'Next edition TBA', who: 'Teams of 4–5', cta: 'Get notified' },
+    { t: 'Embark', format: 'STARTUP FAIR', status: 'Soon', d: 'Startup fair, negotiation rounds and barter exchanges — showcase an idea and strike deals.', len: '1 day', next: '[DD MON]', who: 'Everyone', cta: 'Register' } ] },
+  { num: '03', name: 'Build', who: 'Have a solution', programs: [
+    { t: 'Hult Prize · campus round', format: 'GLOBAL COMPETITION', status: 'Soon', d: 'Pitch a sustainable, high-impact venture to seasoned judges. Winners go on to the global Hult Prize.', len: '[Weeks]', next: '[MON 2027]', who: 'Teams', cta: 'Apply' },
+    { t: 'Overnight Hackathon', format: '24-HOUR BUILD', status: 'Soon', d: 'Build software or a prototype in 24 hours, solo or in a team. Learn, network and ship under pressure.', len: '24 hours', next: '26–27 FEB 2027', who: 'Solo or teams', cta: 'Get notified' },
+    { t: 'Exuberance', format: 'BUSINESS SIMULATION', status: 'Soon', d: 'Pitch products, analyse markets and plan for growth and survival in real-world business scenarios.', len: '1 day', next: '[DD MON]', who: 'Teams', cta: 'Register' },
+    { t: 'Startup & Innovation desk', format: 'SUPPORT', status: 'Rolling', d: 'The Startup & Innovation vertical helps with idea validation, mentors and a path to funding.', len: 'Ongoing', next: 'Rolling', who: 'Founders', cta: 'Pitch your startup' } ] },
+  { num: '04', name: 'Showcase', who: 'Ready for a stage', programs: [
+    { t: 'E-Summit ’27 · Venture Arena', format: 'FLAGSHIP SUMMIT', status: 'Soon', d: 'Students, startups, investors and industry leaders from across the country. 10,000+ footfall, 40+ cultural and 30+ technical events.', len: '2 days', next: '26–27 FEB 2027', who: 'Everyone', cta: 'Get notified' },
+    { t: 'Startup Saga', format: 'PITCH COMPETITION', status: 'Soon', d: 'Pitch an innovative business idea, network with industry leaders and get real entrepreneurial feedback.', len: '1 day', next: '26–27 FEB 2027', who: 'Student founders', cta: 'Get notified' },
+    { t: '8th Mile', format: 'RVCE FEST', status: 'Soon', d: 'RVCE’s techno-cultural fest. E-Cell drives sponsorships, funding and marketing.', len: '[Days]', next: '[MON 2027]', who: 'Everyone', cta: 'Learn more' },
+    { t: '[Incubation / investor partner]', format: 'PATHWAY', status: 'Soon', d: '[Name the incubator or investor network E-Cell refers strong teams to.]', len: '—', next: '—', who: 'Committed teams', cta: 'Talk to us' } ] }
+];
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { stage: 0 }; }
+  _rv() {
+    var self = this;
+    var stages = STAGES.map(function (s, i) {
+      var on = i === self.state.stage;
+      return { num: s.num, name: s.name, who: s.who, sel: on ? 'true' : 'false', pick: function () { self.setState({ stage: i }); },
+        style: 'display: flex; flex-direction: column; align-items: flex-start; gap: 6px; text-align: left; padding: 26px 22px 24px; background: transparent; border: 0; border-bottom: 3px solid ' + (on ? '#C9A46A' : '#333333') + '; font: inherit; cursor: pointer; color: ' + (on ? '#F2F0EA' : '#8C8A83') };
+    });
+    var label = { Open: 'Open', Rolling: 'Rolling', Soon: 'Opens soon', Closed: 'Closed' };
+    var cur = STAGES[this.state.stage];
+    var programs = cur.programs.map(function (p) { return Object.assign({}, p, { badge: BADGE[p.status], status: label[p.status], href: /Pitch|Apply|Talk/.test(p.cta) ? 'P-Join.dc.html' : 'P-Events.dc.html' }); });
+    var rows = [];
+    STAGES.forEach(function (s) { s.programs.forEach(function (p) { rows.push({ t: p.t, stage: s.name, len: p.len, next: p.next, status: label[p.status], badge: BADGE[p.status] }); }); });
+    return { stages: stages, cur: { programs: programs }, rows: rows };
+  }
+  renderVals() {
+    var r = this._rv(), self = this, open = !!this.state.menu;
+    r.menuOpen = open; r.menuExp = open ? 'true' : 'false'; r.menuLabel = open ? 'Close' : 'Menu';
+    r.toggleMenu = function () { self.setState({ menu: !self.state.menu }); };
+    return r;
+  }
+}
+</script>
+</body>
+</html>

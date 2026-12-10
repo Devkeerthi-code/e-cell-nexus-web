@@ -1,0 +1,911 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>E-Cell RVCE home with motion</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400;1,9..40,500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0A0A}
+a{color:#F2F0EA}a:hover{color:#E3C48E}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.mq:hover{animation-play-state:paused}
+@media (prefers-reduced-motion: reduce){.mv{animation:none !important}}
+.nav-menu{display:none !important}
+@media (max-width: 760px){
+#sponsors > div:first-of-type{gap:8px !important}
+.spn{width:calc(33.333% - 6px) !important;height:52px !important;padding:6px !important;border-radius:12px !important}
+.spn span:first-of-type{display:none}
+.spn span{font-size:17px !important;text-align:center}
+#journey,#startups,#speakers,#team,#contact,#sponsors{padding-top:64px !important;padding-bottom:64px !important}
+#summit > div{padding-top:56px !important;padding-bottom:56px !important}
+#contact,#sponsors,#speakers,#journey,#team{padding-top:44px !important;padding-bottom:44px !important}
+footer > div:first-child{grid-template-columns:1fr 1fr !important;gap:24px !important;padding-top:44px !important}
+footer > div:first-child > div:first-child{grid-column:1 / -1}
+.nav-links{display:none !important}
+.nav-join{display:none !important}
+.nav-menu{display:inline-flex !important}
+.pad-m{padding:24px !important}
+.tabs-scroll{display:flex !important;flex-wrap:nowrap !important;overflow-x:auto;scrollbar-width:none}
+.tabs-scroll > *{flex:0 0 auto;min-width:150px}
+.ig-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+.cd-num{font-size:38px !important}
+.st-num{font-size:26px !important}
+.orb-name{font-size:18px !important}
+.orb-lead{display:none !important}
+.hero-min{min-height:680px !important}
+.join-card{min-height:0 !important}
+}
+</style>
+</helmet>
+<div ref="{{pageRef}}" style="position: relative; background: #0A0A0A; color: #F2F0EA; font-family: 'DM Sans', system-ui, sans-serif; overflow: hidden">
+
+<div ref="{{lineRef}}" aria-hidden="true" style="position: absolute; left: 50%; top: 880px; width: 1px; height: 0px; margin-left: -0.5px; background: linear-gradient(180deg, rgba(201,164,106,0) 0px, rgba(201,164,106,0.9) 140px); z-index: 0; pointer-events: none">
+<div style="position: absolute; left: -4px; bottom: -4px; width: 9px; height: 9px; border-radius: 50%; background: #E3C48E; box-shadow: 0 0 16px 4px rgba(201,164,106,0.5)"></div>
+</div>
+
+<section class="hero-min" ref="{{heroRef}}" onPointerMove="{{heroMove}}" onPointerLeave="{{heroLeave}}" style="position: relative; z-index: 1; min-height: 880px; display: flex; flex-direction: column; overflow: hidden; background: #0A0A0A">
+<canvas ref="{{glRef}}" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block"></canvas>
+<nav aria-label="Main" style="position: relative; max-width: 1320px; width: 100%; box-sizing: border-box; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px">
+<a href="Obsidian.dc.html" style="font-family: 'Bebas Neue', sans-serif; font-size: 30px; letter-spacing: 0.04em; text-decoration: none; line-height: 1">E-CELL <span style="color: #C9A46A">RVCE</span></a>
+<div class="nav-links" style="display: flex; flex-wrap: wrap; gap: 30px; font-size: 14px; font-weight: 500; color: #B8B5AC">
+<a href="P-Programs.dc.html" style="text-decoration: none">Programs</a>
+<a href="P-Events.dc.html" style="text-decoration: none">Events</a>
+<a href="P-Gallery.dc.html" style="text-decoration: none">Gallery</a>
+<a href="P-Kit.dc.html" style="text-decoration: none">Resource Kit</a>
+<a href="P-FAQ.dc.html" style="text-decoration: none">FAQ</a>
+</div>
+<button type="button" class="nav-menu" aria-expanded="{{menuExp}}" aria-controls="m-menu" onClick="{{toggleMenu}}" style="align-items: center; gap: 8px; height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #555555; background: transparent; color: #F2F0EA; font: inherit; font-weight: 700; font-size: 14px; cursor: pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>{{menuLabel}}</button>
+<a href="P-Join.dc.html" class="nav-join" style="text-decoration: none; background: #C9A46A; color: #0A0A0A; padding: 13px 22px; border-radius: 999px; font-weight: 700; font-size: 14px">Join E-Cell</a>
+</nav>
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
+<div id="m-menu" style="position: relative; z-index: 5; padding: 0 20px 20px; display: flex; flex-direction: column; border-bottom: 1px solid #262626; background: #0A0A0A">
+<a href="Obsidian.dc.html" style="display: block; padding: 14px 4px; border-top: 1px solid #262626; font-family: 'Bebas Neue', sans-serif; font-size: 30px; line-height: 1; text-decoration: none">Home</a>
+<a href="P-Programs.dc.html" style="display: block; padding: 14px 4px; border-top: 1px solid #262626; font-family: 'Bebas Neue', sans-serif; font-size: 30px; line-height: 1; text-decoration: none">Programs</a>
+<a href="P-Events.dc.html" style="display: block; padding: 14px 4px; border-top: 1px solid #262626; font-family: 'Bebas Neue', sans-serif; font-size: 30px; line-height: 1; text-decoration: none">Events</a>
+<a href="P-Gallery.dc.html" style="display: block; padding: 14px 4px; border-top: 1px solid #262626; font-family: 'Bebas Neue', sans-serif; font-size: 30px; line-height: 1; text-decoration: none">Gallery</a>
+<a href="P-Kit.dc.html" style="display: block; padding: 14px 4px; border-top: 1px solid #262626; font-family: 'Bebas Neue', sans-serif; font-size: 30px; line-height: 1; text-decoration: none">Resource Kit</a>
+<a href="P-FAQ.dc.html" style="display: block; padding: 14px 4px; border-top: 1px solid #262626; font-family: 'Bebas Neue', sans-serif; font-size: 30px; line-height: 1; text-decoration: none">FAQ</a>
+<a href="P-Join.dc.html" style="margin-top: 14px; text-align: center; text-decoration: none; background: #C9A46A; color: #0A0A0A; padding: 16px; border-radius: 999px; font-weight: 700">Join E-Cell</a>
+</div>
+</sc-if>
+<div style="position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 60px 24px 150px">
+<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.16em; color: #B8B5AC">THE ENTREPRENEURSHIP CELL OF RV COLLEGE OF ENGINEERING</p>
+<h1 ref="{{titleRef}}" style="margin: 22px 0 0; padding: 0 0.02em; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: clamp(88px, 15vw, 220px); line-height: 0.9; letter-spacing: 0.01em; color: transparent; -webkit-background-clip: text; background-clip: text; --lx: 30%; --ly: 45%; --fa: 0.6; background-image: conic-gradient(from 0deg at var(--lx) var(--ly), rgba(201,164,106,var(--fa)) 0deg, rgba(201,164,106,0) 8deg, rgba(201,164,106,0) 172deg, rgba(201,164,106,var(--fa)) 180deg, rgba(201,164,106,0) 188deg, rgba(201,164,106,0) 352deg, rgba(201,164,106,var(--fa)) 360deg), radial-gradient(ellipse 36% 8% at var(--lx) var(--ly), rgba(227,196,142,0.95), rgba(227,196,142,0) 70%), repeating-linear-gradient(90deg, rgba(255,255,255,0.05) 0px, rgba(255,255,255,0.05) 1px, rgba(0,0,0,0.07) 1px, rgba(0,0,0,0.07) 2px, rgba(0,0,0,0) 2px, rgba(0,0,0,0) 3px), linear-gradient(180deg, #F2F0EA 0%, #EAE6DC 60%, #D6D1C6 100%)">E-CELL RVCE</h1>
+<p style="margin: 18px 0 0; font-style: italic; font-size: clamp(22px, 2.6vw, 34px); color: #C9A46A">Kindle. Create. Incubate.</p>
+<p style="margin: 22px auto 0; max-width: 560px; font-size: 18px; line-height: 1.65; color: #B8B5AC">The Entrepreneurship Cell of RV College of Engineering — fostering the spirit of entrepreneurship and developing the next generation of innovators, entrepreneurs and changemakers.</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 40px">
+<a href="#summit" style="text-decoration: none; background: #F2F0EA; color: #0A0A0A; padding: 17px 30px; border-radius: 999px; font-weight: 700">E-Summit ’27</a>
+<a href="#journey" style="text-decoration: none; border: 1px solid #555555; padding: 17px 30px; border-radius: 999px; font-weight: 700">Our journey →</a>
+</div>
+</div>
+</section>
+
+<div aria-hidden="true" style="position: relative; z-index: 1; background: #F2F0EA; color: #0A0A0A; overflow: hidden; white-space: nowrap">
+<div class="mv" style="display: inline-flex; gap: 40px; padding: 18px 0; animation: slide 24s linear infinite; font-family: 'Bebas Neue', sans-serif; font-size: 40px; letter-spacing: 0.04em; line-height: 1">
+<span>IDEATE</span><span style="color: #9C7A43">✦</span><span>PITCH</span><span style="color: #9C7A43">✦</span><span>BUILD</span><span style="color: #9C7A43">✦</span><span>LAUNCH</span><span style="color: #9C7A43">✦</span><span>SCALE</span><span style="color: #9C7A43">✦</span>
+<span>IDEATE</span><span style="color: #9C7A43">✦</span><span>PITCH</span><span style="color: #9C7A43">✦</span><span>BUILD</span><span style="color: #9C7A43">✦</span><span>LAUNCH</span><span style="color: #9C7A43">✦</span><span>SCALE</span><span style="color: #9C7A43">✦</span>
+</div>
+</div>
+
+<section id="summit" style="position: relative; z-index: 1; background: #C9A46A; color: #0A0A0A">
+<div style="max-width: 1280px; margin: 0 auto; padding: 112px 24px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1.2 1 480px">
+<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.16em">FLAGSHIP · {{cdDates}} · RVCE CAMPUS</p>
+<h2 style="margin: 10px 0 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: clamp(96px, 13vw, 190px); line-height: 0.82">E-Summit ’27</h2>
+<p style="margin: 8px 0 0; font-family: 'Bebas Neue', sans-serif; font-size: clamp(30px, 3.4vw, 44px); letter-spacing: 0.08em; line-height: 1">Venture Arena</p>
+<p style="margin: 22px 0 0; font-size: 19px; line-height: 1.55; max-width: 540px">The flagship entrepreneurship summit of E-Cell RVCE. Students, startups, investors and industry leaders from across the country come together to pitch ideas, learn from mentors and build real connections.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px">
+<a href="P-Events.dc.html" style="text-decoration: none; background: #0A0A0A; color: #F2F0EA; padding: 17px 30px; border-radius: 999px; font-weight: 700">See the events</a>
+<a href="P-Gallery.dc.html" style="text-decoration: none; color: #0A0A0A; border: 1.5px solid #0A0A0A; padding: 16px 28px; border-radius: 999px; font-weight: 700">Past editions</a>
+</div>
+</div>
+<div style="flex: 1 1 340px" aria-label="Countdown to E-Summit">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.16em; margin-bottom: 14px">{{cdLabel}}</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px">
+<div style="background: #0A0A0A; color: #F2F0EA; border-radius: 20px; padding: 18px 8px; text-align: center"><div ref="{{cdD}}" style="font-family: 'Bebas Neue', sans-serif; font-size: 60px; line-height: 0.9" class="cd-num">{{cd.cdD}}</div><div style="font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: #B8B5AC">DAYS</div></div>
+<div style="background: #0A0A0A; color: #F2F0EA; border-radius: 20px; padding: 18px 8px; text-align: center"><div ref="{{cdH}}" style="font-family: 'Bebas Neue', sans-serif; font-size: 60px; line-height: 0.9" class="cd-num">{{cd.cdH}}</div><div style="font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: #B8B5AC">HRS</div></div>
+<div style="background: #0A0A0A; color: #F2F0EA; border-radius: 20px; padding: 18px 8px; text-align: center"><div ref="{{cdM}}" style="font-family: 'Bebas Neue', sans-serif; font-size: 60px; line-height: 0.9" class="cd-num">{{cd.cdM}}</div><div style="font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: #B8B5AC">MIN</div></div>
+<div style="background: #0A0A0A; color: #F2F0EA; border-radius: 20px; padding: 18px 8px; text-align: center"><div ref="{{cdS}}" style="font-family: 'Bebas Neue', sans-serif; font-size: 60px; line-height: 0.9" class="cd-num">{{cd.cdS}}</div><div style="font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: #B8B5AC">SEC</div></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 10px">
+<div style="border: 1.5px solid #0A0A0A; border-radius: 20px; padding: 16px"><div class="st-num" style="font-family: 'Bebas Neue', sans-serif; font-size: 40px; line-height: 0.9">40+</div><div style="font-size: 13px; font-weight: 700">Cultural events</div></div>
+<div style="border: 1.5px solid #0A0A0A; border-radius: 20px; padding: 16px"><div class="st-num" style="font-family: 'Bebas Neue', sans-serif; font-size: 40px; line-height: 0.9">30+</div><div style="font-size: 13px; font-weight: 700">Technical events</div></div>
+<div style="border: 1.5px solid #0A0A0A; border-radius: 20px; padding: 16px"><div class="st-num" style="font-family: 'Bebas Neue', sans-serif; font-size: 40px; line-height: 0.9">10,000+</div><div style="font-size: 13px; font-weight: 700">Footfall</div></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="journey" style="position: relative; z-index: 1; max-width: 1280px; margin: 0 auto; padding: 120px 24px">
+<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.16em; color: #C9A46A">MILESTONES</p>
+<h2 style="margin: 18px 0 0; max-width: 620px; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: clamp(52px, 6vw, 84px); line-height: 0.95">A chronometer of everything we have built</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 56px; align-items: center; margin-top: 56px">
+<div ref="{{chronoRef}}" onPointerDown="{{chDown}}" onPointerMove="{{chMove}}" onPointerUp="{{chUp}}" onPointerCancel="{{chUp}}" style="flex: 1 1 420px; max-width: 580px; margin: 0 auto; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none">
+<svg viewBox="-280 -280 560 560" role="img" aria-label="Milestone dial. Drag to rotate." style="width: 100%; height: auto; display: block">
+<circle r="276" fill="#0A0A0A"></circle>
+<circle r="264" fill="none" stroke="#F2F0EA" stroke-opacity="0.16" stroke-width="0.5"></circle>
+<g ref="{{ringA}}">
+<circle r="250" fill="none" stroke="#F2F0EA" stroke-opacity="0.55" stroke-width="0.6"></circle>
+<path d="{{dial.minor}}" stroke="#F2F0EA" stroke-opacity="0.4" stroke-width="0.5"></path>
+<path d="{{dial.major}}" stroke="#F2F0EA" stroke-opacity="0.85" stroke-width="0.8"></path>
+<sc-for list="{{dial.nums}}" as="n" hint-placeholder-count="12">
+<text transform="{{n.tr}}" text-anchor="middle" dominant-baseline="middle" font-size="8" letter-spacing="1.5" fill="#B8B5AC" font-family="DM Sans, sans-serif">{{n.t}}</text>
+</sc-for>
+</g>
+<g ref="{{ringB}}">
+<circle r="196" fill="none" stroke="#C9A46A" stroke-width="0.8"></circle>
+<circle r="184" fill="none" stroke="#C9A46A" stroke-opacity="0.3" stroke-width="0.4"></circle>
+<path d="{{dial.milTicks}}" stroke="#C9A46A" stroke-opacity="0.7" stroke-width="0.5"></path>
+<sc-for list="{{dial.mils}}" as="m" hint-placeholder-count="6">
+<g transform="{{m.tr}}"><circle cy="-196" r="4.5" fill="#C9A46A"></circle><text y="-164" text-anchor="middle" font-family="Bebas Neue, sans-serif" font-size="18" letter-spacing="1" fill="#F2F0EA">{{m.n}}</text></g>
+</sc-for>
+</g>
+<g ref="{{ringC}}">
+<circle r="140" fill="none" stroke="#F2F0EA" stroke-opacity="0.45" stroke-width="0.5"></circle>
+<path d="{{dial.innerTicks}}" stroke="#F2F0EA" stroke-opacity="0.5" stroke-width="0.5"></path>
+</g>
+<g ref="{{ringD}}">
+<circle r="96" fill="none" stroke="#C9A46A" stroke-opacity="0.8" stroke-width="0.6"></circle>
+<path d="{{dial.teeth}}" stroke="#C9A46A" stroke-width="2.4"></path>
+</g>
+<circle r="60" fill="#111111" stroke="#C9A46A" stroke-opacity="0.5" stroke-width="0.5"></circle>
+<text y="0" text-anchor="middle" font-family="Bebas Neue, sans-serif" font-size="20" letter-spacing="2" fill="#C9A46A">E-CELL</text>
+<text y="16" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="7.5" letter-spacing="3" fill="#B8B5AC">KINDLE · CREATE · INCUBATE</text>
+<circle ref="{{glowRef}}" cy="-196" r="8" fill="none" stroke="#E3C48E" stroke-width="1" opacity="0"></circle>
+<g ref="{{needleRef}}"><path d="M -6 -277 L 6 -277 L 0.7 -202 L -0.7 -202 Z" fill="#C9A46A"></path><circle cy="-277" r="3" fill="#E3C48E"></circle></g>
+</svg>
+</div>
+<div aria-live="polite" class="pad-m" style="flex: 1 1 340px; background: #111111; border: 1px solid #333333; border-radius: 24px; padding: 40px">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.16em; color: #B8B5AC">MILESTONE {{msNum}} / 06</div>
+<div style="margin-top: 14px; font-family: 'Bebas Neue', sans-serif; font-size: 72px; line-height: 0.9; color: #C9A46A">{{ms.year}}</div>
+<h3 style="margin: 16px 0 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 36px; line-height: 1">{{ms.title}}</h3>
+<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.7; color: #B8B5AC">{{ms.desc}}</p>
+<div style="display: flex; gap: 10px; margin-top: 28px">
+<button type="button" aria-label="Previous milestone" onClick="{{chPrev}}" style="width: 52px; height: 52px; border-radius: 50%; border: 1px solid #333333; background: transparent; color: #F2F0EA; font: inherit; font-size: 18px; cursor: pointer">←</button>
+<button type="button" aria-label="Next milestone" onClick="{{chNext}}" style="width: 52px; height: 52px; border-radius: 50%; border: 1px solid #C9A46A; background: transparent; color: #C9A46A; font: inherit; font-size: 18px; cursor: pointer">→</button>
+</div>
+<p style="margin: 22px 0 0; font-size: 14px; color: #B8B5AC">Drag the dial, or keep scrolling — it locks onto each milestone.</p>
+</div>
+</div>
+</section>
+
+<section id="startups" style="position: relative; z-index: 1; padding: 120px 0">
+<div style="max-width: 1280px; margin: 0 auto; padding: 0 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+<div>
+<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.16em; color: #C9A46A">VENTURES</p>
+<h2 style="margin: 18px 0 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: clamp(52px, 6vw, 84px); line-height: 0.95">Incubated at RVCE</h2>
+</div>
+<div style="display: flex; align-items: center; gap: 14px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.16em; color: #B8B5AC">{{mgNum}} / 06</span>
+<button type="button" aria-label="Previous startup" onClick="{{mgPrev}}" style="width: 52px; height: 52px; border-radius: 50%; border: 1px solid #333333; background: #0A0A0A; color: #F2F0EA; font: inherit; font-size: 18px; cursor: pointer">←</button>
+<button type="button" aria-label="Next startup" onClick="{{mgNext}}" style="width: 52px; height: 52px; border-radius: 50%; border: 1px solid #C9A46A; background: #0A0A0A; color: #C9A46A; font: inherit; font-size: 18px; cursor: pointer">→</button>
+</div>
+</div>
+<div ref="{{mgRef}}" onPointerDown="{{mgDown}}" onPointerMove="{{mgMove}}" onPointerUp="{{mgUp}}" onPointerCancel="{{mgUp}}" style="position: relative; height: 470px; margin-top: 56px; overflow: hidden; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none">
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 64px; height: 6px; background: #C9A46A; box-shadow: 0 0 30px rgba(201,164,106,0.2)"></div>
+<div aria-hidden="true" style="position: absolute; left: 50%; bottom: 50px; width: 1px; height: 34px; margin-left: -0.5px; background: #F2F0EA"></div>
+<div ref="{{mgTrack}}" style="position: absolute; top: 24px; left: calc(50% - 170px); display: flex; gap: 28px; will-change: transform">
+<sc-for list="{{startups}}" as="s" hint-placeholder-count="6">
+<article ref="{{s.ref}}" style="flex: 0 0 auto; width: 340px; height: 330px; box-sizing: border-box; border-radius: 24px; background: #111111; border: 1px solid #333333; padding: 28px; display: flex; flex-direction: column; gap: 12px; will-change: transform">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<div style="width: 46px; height: 46px; border-radius: 12px; border: 1px solid #333333; background: #1F1F1F; display: flex; align-items: center; justify-content: center; font-size: 10px; color: #8C8A83">[Logo]</div>
+<span style="background: #0A0A0A; border: 1px solid #333333; padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; color: #F2F0EA">{{s.sector}}</span>
+</div>
+<h3 style="margin: 8px 0 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 38px; line-height: 1">{{s.name}}</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #B8B5AC">[One line on the problem it solves and for whom.]</p>
+<div style="margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; border-top: 1px solid #333333; padding-top: 14px">
+<div><div style="font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: #B8B5AC">FOUNDED</div><div style="margin-top: 4px; font-size: 14px">Batch [20XX]</div></div>
+<div style="font-family: 'Bebas Neue', sans-serif; font-size: 28px; line-height: 1; color: #C9A46A">{{s.stat}}</div>
+</div>
+</article>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section id="speakers" style="position: relative; z-index: 1; padding: 120px 0">
+<div style="max-width: 1280px; margin: 0 auto; padding: 0 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px">
+<div>
+<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.16em; color: #C9A46A">ON OUR STAGE</p>
+<h2 style="margin: 18px 0 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: clamp(52px, 6vw, 84px); line-height: 0.95">Past speakers &amp; performers</h2>
+</div>
+<a href="P-Events.dc.html" style="font-weight: 700">All events →</a>
+</div>
+<div style="overflow: hidden; margin-top: 48px; padding: 24px 0 40px">
+<div class="mv mq" style="display: inline-flex; gap: 20px; padding-left: 20px; animation: slide 150s linear infinite">
+<sc-for list="{{speakers}}" as="sp" hint-placeholder-count="48">
+<div ref="{{sp.ref}}" onPointerMove="{{sp.move}}" onPointerLeave="{{sp.leave}}" style="position: relative; flex: 0 0 auto; width: 230px; aspect-ratio: 3 / 4; box-sizing: border-box; border-radius: 22px; overflow: hidden; background: #111111; border: 1px solid #333333; will-change: transform; --gp: 20%; --ga: 0.1; --et: 0.27; --eb: 0.05; --el: 0.14; --er: 0.05; box-shadow: 0 30px 50px -36px rgba(0,0,0,0.95), inset 0 1px 0 rgba(201,164,106,var(--et)), inset 0 -1px 0 rgba(201,164,106,var(--eb)), inset 1px 0 0 rgba(201,164,106,var(--el)), inset -1px 0 0 rgba(201,164,106,var(--er))">
+<div style="position: absolute; left: 12px; right: 12px; top: 12px; height: 64%; border-radius: 14px; background: #1F1F1F; display: flex; align-items: center; justify-content: center; color: #8C8A83; font-size: 13px">[B/W photo]</div>
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen; background: linear-gradient(115deg, rgba(255,236,196,0) calc(var(--gp) - 16%), rgba(255,236,196,var(--ga)) var(--gp), rgba(255,236,196,0) calc(var(--gp) + 16%))"></div>
+<div style="position: absolute; left: 18px; right: 18px; bottom: 18px">
+<div style="font-family: 'Bebas Neue', sans-serif; font-size: 28px; line-height: 1">{{sp.name}}</div>
+<div style="margin-top: 4px; font-size: 14px; color: #B8B5AC">{{sp.role}}</div>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section id="team" style="position: relative; z-index: 1; max-width: 1280px; margin: 0 auto; padding: 120px 24px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+<div>
+<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.16em; color: #C9A46A">THE VERTICALS</p>
+<h2 style="margin: 18px 0 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: clamp(52px, 6vw, 84px); line-height: 0.95">Five verticals, one orbit</h2>
+</div>
+<p style="margin: 0; max-width: 360px; font-size: 16px; line-height: 1.6; color: #B8B5AC">The core team and the five verticals that run E-Cell. Hover to bring the orbit to rest. Drag to spin it — it coasts, then eases back to its slow turn.</p>
+</div>
+<div ref="{{orRef}}" onPointerDown="{{orDown}}" onPointerMove="{{orMove}}" onPointerUp="{{orUp}}" onPointerCancel="{{orUp}}" onPointerEnter="{{orEnter}}" onPointerLeave="{{orLeave}}" style="position: relative; height: 860px; margin-top: 40px; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none">
+<svg aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none">
+<ellipse ref="{{ringRef}}" cx="{{orbit.cx}}" cy="{{orbit.cy}}" rx="{{orbit.rx}}" ry="{{orbit.ry}}" fill="none" stroke="#333333" stroke-width="1" stroke-dasharray="2 6"></ellipse>
+<sc-for list="{{spokes}}" as="k" hint-placeholder-count="8">
+<path ref="{{k.ref}}" d="{{k.d}}" fill="none" stroke="#C9A46A" stroke-opacity="0.75" stroke-width="0.5"></path>
+</sc-for>
+</svg>
+<div ref="{{hubRef}}" style="position: absolute; left: 50%; top: 50%; width: 210px; height: 210px; margin: -105px 0 0 -105px; border-radius: 50%; background: #111111; border: 1px solid #C9A46A; box-shadow: 0 0 0 10px #0A0A0A, 0 0 0 11px #333333; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center">
+<div style="font-family: 'Bebas Neue', sans-serif; font-size: 52px; line-height: 0.9">E-CELL</div>
+<div style="font-family: 'Bebas Neue', sans-serif; font-size: 52px; line-height: 0.9; color: #C9A46A">RVCE</div>
+<div style="margin-top: 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.16em; color: #B8B5AC">5 VERTICALS + CORE</div>
+</div>
+<sc-for list="{{team}}" as="t" hint-placeholder-count="8">
+<div ref="{{t.ref}}" style="{{t.style}}">
+<div class="orb-name" style="font-family: 'Bebas Neue', sans-serif; font-size: 26px; line-height: 1">{{t.name}}</div>
+<div style="font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: #C9A46A; margin-top: 4px">{{t.role}}</div>
+<div class="orb-lead" style="font-size: 13px; color: #B8B5AC; margin-top: 8px">{{t.blurb}}</div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section id="sponsors" style="position: relative; z-index: 1; max-width: 1280px; margin: 0 auto; padding: 80px 24px">
+<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.16em; color: #B8B5AC; text-align: center">PAST SPONSORS</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin-top: 32px">
+<sc-for list="{{sponsors}}" as="p" hint-placeholder-count="5">
+<div class="spn" ref="{{p.ref}}" onPointerMove="{{p.move}}" onPointerLeave="{{p.leave}}" style="position: relative; width: 188px; height: 96px; box-sizing: border-box; border-radius: 18px; overflow: hidden; background: #111111; border: 1px solid #333333; will-change: transform; --gp: 20%; --ga: 0.1; --et: 0.27; --eb: 0.05; --el: 0.14; --er: 0.05; box-shadow: 0 30px 50px -30px rgba(0,0,0,0.9), inset 0 1px 0 rgba(201,164,106,var(--et)), inset 0 -1px 0 rgba(201,164,106,var(--eb)), inset 1px 0 0 rgba(201,164,106,var(--el)), inset -1px 0 0 rgba(201,164,106,var(--er)); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px">
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen; background: linear-gradient(115deg, rgba(255,236,196,0) calc(var(--gp) - 18%), rgba(255,236,196,var(--ga)) var(--gp), rgba(255,236,196,0) calc(var(--gp) + 18%))"></div>
+<span style="position: relative; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; color: #B8B5AC">PAST SPONSOR</span>
+<span style="position: relative; font-family: 'Bebas Neue', sans-serif; font-size: 28px; line-height: 1; text-align: center; color: #C9A46A">{{p.name}}</span>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; justify-content: center; margin-top: 36px"><a href="mailto:e_cell@rvce.edu.in?subject=Sponsoring%20E-Summit%20%E2%80%9927" style="text-decoration: none; background: #C9A46A; color: #0A0A0A; padding: 16px 28px; border-radius: 999px; font-weight: 700">Sponsor E-Summit ’27</a></div>
+</section>
+
+<section id="contact" style="position: relative; z-index: 1; padding: 120px 24px; text-align: center">
+<div style="max-width: 900px; margin: 0 auto; background: #0A0A0A; padding: 24px 0">
+<h2 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: clamp(64px, 9vw, 136px); line-height: 0.88">Got an idea?<br><span style="color: #C9A46A">Let's build it.</span></h2>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 44px">
+<a href="P-Join.dc.html" style="text-decoration: none; background: #C9A46A; color: #0A0A0A; padding: 18px 32px; border-radius: 999px; font-weight: 700">Become a member</a>
+<a href="P-Kit.dc.html" style="text-decoration: none; border: 1px solid #555555; padding: 18px 32px; border-radius: 999px; font-weight: 700">Student’s Resource Kit</a>
+</div>
+</div>
+</section>
+
+<footer ref="{{footRef}}" style="position: relative; z-index: 1; border-top: 1px solid #262626; background: #0A0A0A">
+<div style="max-width: 1280px; margin: 0 auto; padding: 64px 24px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 36px; font-size: 15px">
+<div><div style="font-family: 'Bebas Neue', sans-serif; font-size: 34px; line-height: 1">E-CELL <span style="color: #C9A46A">RVCE</span></div><p style="margin: 10px 0 0; color: #B8B5AC; line-height: 1.6">RV College of Engineering, RV Vidyanikethan Post<br>Mysuru Road, Bengaluru 560059<br>Faculty coordinator: Dr. Rajeswara Rao K V S</p><a href="mailto:e_cell@rvce.edu.in" style="display: inline-block; margin-top: 10px; color: #C9A46A">[ecell email]</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><div style="font-size: 13px; font-weight: 700; letter-spacing: 0.14em; color: #C9A46A">PROGRAMS</div><a href="#summit" style="text-decoration: none">E-Summit</a><a href="P-Programs.dc.html" style="text-decoration: none">All programs</a><a href="P-Events.dc.html" style="text-decoration: none">Events</a><a href="P-Kit.dc.html" style="text-decoration: none">Student's Resource Kit</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><div style="font-size: 13px; font-weight: 700; letter-spacing: 0.14em; color: #C9A46A">E-CELL</div><a href="#journey" style="text-decoration: none">About</a><a href="#team" style="text-decoration: none">Team</a><a href="P-Gallery.dc.html" style="text-decoration: none">Gallery</a><a href="P-Join.dc.html" style="text-decoration: none">Apply / Join</a><a href="P-FAQ.dc.html" style="text-decoration: none">FAQ</a><a href="P-SignIn.dc.html" style="text-decoration: none; color: #8C8A83">Operator login</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><div style="font-size: 13px; font-weight: 700; letter-spacing: 0.14em; color: #C9A46A">FOLLOW</div><a href="https://www.instagram.com/ecell_rvce/" target="_blank" rel="noopener noreferrer" style="text-decoration: none">Instagram</a><a href="https://www.linkedin.com/company/entrepreneurship-cell-rvce/" target="_blank" rel="noopener noreferrer" style="text-decoration: none">LinkedIn</a><a href="https://twitter.com/ecell_rvce" target="_blank" rel="noopener noreferrer" style="text-decoration: none">X</a><a href="https://youtube.com/@e-cellrvce" target="_blank" rel="noopener noreferrer" style="text-decoration: none">YouTube</a></div>
+</div>
+<div style="max-width: 1280px; margin: 0 auto; padding: 24px; border-top: 1px solid #262626; color: #8C8A83; font-size: 14px">© 2026 E-Cell RVCE</div>
+</footer>
+<p style="margin: 0; padding: 14px 16px 10px; text-align: center; font-size: 9px; letter-spacing: 0.12em; color: #141414; background: #0A0A0A">Engineered and developed for E-Cell RVCE by Dev Keerthi P</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"summitDate":{"editor":"text","default":"2027-02-26"},"$preview":{"width":1440,"height":8000}}'>
+function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+function wrap180(a) { return ((a + 180) % 360 + 360) % 360 - 180; }
+function mkSp(k, c, x) { return { x: x || 0, v: 0, t: x || 0, k: k, c: c }; }
+function stepSp(s, dt) { var a = -s.k * (s.x - s.t) - s.c * s.v; s.v += a * dt; s.x += s.v * dt; }
+function polar(r, deg) { var a = deg * Math.PI / 180; return [Math.sin(a) * r, -Math.cos(a) * r]; }
+function tickPath(r1, r2, step, skip) {
+  var d = '';
+  for (var a = 0; a < 360; a += step) {
+    if (skip && a % skip === 0) continue;
+    var p = polar(r1, a), q = polar(r2, a);
+    d += 'M' + p[0].toFixed(2) + ' ' + p[1].toFixed(2) + 'L' + q[0].toFixed(2) + ' ' + q[1].toFixed(2);
+  }
+  return d;
+}
+var GL_VS = 'attribute vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }';
+var GL_FS = [
+  'precision highp float;',
+  'uniform vec2 uRes; uniform float uTime; uniform vec2 uMouse; uniform float uStr;',
+  'float caustic(vec2 uv, float t){',
+  '  vec2 p = mod(uv * 6.28318, 6.28318) - 250.0;',
+  '  vec2 i = p; float c = 1.0; float inten = 0.005;',
+  '  for (int n = 0; n < 5; n++) {',
+  '    float tt = t * (1.0 - (3.5 / float(n + 1)));',
+  '    i = p + vec2(cos(tt - i.x) + sin(tt + i.y), sin(tt - i.y) + cos(tt + i.x));',
+  '    c += 1.0 / length(vec2(p.x / (sin(i.x + tt) / inten), p.y / (cos(i.y + tt) / inten)));',
+  '  }',
+  '  c /= 5.0; c = 1.17 - pow(c, 1.4);',
+  '  return pow(abs(c), 8.0);',
+  '}',
+  'void main(){',
+  '  vec2 uv = gl_FragCoord.xy / uRes.y;',
+  '  vec2 d = uv - uMouse; float r = 0.32;',
+  '  float h = exp(-dot(d, d) / (r * r));',
+  '  vec2 grad = -2.0 * d / (r * r) * h;',
+  '  float eta = 1.5;',
+  '  vec2 refr = (1.0 - 1.0 / eta) * grad * 0.09 * uStr;',
+  '  vec2 q = uv * 0.9 + refr;',
+  '  float c1 = caustic(q, uTime * 0.22);',
+  '  float c2 = caustic(q * 1.6 + vec2(3.1, 1.7), uTime * 0.16 + 2.0);',
+  '  float cr = caustic(q + refr * 0.35, uTime * 0.22);',
+  '  float c = c1 * 0.6 + c2 * 0.4;',
+  '  vec2 sp = gl_FragCoord.xy / uRes - 0.5; sp.x *= uRes.x / uRes.y;',
+  '  float vign = smoothstep(1.15, 0.15, length(sp));',
+  '  float lens = 0.35 + 0.65 * h * uStr;',
+  '  vec3 base = vec3(0.039, 0.039, 0.039);',
+  '  vec3 gold = vec3(0.79, 0.64, 0.42);',
+  '  vec3 warm = vec3(0.89, 0.77, 0.56);',
+  '  vec3 col = base + gold * c * 0.16 * lens * vign + warm * max(cr - c1, 0.0) * 0.06 * uStr + gold * h * 0.045 * uStr;',
+  '  gl_FragColor = vec4(col, 1.0);',
+  '}'
+].join('\n');
+var MILESTONES = [
+  { n: 'I', year: '[Year]', title: 'E-Cell RVCE is founded', desc: '[Who started the cell, in which year, with which faculty mentor.]' },
+  { n: 'II', year: '2018', title: 'E-Summit ’18 · Manifesting Millennials', desc: 'E-Summit grows into one of Bengaluru’s best-known college fests, mixing techno-entrepreneurial competitions with cultural nights.' },
+  { n: 'III', year: '2022', title: 'E-Summit 2022', desc: 'Raj Shamani and Aman Dhattarwal on stage, 10,000+ footfall, and 40+ cultural and 30+ technical events.' },
+  { n: 'IV', year: '2024', title: 'E-Summit 2024', desc: 'Another 10,000+ footfall, with Nikhil D’Souza performing and 70+ events across two tracks.' },
+  { n: 'V', year: '2026', title: 'TRADEVERSE, SCALE Access & a new team', desc: 'A virtual-trading league with StockGro, a one-day startup accelerator with SCALE Access Network, and in December a new core team takes the baton.' },
+  { n: 'VI', year: '2027', title: 'E-Summit ’27 · Venture Arena', desc: '26–27 February 2027 at RVCE: Business Marathon, Mock IPL Auction, TradeVerse, an overnight hackathon, Startup Saga and a fashion show.' }
+];
+var STARTUPS = [
+  { name: '[Startup one]', sector: 'Fintech', stat: '₹[0]Cr' },
+  { name: '[Startup two]', sector: 'Health', stat: '[00]K users' },
+  { name: '[Startup three]', sector: 'Climate', stat: '₹[0]Cr' },
+  { name: '[Startup four]', sector: 'Edtech', stat: '[00] schools' },
+  { name: '[Startup five]', sector: 'Deeptech', stat: '[0] patents' },
+  { name: '[Startup six]', sector: 'Mobility', stat: '₹[0]Cr' }
+];
+var TEAM = [
+  ['Core team', 'CO-CONVENERS', 'Leads the club and every decision'], ['Corporate Partnerships', 'SPONSORS · COLLABS', 'Brings in partners and funding'],
+  ['Events & Operations', 'ON THE GROUND', 'Runs every event end to end'], ['Startup & Innovation', 'FOUNDERS', 'Supports student startups'],
+  ['Media & Tech', 'DESIGN · WEB · VIDEO', 'Builds what you see and click'], ['Marketing & PR', 'REACH', 'Gets the word out']
+];
+var PARTNERS = ['Google', 'Intel', 'AWS', 'Cisco', 'ASUS', 'Coca-Cola', 'Red Bull', 'Monster Energy', 'Cadbury', 'HDFC Bank', 'MG Motor', '3M', 'Godrej', 'Holiday Inn', 'Radio Mirchi', 'Vijayavani', 'ixigo', 'EaseMyTrip', 'Unstop', 'StockGro', 'Campus', 'Epigamia', 'Sleepy Owl', 'Unibic', 'Royal Brothers', 'Bluelearn', 'InsightsIAS', 'createXP', 'Markoknow'];
+var GUESTS = [
+  ['Raj Shamani', 'Founder, Figuring Out'], ['KK', 'Singer'], ['Aman Dhattarwal', 'Founder, Apni Kaksha'], ['Prajakta Koli', 'Creator and actor'],
+  ['Rahul Prasad', 'Karmaveer Puraskaar Jyoti awardee'], ['Amaal Mallik', 'Composer and singer'], ['Chanchal Badsiwal', 'Founder, Eka Yoga · TEDx speaker'], ['Lost Stories', 'DJ duo'],
+  ['Deepak Ramakrishna', 'Co-founder, Suspire.in'], ['Amit Mishra', 'Singer'], ['Rohaan Goswami', 'Entrepreneur, designer · TEDx speaker'], ['Vasuki Vaibhav', 'Singer and composer'],
+  ['Vijay Prateik', 'Founder & CEO, Demitasse Energies'], ['Nikhil D’Souza', 'Singer'], ['Aditya Kuchibotla', 'VP, Berkadia Services India'], ['Sanchit Hegde', 'Singer'],
+  ['Rohit Kashyap', 'Founder & CEO, Maytree School'], ['Sunidhi Ganesh', 'Singer'], ['Aarihant Aaryan', 'Ex-founder & CEO, Business Score'], ['Niharika NM', 'Creator'],
+  ['Siddayya Swamy', 'Founder & CEO, Photoshooto'], ['Avanti Nagral', 'Singer'], ['Shalini Sankarshana', 'Managing Director, Planview'], ['Tarini Shah', 'Singer']
+];
+var SUMMIT_DAYS = 2;
+
+function fmtDates(raw) {
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw);
+  if (!m) return raw.toUpperCase();
+  var mon = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'][+m[2] - 1], d = +m[3];
+  if (!mon) return raw;
+  var end = new Date(Date.UTC(+m[1], +m[2] - 1, d + SUMMIT_DAYS - 1));
+  return end.getUTCMonth() === +m[2] - 1 ? d + '–' + end.getUTCDate() + ' ' + mon + ' ' + m[1] : d + ' ' + mon + ' ' + m[1];
+}
+function orbGeom(W) {
+  var mob = W < 700, g = { W: W, mob: mob };
+  g.cw = mob ? 136 : 220; g.ch = mob ? 96 : 120; g.hub = mob ? 120 : 210;
+  if (mob) { g.rx = Math.max(70, W / 2 - g.cw / 2 - 6); g.ry = g.rx * 2.3; }
+  else { g.rx = Math.min(W, 880) / 2 - g.cw / 2 - 10; g.ry = g.rx; }
+  g.H = Math.round(2 * g.ry + g.ch + 100); g.cx = W / 2; g.cy = g.H / 2;
+  return g;
+}
+function orbPos(g, i, th) { var a = (i * (360 / TEAM.length) + th) * Math.PI / 180; return [g.cx + g.rx * Math.sin(a), g.cy - g.ry * Math.cos(a)]; }
+function spokeD(g, p) {
+  var dx = p[0] - g.cx, dy = p[1] - g.cy, l = Math.sqrt(dx * dx + dy * dy) || 1, r0 = g.hub / 2 + 12;
+  return 'M' + (g.cx + dx / l * r0).toFixed(1) + ' ' + (g.cy + dy / l * r0).toFixed(1) + 'L' + p[0].toFixed(1) + ' ' + p[1].toFixed(1);
+}
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    var self = this;
+    this.state = { ms: 0, mg: 0 };
+    this.time = 0;
+    this.reduced = false;
+    this.vis = { hero: true, ch: false, mg: false, or: false };
+
+    this.pageRef = function (el) { self.pageEl = el; };
+    this.lineRef = function (el) { self.lineEl = el; };
+    this.footRef = function (el) { self.footEl = el; };
+    this.lineH = 0;
+
+    this.heroRef = function (el) { self.heroEl = el; };
+    this.glRef = function (el) { self.glCanvas = el; };
+    this.titleRef = function (el) { self.titleEl = el; };
+    this.hp = { x: 0, y: 0, on: false };
+    this.lens = { x: 0.9, y: 0.48, s: 0.5 };
+    this.lt = [mkSp(9, 6, 30), mkSp(9, 6, 45)];
+    this.heroMove = function (ev) { self.hp.x = ev.clientX; self.hp.y = ev.clientY; self.hp.on = true; };
+    this.heroLeave = function () { self.hp.on = false; };
+
+    this.monos = [];
+    this.speakerItems = [];
+    for (var si = 0; si < GUESTS.length * 2; si++) { var mm = this.makeMono(9, 1); mm.name = GUESTS[si % GUESTS.length][0]; mm.role = GUESTS[si % GUESTS.length][1]; this.speakerItems.push(mm); }
+    this.sponsorItems = PARTNERS.map(function (t) { var m = self.makeMono(8, 0.8); m.name = t; return m; });
+    this.cdRefs = {};
+    ['cdD', 'cdH', 'cdM', 'cdS'].forEach(function (k) { self[k] = function (el) { self.cdRefs[k] = el; }; });
+
+    this.ch = { th: 0, w: 0, drag: false, seek: null, settled: true, glow: 0, nd: mkSp(420, 14), lastAng: 0, lastT: 0, dirty: true };
+    this.rings = {};
+    ['A', 'B', 'C', 'D'].forEach(function (k) { self['ring' + k] = function (el) { self.rings[k] = el; }; });
+    this.glowRef = function (el) { self.glowEl = el; };
+    this.needleRef = function (el) { self.needleEl = el; };
+    this.chronoRef = function (el) { self.chEl = el; };
+    var nums = [];
+    for (var a = 0; a < 360; a += 30) nums.push({ t: ('00' + a).slice(-3), tr: 'rotate(' + a + ') translate(0,-228)' });
+    this.dial = {
+      minor: tickPath(250, 244, 2, 10), major: tickPath(250, 238, 10, 0), nums: nums,
+      milTicks: tickPath(196, 191, 6, 60),
+      mils: MILESTONES.map(function (m, i) { return { n: m.n, tr: 'rotate(' + (i * 60) + ')' }; }),
+      innerTicks: tickPath(140, 134, 5, 0), teeth: tickPath(96, 103, 15, 0)
+    };
+    this.chDown = function (ev) {
+      if (self.reduced || !self.chEl) return;
+      try { self.chEl.setPointerCapture(ev.pointerId); } catch (err) {}
+      var c = self.ch; c.drag = true; c.seek = null; c.settled = false; c.lastAng = self.angOf(self.chEl, ev); c.lastT = performance.now();
+      self.chEl.style.cursor = 'grabbing';
+    };
+    this.chMove = function (ev) {
+      var c = self.ch; if (!c.drag) return;
+      var a = self.angOf(self.chEl, ev), now = performance.now();
+      var d = wrap180(a - c.lastAng), dt = Math.max(0.008, (now - c.lastT) / 1000);
+      c.th += d; c.w = 0.6 * c.w + 0.4 * (d / dt); c.lastAng = a; c.lastT = now; c.dirty = true;
+    };
+    this.chUp = function () {
+      var c = self.ch; if (!c.drag) return;
+      c.drag = false; c.w = clamp(c.w, -420, 420);
+      if (self.chEl) self.chEl.style.cursor = 'grab';
+    };
+    this.chNext = function () { self.chGo(1); };
+    this.chPrev = function () { self.chGo(-1); };
+
+    this.mg = { x: 0, v: 0, drag: false, sx: 0, x0: 0, lpx: 0, lt: 0, W: 1232, cw: 340, gap: 28, dirty: true };
+    this.mgRef = function (el) { self.mgEl = el; };
+    this.mgTrack = function (el) { self.mgTrackEl = el; };
+    this.mgCards = [];
+    this.startupItems = STARTUPS.map(function (s, i) { return { name: s.name, sector: s.sector, stat: s.stat, ref: function (el) { self.mgCards[i] = el; } }; });
+    this.mgDown = function (ev) {
+      if (self.reduced || !self.mgEl) return;
+      try { self.mgEl.setPointerCapture(ev.pointerId); } catch (err) {}
+      var m = self.mg; m.drag = true; m.sx = ev.clientX; m.x0 = m.x; m.lpx = ev.clientX; m.lt = performance.now(); m.v = 0;
+      self.mgEl.style.cursor = 'grabbing';
+    };
+    this.mgMove = function (ev) {
+      var m = self.mg; if (!m.drag) return;
+      var now = performance.now(), dt = Math.max(0.008, (now - m.lt) / 1000);
+      m.x = m.x0 + (ev.clientX - m.sx);
+      m.v = 0.65 * m.v + 0.35 * ((ev.clientX - m.lpx) / dt);
+      m.lpx = ev.clientX; m.lt = now; m.dirty = true;
+    };
+    this.mgUp = function () {
+      var m = self.mg; if (!m.drag) return;
+      m.drag = false; m.v = clamp(m.v, -4500, 4500);
+      if (self.mgEl) self.mgEl.style.cursor = 'grab';
+    };
+    this.mgNext = function () { self.mgGo(1); };
+    this.mgPrev = function () { self.mgGo(-1); };
+
+    // Orbit of the eight verticals
+    this.or = { th: 0, w: 7, drag: false, hover: false, lastAng: 0, lastT: 0, g: orbGeom(1232) };
+    this.orRef = function (el) { self.orEl = el; };
+    this.ringRef = function (el) { self.ringEl = el; };
+    this.hubRef = function (el) { self.hubEl = el; };
+    this.orCards = []; this.orSpokes = [];
+    var g0 = this.or.g;
+    this.orbit = { cx: g0.cx.toFixed(1), cy: g0.cy.toFixed(1), rx: g0.rx.toFixed(1), ry: g0.ry.toFixed(1) };
+    this.spokeItems = TEAM.map(function (t, i) { return { ref: function (el) { self.orSpokes[i] = el; }, d: spokeD(g0, orbPos(g0, i, 0)) }; });
+    this.teamItems = TEAM.map(function (t, i) {
+      var p = orbPos(g0, i, 0);
+      return {
+        name: t[0], role: t[1], blurb: t[2],
+        ref: function (el) { self.orCards[i] = el; },
+        style: 'position: absolute; left: 0; top: 0; width: ' + g0.cw + 'px; height: ' + g0.ch + 'px; box-sizing: border-box; padding: 18px 20px; border-radius: 20px; background: #111111; border: 1px solid #333333; box-shadow: 0 24px 40px -24px rgba(0,0,0,0.9); display: flex; flex-direction: column; justify-content: center; overflow: hidden; will-change: transform; transform: translate3d(' + (p[0] - g0.cw / 2).toFixed(1) + 'px,' + (p[1] - g0.ch / 2).toFixed(1) + 'px,0)'
+      };
+    });
+    this.orDown = function (ev) {
+      if (self.reduced || !self.orEl) return;
+      try { self.orEl.setPointerCapture(ev.pointerId); } catch (err) {}
+      var o = self.or; o.drag = true; o.lastAng = self.orAng(ev); o.lastT = performance.now();
+      self.orEl.style.cursor = 'grabbing';
+    };
+    this.orMove = function (ev) {
+      var o = self.or; if (!o.drag) return;
+      var a = self.orAng(ev), now = performance.now();
+      var d = wrap180(a - o.lastAng), dt = Math.max(0.008, (now - o.lastT) / 1000);
+      o.th += d; o.w = 0.6 * o.w + 0.4 * (d / dt); o.lastAng = a; o.lastT = now;
+    };
+    this.orUp = function () {
+      var o = self.or; if (!o.drag) return;
+      o.drag = false; o.w = clamp(o.w, -360, 360);
+      if (self.orEl) self.orEl.style.cursor = 'grab';
+    };
+    this.orEnter = function () { self.or.hover = true; };
+    this.orLeave = function () { self.or.hover = false; };
+
+    this.onScroll = function () {
+      var y = window.scrollY, now = performance.now();
+      var dt = Math.max(16, now - (self.lastScrollT || 0)) / 1000;
+      var vel = (y - (self.lastScrollY || 0)) / dt;
+      self.lastScrollY = y; self.lastScrollT = now;
+      var c = self.ch;
+      if (self.vis.ch && !self.reduced && !c.drag && Math.abs(vel) < 6000) {
+        c.seek = null; c.settled = false;
+        c.w = clamp(c.w + clamp(-vel * 0.03, -28, 28), -260, 260);
+      }
+    };
+    this.tick = this.tick.bind(this);
+    this.onResize = this.onResize.bind(this);
+  }
+
+  makeMono(max, inertia) {
+    var self = this;
+    var e = { el: null, max: max, I: inertia, rx: 0, ry: 0, wx: 0, wy: 0, tx: 0, ty: 0, live: false };
+    this.monos.push(e);
+    return {
+      ref: function (el) { e.el = el; },
+      move: function (ev) {
+        if (self.reduced || !e.el) return;
+        var r = e.el.getBoundingClientRect();
+        var px = (ev.clientX - r.left) / r.width, py = (ev.clientY - r.top) / r.height;
+        e.ty = (clamp(px, 0, 1) - 0.5) * 2 * e.max; e.tx = -(clamp(py, 0, 1) - 0.5) * 2 * e.max * 0.8; e.live = true;
+      },
+      leave: function () { e.tx = 0; e.ty = 0; e.live = true; }
+    };
+  }
+
+  stepMono(e, dt) {
+    var K = 70, C = 2 * 0.95 * Math.sqrt(K * e.I);
+    e.wx += (K * (e.tx - e.rx) - C * e.wx) / e.I * dt; e.rx += e.wx * dt;
+    e.wy += (K * (e.ty - e.ry) - C * e.wy) / e.I * dt; e.ry += e.wy * dt;
+    if (Math.abs(e.rx - e.tx) < 0.005 && Math.abs(e.ry - e.ty) < 0.005 && Math.abs(e.wx) < 0.01 && Math.abs(e.wy) < 0.01) e.live = false;
+    this.renderMono(e);
+  }
+
+  renderMono(e) {
+    if (!e.el) return;
+    var rx = e.rx * Math.PI / 180, ry = e.ry * Math.PI / 180;
+    var nx = Math.sin(ry) * Math.cos(rx), ny = -Math.sin(rx), nz = Math.cos(rx) * Math.cos(ry);
+    var Lx = -0.35, Ly = -0.55, Lz = 0.758;
+    var Hx = Lx, Hy = Ly, Hz = Lz + 1, hl = Math.sqrt(Hx * Hx + Hy * Hy + Hz * Hz); Hx /= hl; Hy /= hl; Hz /= hl;
+    var spec = Math.pow(Math.max(0, nx * Hx + ny * Hy + nz * Hz), 48);
+    var ndl = nx * Lx + ny * Ly + nz * Lz;
+    var Rx = -Lx + 2 * ndl * nx, Ry = -Ly + 2 * ndl * ny;
+    var proj = Rx * 0.82 + Ry * 0.57;
+    var gp = 20 + (0.6 - proj) * 320;
+    var ga = clamp(0.06 + spec * 0.4 + (1 - nz) * 6, 0, 0.55);
+    function edge(ex, ey, ez) {
+      var x = ex + nx, y = ey + ny, z = ez + nz - 1, l = Math.sqrt(x * x + y * y + z * z) || 1;
+      var d = Math.max(0, (x * Hx + y * Hy + z * Hz) / l);
+      return 0.05 + 0.9 * Math.pow(d, 10);
+    }
+    var s = e.el.style;
+    s.transform = 'perspective(1100px) rotateX(' + e.rx.toFixed(3) + 'deg) rotateY(' + e.ry.toFixed(3) + 'deg)';
+    s.setProperty('--gp', gp.toFixed(1) + '%');
+    s.setProperty('--ga', ga.toFixed(3));
+    s.setProperty('--et', edge(0, -0.707, 0.707).toFixed(3));
+    s.setProperty('--eb', edge(0, 0.707, 0.707).toFixed(3));
+    s.setProperty('--el', edge(-0.707, 0, 0.707).toFixed(3));
+    s.setProperty('--er', edge(0.707, 0, 0.707).toFixed(3));
+  }
+
+  angOf(el, ev) {
+    var r = el.getBoundingClientRect();
+    return Math.atan2(ev.clientX - (r.left + r.width / 2), -(ev.clientY - (r.top + r.height / 2))) * 180 / Math.PI;
+  }
+
+  orAng(ev) {
+    var r = this.orEl.getBoundingClientRect(), g = this.or.g;
+    return Math.atan2((ev.clientX - r.left - g.cx) / g.rx, -(ev.clientY - r.top - g.cy) / g.ry) * 180 / Math.PI;
+  }
+
+  chGo(dir) {
+    var c = this.ch, n = (this.state.ms + dir + 6) % 6;
+    var target = c.th + wrap180(-(c.th + n * 60));
+    if (this.reduced) { c.th = target; c.w = 0; this.renderChrono(); this.setState({ ms: n }); return; }
+    c.seek = target; c.settled = false; c.drag = false;
+  }
+
+  chLock(i) {
+    var c = this.ch;
+    c.settled = true; c.glow = 1; c.nd.v += 140;
+    if (i !== this.state.ms) this.setState({ ms: i });
+  }
+
+  stepChrono(dt) {
+    var c = this.ch;
+    if (c.drag) { c.dirty = true; }
+    else if (c.seek !== null) {
+      var e = c.seek - c.th;
+      c.w += (16 * e - 8 * c.w) * dt; c.th += c.w * dt; c.dirty = true;
+      if (Math.abs(e) < 0.15 && Math.abs(c.w) < 1) {
+        c.th = c.seek; c.w = 0; c.seek = null;
+        this.chLock(((Math.round(-c.th / 60) % 6) + 6) % 6);
+      }
+    } else if (!c.settled) {
+      c.w *= Math.exp(-0.45 * dt);
+      var best = 0, be = 999;
+      for (var i = 0; i < 6; i++) { var ei = wrap180(-(c.th + i * 60)); if (Math.abs(ei) < Math.abs(be)) { be = ei; best = i; } }
+      if (Math.abs(be) < 14) {
+        if (Math.abs(c.w) < 110) c.w += (60 * be - 2 * Math.sqrt(60) * c.w) * dt;
+        else c.w += (22 * be * (1 - Math.abs(be) / 14) - 1.0 * c.w) * dt;
+      }
+      c.th += c.w * dt; c.dirty = true;
+      if (Math.abs(be) < 0.25 && Math.abs(c.w) < 3) { c.th += be; c.w = 0; this.chLock(best); }
+    }
+    if (c.glow > 0.002) { c.glow *= Math.exp(-dt * 4.5); c.dirty = true; } else if (c.glow) { c.glow = 0; c.dirty = true; }
+    stepSp(c.nd, dt);
+    if (Math.abs(c.nd.x) > 0.005 || Math.abs(c.nd.v) > 0.005) c.dirty = true;
+    if (c.dirty) { this.renderChrono(); c.dirty = false; }
+  }
+
+  renderChrono() {
+    var c = this.ch, R = this.rings;
+    if (R.A) R.A.setAttribute('transform', 'rotate(' + (c.th * 0.333).toFixed(3) + ')');
+    if (R.B) R.B.setAttribute('transform', 'rotate(' + c.th.toFixed(3) + ')');
+    if (R.C) R.C.setAttribute('transform', 'rotate(' + (-c.th * 1.618).toFixed(3) + ')');
+    if (R.D) R.D.setAttribute('transform', 'rotate(' + (c.th * 2.4).toFixed(3) + ')');
+    if (this.needleEl) this.needleEl.setAttribute('transform', 'rotate(' + c.nd.x.toFixed(3) + ' 0 -277)');
+    if (this.glowEl) { this.glowEl.setAttribute('opacity', c.glow.toFixed(3)); this.glowEl.setAttribute('r', (6 + (1 - c.glow) * 18).toFixed(2)); }
+  }
+
+  mgPitch() { return this.mg.cw + this.mg.gap; }
+
+  mgGo(dir) {
+    var m = this.mg, p = this.mgPitch(), n = clamp(this.state.mg + dir, 0, STARTUPS.length - 1);
+    if (this.reduced) { m.x = -n * p; m.v = 0; this.renderMg(); return; }
+    if (n === this.state.mg) { m.v += -dir * 300; return; }
+    m.v = -dir * 1550; m.dirty = true;
+  }
+
+  stepMg(dt) {
+    var m = this.mg, p = this.mgPitch(), N = STARTUPS.length;
+    if (!m.drag) {
+      var sub = 2, h = dt / sub;
+      for (var s = 0; s < sub; s++) {
+        var i = clamp(Math.round(-m.x / p), 0, N - 1), d = m.x + i * p;
+        var k = 14 * Math.exp(-Math.pow(d / (p * 0.18), 2));
+        var c = 0.2 + 10 * Math.exp(-Math.pow(d / (p * 0.28), 2));
+        var a = -k * d - c * m.v;
+        if (m.x > 40) a += -30 * (m.x - 40) - 12 * m.v;
+        var lo = -(N - 1) * p - 40;
+        if (m.x < lo) a += -30 * (m.x - lo) - 12 * m.v;
+        m.v += a * h; m.x += m.v * h;
+      }
+      if (Math.abs(m.v) > 0.05) m.dirty = true;
+    }
+    if (m.dirty) { this.renderMg(); m.dirty = false; }
+  }
+
+  renderMg() {
+    var m = this.mg, p = this.mgPitch();
+    if (this.mgTrackEl) { this.mgTrackEl.style.left = (m.W / 2 - m.cw / 2) + 'px'; this.mgTrackEl.style.transform = 'translate3d(' + m.x.toFixed(2) + 'px,0,0)'; }
+    var near = 0, nd = 1e9;
+    for (var i = 0; i < this.mgCards.length; i++) {
+      var el = this.mgCards[i]; if (!el) continue;
+      var d = m.x + i * p, f = Math.exp(-Math.pow(d / (p * 0.55), 2));
+      if (Math.abs(d) < nd) { nd = Math.abs(d); near = i; }
+      el.style.transform = 'translate3d(0,' + (-12 * f).toFixed(2) + 'px,0)';
+      el.style.opacity = (0.5 + 0.5 * f).toFixed(3);
+      el.style.boxShadow = '0 44px 46px -30px rgba(201,164,106,' + (0.42 * f).toFixed(3) + '), 0 0 0 1px rgba(201,164,106,' + (0.35 * f).toFixed(3) + ')';
+    }
+    if (near !== this.state.mg) this.setState({ mg: near });
+  }
+
+  stepOrbit(dt) {
+    var o = this.or;
+    if (!o.drag) {
+      var target = o.hover ? 0 : 7;
+      o.w += (target - o.w) * (1 - Math.exp(-dt * (o.hover ? 2.4 : 0.8)));
+      o.th += o.w * dt;
+    }
+    this.renderOrbit();
+  }
+
+  renderOrbit() {
+    var o = this.or, g = o.g;
+    for (var i = 0; i < TEAM.length; i++) {
+      var p = orbPos(g, i, o.th);
+      var el = this.orCards[i];
+      if (el) el.style.transform = 'translate3d(' + (p[0] - g.cw / 2).toFixed(2) + 'px,' + (p[1] - g.ch / 2).toFixed(2) + 'px,0)';
+      var sp = this.orSpokes[i];
+      if (sp) sp.setAttribute('d', spokeD(g, p));
+    }
+  }
+
+  layoutOrbit() {
+    if (!this.orEl) return;
+    var o = this.or, g = orbGeom(this.orEl.clientWidth || 1232);
+    o.g = g;
+    this.orEl.style.height = g.H + 'px';
+    if (this.ringEl) { this.ringEl.setAttribute('cx', g.cx); this.ringEl.setAttribute('cy', g.cy); this.ringEl.setAttribute('rx', g.rx); this.ringEl.setAttribute('ry', g.ry); }
+    if (this.hubEl) { var hs = this.hubEl.style; hs.width = g.hub + 'px'; hs.height = g.hub + 'px'; hs.margin = (-g.hub / 2) + 'px 0 0 ' + (-g.hub / 2) + 'px'; hs.transform = g.mob ? 'scale(0.62)' : 'none'; hs.width = (g.mob ? 194 : g.hub) + 'px'; hs.height = (g.mob ? 194 : g.hub) + 'px'; hs.margin = (g.mob ? -97 : -g.hub / 2) + 'px 0 0 ' + (g.mob ? -97 : -g.hub / 2) + 'px'; }
+    for (var i = 0; i < this.orCards.length; i++) {
+      var el = this.orCards[i]; if (!el) continue;
+      el.style.width = g.cw + 'px'; el.style.height = g.ch + 'px'; el.style.padding = g.mob ? '10px 12px' : '18px 20px';
+    }
+    this.renderOrbit();
+  }
+
+  layoutMg() {
+    if (!this.mgEl) return;
+    var m = this.mg, oldP = this.mgPitch(), idx = Math.round(-m.x / oldP);
+    m.W = this.mgEl.clientWidth || 1232;
+    m.cw = Math.min(340, m.W - 72);
+    for (var i = 0; i < this.mgCards.length; i++) { if (this.mgCards[i]) this.mgCards[i].style.width = m.cw + 'px'; }
+    m.x = -idx * this.mgPitch(); m.dirty = true;
+    this.renderMg();
+  }
+
+  onResize() { this.layoutOrbit(); this.layoutMg(); this.sizeGL(); }
+
+  initGL() {
+    var cv = this.glCanvas; if (!cv) return;
+    var gl = null;
+    try { gl = cv.getContext('webgl', { antialias: false, alpha: false, premultipliedAlpha: false, powerPreference: 'low-power' }); } catch (err) { gl = null; }
+    if (!gl) return;
+    function sh(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; }
+    var vs = sh(gl.VERTEX_SHADER, GL_VS), fs = sh(gl.FRAGMENT_SHADER, GL_FS);
+    if (!vs || !fs) return;
+    var pr = gl.createProgram(); gl.attachShader(pr, vs); gl.attachShader(pr, fs); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+    gl.useProgram(pr);
+    var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    var loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    this.gl = { gl: gl, uRes: gl.getUniformLocation(pr, 'uRes'), uTime: gl.getUniformLocation(pr, 'uTime'), uMouse: gl.getUniformLocation(pr, 'uMouse'), uStr: gl.getUniformLocation(pr, 'uStr') };
+    this.sizeGL();
+  }
+
+  sizeGL() {
+    var cv = this.glCanvas, g = this.gl; if (!cv || !g) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, 1.5) * 0.75;
+    var w = Math.max(1, Math.round(cv.clientWidth * dpr)), h = Math.max(1, Math.round(cv.clientHeight * dpr));
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; g.gl.viewport(0, 0, w, h); }
+  }
+
+  drawGL() {
+    var g = this.gl; if (!g) return;
+    var gl = g.gl, cv = this.glCanvas;
+    gl.uniform2f(g.uRes, cv.width, cv.height);
+    gl.uniform1f(g.uTime, this.time);
+    gl.uniform2f(g.uMouse, this.lens.x, this.lens.y);
+    gl.uniform1f(g.uStr, this.lens.s);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+
+  updateHero(dt) {
+    var cv = this.glCanvas, hp = this.hp, t = this.time;
+    if (this.gl && cv) {
+      this.sizeGL();
+      var asp = cv.width / cv.height, tx, ty;
+      if (hp.on) { var r = cv.getBoundingClientRect(); tx = (hp.x - r.left) / r.height; ty = (r.bottom - hp.y) / r.height; }
+      else { tx = asp * (0.5 + 0.28 * Math.sin(t * 0.07)); ty = 0.48 + 0.14 * Math.sin(t * 0.05 + 1); }
+      var k = 1 - Math.exp(-dt / 1.4);
+      this.lens.x += (tx - this.lens.x) * k; this.lens.y += (ty - this.lens.y) * k;
+      this.lens.s += ((hp.on ? 1 : 0.5) - this.lens.s) * (1 - Math.exp(-dt / 1.8));
+      this.drawGL();
+    }
+    var tl = this.titleEl;
+    if (tl) {
+      var lx, ly;
+      if (hp.on) { var tr = tl.getBoundingClientRect(); lx = (hp.x - tr.left) / tr.width * 100; ly = (hp.y - tr.top) / tr.height * 100; }
+      else { lx = 50 + 38 * Math.sin(t * 0.21); ly = 45 + 20 * Math.sin(t * 0.33); }
+      this.lt[0].t = lx; this.lt[1].t = ly;
+      stepSp(this.lt[0], dt); stepSp(this.lt[1], dt);
+      tl.style.setProperty('--lx', this.lt[0].x.toFixed(2) + '%');
+      tl.style.setProperty('--ly', this.lt[1].x.toFixed(2) + '%');
+    }
+  }
+
+  updateLine(dt) {
+    var ln = this.lineEl, pg = this.pageEl, hero = this.heroEl; if (!ln || !pg || !hero) return;
+    var top = hero.offsetHeight;
+    if (this.lineTop !== top) { this.lineTop = top; ln.style.top = top + 'px'; }
+    var pr = pg.getBoundingClientRect();
+    var maxH = Math.max(0, pg.offsetHeight - top - (this.footEl ? this.footEl.offsetHeight : 0) - 40);
+    var target = clamp(window.innerHeight * 0.55 - pr.top - top, 0, maxH);
+    if (dt === null) this.lineH = target; else this.lineH += (target - this.lineH) * (1 - Math.exp(-dt / 0.22));
+    ln.style.height = this.lineH.toFixed(1) + 'px';
+  }
+
+  componentDidMount() {
+    var self = this;
+    this.reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    this.initGL();
+    this.layoutOrbit(); this.layoutMg();
+    this.renderChrono();
+    this.monos.forEach(function (e) { self.renderMono(e); });
+    window.addEventListener('resize', this.onResize);
+    if (this.reduced) { this.drawGL(); this.updateLine(null); return; }
+    if (window.IntersectionObserver) {
+      this.io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.target === self.heroEl) self.vis.hero = en.isIntersecting;
+          if (en.target === self.chEl) self.vis.ch = en.isIntersecting;
+          if (en.target === self.mgEl) self.vis.mg = en.isIntersecting;
+          if (en.target === self.orEl) self.vis.or = en.isIntersecting;
+        });
+      }, { threshold: 0.05 });
+      [this.heroEl, this.chEl, this.mgEl, this.orEl].forEach(function (el) { if (el) self.io.observe(el); });
+    } else {
+      this.vis = { hero: true, ch: true, mg: true, or: true };
+    }
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    this.last = performance.now();
+    this.raf = requestAnimationFrame(this.tick);
+  }
+
+  componentWillUnmount() {
+    cancelAnimationFrame(this.raf);
+    window.removeEventListener('scroll', this.onScroll);
+    window.removeEventListener('resize', this.onResize);
+    if (this.io) this.io.disconnect();
+  }
+
+  countdown() {
+    var raw = String(this.props.summitDate || '').trim();
+    var t = raw ? Date.parse(raw + (raw.length <= 10 ? 'T09:00:00+05:30' : '')) : NaN;
+    if (!raw || isNaN(t)) return { state: 'none', cdD: '—', cdH: '—', cdM: '—', cdS: '—' };
+    var left = Math.max(0, Math.floor((t - Date.now()) / 1000));
+    function p2(n) { return n < 10 ? '0' + n : String(n); }
+    if (left === 0 && Date.now() - t > SUMMIT_DAYS * 86400000) return { state: 'over', cdD: '00', cdH: '00', cdM: '00', cdS: '00' };
+    return { state: left > 0 ? 'soon' : 'live', cdD: p2(Math.floor(left / 86400)), cdH: p2(Math.floor(left % 86400 / 3600)), cdM: p2(Math.floor(left % 3600 / 60)), cdS: p2(left % 60) };
+  }
+
+  tick(now) {
+    if (!this.cdLast || now - this.cdLast > 500) {
+      this.cdLast = now;
+      var cd = this.countdown(), R = this.cdRefs || {};
+      ['cdD', 'cdH', 'cdM', 'cdS'].forEach(function (k) { if (R[k] && R[k].textContent !== cd[k]) R[k].textContent = cd[k]; });
+    }
+    var dt = Math.min(0.033, Math.max(0, (now - this.last) / 1000));
+    this.last = now; this.time += dt;
+    if (this.vis.hero) this.updateHero(dt);
+    this.updateLine(dt);
+    for (var i = 0; i < this.monos.length; i++) { if (this.monos[i].live) this.stepMono(this.monos[i], dt); }
+    this.stepChrono(dt);
+    if (this.vis.mg || this.mg.drag || Math.abs(this.mg.v) > 0.05) this.stepMg(dt);
+    if (this.vis.or || this.or.drag) this.stepOrbit(dt);
+    this.raf = requestAnimationFrame(this.tick);
+  }
+
+  _rv() {
+    var ms = MILESTONES[this.state.ms];
+    var cd = this.countdown();
+    return {
+      pageRef: this.pageRef, lineRef: this.lineRef, footRef: this.footRef,
+      heroRef: this.heroRef, glRef: this.glRef, titleRef: this.titleRef, heroMove: this.heroMove, heroLeave: this.heroLeave,
+      speakers: this.speakerItems, sponsors: this.sponsorItems,
+      dial: this.dial, ringA: this.ringA, ringB: this.ringB, ringC: this.ringC, ringD: this.ringD,
+      glowRef: this.glowRef, needleRef: this.needleRef, chronoRef: this.chronoRef,
+      chDown: this.chDown, chMove: this.chMove, chUp: this.chUp, chNext: this.chNext, chPrev: this.chPrev,
+      ms: ms, msNum: '0' + (this.state.ms + 1),
+      mgRef: this.mgRef, mgTrack: this.mgTrack, startups: this.startupItems, mgDown: this.mgDown, mgMove: this.mgMove, mgUp: this.mgUp,
+      mgNext: this.mgNext, mgPrev: this.mgPrev, mgNum: '0' + (this.state.mg + 1),
+      cd: cd, cdD: this.cdD, cdH: this.cdH, cdM: this.cdM, cdS: this.cdS,
+      cdLabel: { none: 'DATES ANNOUNCED SOON', live: 'HAPPENING NOW', over: 'THAT’S A WRAP — SEE YOU NEXT YEAR', soon: 'STARTS IN' }[cd.state],
+      cdDates: cd.state === 'none' ? 'DATES TBA' : fmtDates(String(this.props.summitDate).trim()),
+      orRef: this.orRef, ringRef: this.ringRef, hubRef: this.hubRef, orbit: this.orbit, spokes: this.spokeItems, team: this.teamItems,
+      orDown: this.orDown, orMove: this.orMove, orUp: this.orUp, orEnter: this.orEnter, orLeave: this.orLeave
+    };
+  }
+  renderVals() {
+    var r = this._rv(), self = this, open = !!this.state.menu;
+    r.menuOpen = open; r.menuExp = open ? 'true' : 'false'; r.menuLabel = open ? 'Close' : 'Menu';
+    r.toggleMenu = function () { self.setState({ menu: !self.state.menu }); };
+    return r;
+  }
+}
+</script>
+</body>
+</html>
