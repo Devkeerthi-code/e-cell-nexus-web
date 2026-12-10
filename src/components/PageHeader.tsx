@@ -14,7 +14,7 @@ export function PageHeader({ kicker, title, lead, center, children, after }: Pro
         {children}
       </div>
       {after}
-      <div aria-hidden="true" className="absolute bottom-0 left-1/2 h-14 w-px bg-gradient-to-b from-gold/0 to-gold" />
+      {!after && <div aria-hidden="true" className="absolute bottom-0 left-1/2 h-14 w-px bg-gradient-to-b from-gold/0 to-gold" />}
     </header>
   );
 }

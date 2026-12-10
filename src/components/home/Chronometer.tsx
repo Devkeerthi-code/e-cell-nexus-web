@@ -26,6 +26,8 @@ export function Chronometer({ milestones }: Props) {
   const items = milestones.items;
   const [ms, setMs] = useState(0);
   const msRef = useRef(0);
+  // The milestone being steered to, so repeated presses during a swing keep stepping forward.
+  const aim = useRef(0);
   const dialRef = useRef<HTMLDivElement>(null);
   const rings = useRef<(SVGGElement | null)[]>([]);
   const needleRef = useRef<SVGGElement>(null);
@@ -66,6 +68,7 @@ export function Chronometer({ milestones }: Props) {
     s.settled = true;
     s.glow = 1;
     s.nd.v += 140;
+    aim.current = i;
     if (i !== msRef.current) {
       msRef.current = i;
       setMs(i);
@@ -76,6 +79,7 @@ export function Chronometer({ milestones }: Props) {
     (n: number) => {
       const s = c.current;
       const idx = ((n % STOPS) + STOPS) % STOPS;
+      aim.current = idx;
       const target = s.th + wrap180(-(s.th + idx * STEP));
       if (reduced) {
         s.th = target;
@@ -208,7 +212,7 @@ export function Chronometer({ milestones }: Props) {
     if (s.moved < 3) goTo(Math.round(wrap180(angleOf(e) - s.th) / STEP));
   };
   const onKey = (e: KeyboardEvent) => {
-    const map: Record<string, number> = { ArrowRight: ms + 1, ArrowDown: ms + 1, ArrowLeft: ms - 1, ArrowUp: ms - 1, Home: 0, End: STOPS - 1 };
+    const map: Record<string, number> = { ArrowRight: aim.current + 1, ArrowDown: aim.current + 1, ArrowLeft: aim.current - 1, ArrowUp: aim.current - 1, Home: 0, End: STOPS - 1 };
     if (!(e.key in map)) return;
     e.preventDefault();
     goTo(map[e.key]);
@@ -292,10 +296,10 @@ export function Chronometer({ milestones }: Props) {
           <h3 className="m-0 mt-4 font-display text-4xl font-normal leading-none">{cur.title}</h3>
           <p className="m-0 mt-3 text-base leading-[1.7] text-muted">{cur.description}</p>
           <div className="mt-7 flex gap-2.5">
-            <button type="button" aria-label="Previous milestone" onClick={() => goTo(ms - 1)} className="h-[52px] w-[52px] cursor-pointer rounded-full border border-line bg-transparent text-lg text-cream">
+            <button type="button" aria-label="Previous milestone" onClick={() => goTo(aim.current - 1)} className="h-[52px] w-[52px] cursor-pointer rounded-full border border-line bg-transparent text-lg text-cream">
               ←
             </button>
-            <button type="button" aria-label="Next milestone" onClick={() => goTo(ms + 1)} className="h-[52px] w-[52px] cursor-pointer rounded-full border border-gold bg-transparent text-lg text-gold">
+            <button type="button" aria-label="Next milestone" onClick={() => goTo(aim.current + 1)} className="h-[52px] w-[52px] cursor-pointer rounded-full border border-gold bg-transparent text-lg text-gold">
               →
             </button>
           </div>
