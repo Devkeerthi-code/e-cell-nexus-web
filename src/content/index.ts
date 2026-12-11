@@ -1,3 +1,4 @@
+import { createContext, useContext } from "react";
 import { useQuery } from "@tanstack/react-query";
 import type { z } from "zod";
 import { eventsSchema, faqSchema, gallerySchema, homeSchema, joinSchema, kitSchema, programsSchema, siteSchema } from "./schema";
@@ -34,20 +35,43 @@ function parseLocal<P extends PageKey>(page: P): PageContent<P> {
   return parsed.get(page) as PageContent<P>;
 }
 
+const CONTENT_API = (import.meta.env.VITE_CONTENT_API as string | undefined) ?? "/api/content";
+const REMOTE = import.meta.env.PROD || Boolean(import.meta.env.VITE_CONTENT_API);
+
 /**
- * The only way components read content.
- * Phase 1: the local file. Phase 2: the published version from the database, falling back to the local file.
+ * The only way components read content: the published version (through the edge-cached /api/content route),
+ * validated with the page's schema. Falls back to the bundled file if the database is unreachable, nothing is
+ * published yet, or the response doesn't validate, so the public site never goes down with the database.
  */
 export async function getPageContent<P extends PageKey>(page: P): Promise<PageContent<P>> {
-  return parseLocal(page);
+  if (!REMOTE) return parseLocal(page);
+  try {
+    const res = await fetch(`${CONTENT_API}?page=${page}`, { signal: AbortSignal.timeout(3000) });
+    if (!res.ok) return parseLocal(page);
+    const body = (await res.json()) as { content?: unknown };
+    const result = schemas[page].safeParse(body.content);
+    return result.success ? (result.data as PageContent<P>) : parseLocal(page);
+  } catch {
+    return parseLocal(page);
+  }
 }
 
-/** React binding for getPageContent: renders the local content at once, then whatever getPageContent resolves. */
+/** Lets the operator editor render real page components with draft content (live preview). */
+const ContentOverride = createContext<Partial<{ [P in PageKey]: PageContent<P> }> | null>(null);
+export const ContentOverrideProvider = ContentOverride.Provider;
+export const useIsPreview = () => useContext(ContentOverride) !== null;
+
+/** React binding for getPageContent: renders the bundled content at once, then the published version. */
 export function usePageContent<P extends PageKey>(page: P): PageContent<P> {
+  const override = useContext(ContentOverride);
   const { data } = useQuery({
     queryKey: ["content", page],
     queryFn: () => getPageContent(page),
-    staleTime: 5 * 60 * 1000,
+    staleTime: 60 * 1000,
+    enabled: !override,
   });
-  return data ?? parseLocal(page);
+  return (override?.[page] as PageContent<P> | undefined) ?? data ?? parseLocal(page);
 }
+
+/** Bundled content, parsed. The editor starts from it when a page has never been published. */
+export const bundledContent = <P extends PageKey>(page: P): PageContent<P> => parseLocal(page);

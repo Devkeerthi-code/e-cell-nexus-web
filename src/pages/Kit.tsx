@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { usePageContent } from "@/content";
 import { opportunityTypes, type KitContent } from "@/content/schema";
 import { submitForm } from "@/lib/forms";
+import { FormGuard } from "@/components/FormGuard";
 import { usePageMeta } from "@/lib/usePageMeta";
 import { PageHeader } from "@/components/PageHeader";
 import { Photo } from "@/components/Photo";
@@ -87,7 +88,7 @@ export default function Kit() {
             {page.mentors.map((m, i) => (
               <li key={i} className="card flex flex-col gap-3 p-6">
                 <div className="flex items-center gap-3.5">
-                  <Photo src={m.photo} alt={m.name} placeholder="" className="h-14 w-14 flex-none rounded-full border border-gold" />
+                  <Photo src={m.photo} alt={m.photoAlt ?? m.name} placeholder="" className="h-14 w-14 flex-none rounded-full border border-gold" />
                   <div className="min-w-0">
                     <h2 className="m-0 break-words font-display text-[28px] font-normal leading-none">{m.name}</h2>
                     <div className="mt-0.5 text-sm text-muted">{m.role}</div>
@@ -123,7 +124,7 @@ function Blogs({ page }: PageProps) {
       {f && (
         <article className="flex flex-wrap items-center gap-8 rounded-[28px] border border-line bg-panel p-7">
           <div className="min-w-0 flex-[1_1_380px]">
-            <Photo src={f.image} alt={f.title} placeholder="[Feature image]" className="aspect-[16/10] w-full rounded-[18px]" />
+            <Photo src={f.image} alt={f.imageAlt ?? f.title} placeholder="[Feature image]" className="aspect-[16/10] w-full rounded-[18px]" />
           </div>
           <div className="min-w-0 flex-[1_1_380px]">
             <span className="text-xs font-bold tracking-[0.12em] text-gold">{f.label}</span>
@@ -207,9 +208,12 @@ function Newsletter({ page }: PageProps) {
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const email = new FormData(e.currentTarget).get("email");
+    const data: Record<string, string> = {};
+    new FormData(e.currentTarget).forEach((v, k) => {
+      data[k] = String(v);
+    });
     setStatus("submitting");
-    const res = await submitForm("newsletter", { email: String(email ?? "") });
+    const res = await submitForm("newsletter", data);
     if (res.ok) setStatus("success");
     else {
       setError(res.error);
@@ -227,7 +231,8 @@ function Newsletter({ page }: PageProps) {
             {n.success}
           </p>
         ) : (
-          <form onSubmit={onSubmit} className="mt-5 flex flex-wrap gap-2.5">
+          <form onSubmit={onSubmit} className="relative mt-5 flex flex-wrap gap-2.5">
+            <FormGuard />
             <label htmlFor={`${id}-email`} className="sr-only">
               Email
             </label>

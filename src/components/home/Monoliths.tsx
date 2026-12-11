@@ -16,7 +16,7 @@ function SpeakerCard({ sp, tilt }: { sp: Speaker; tilt: boolean }) {
       onPointerLeave={t.onPointerLeave}
       className="monolith relative aspect-[3/4] w-[230px] flex-none overflow-hidden rounded-[22px] border border-line bg-panel will-change-transform"
     >
-      <Photo src={sp.photo} alt={sp.name} placeholder="[B/W photo]" className="absolute inset-x-3 top-3 h-[64%] rounded-[14px] grayscale" />
+      <Photo src={sp.photo} alt={sp.photoAlt ?? sp.name} placeholder="[B/W photo]" className="absolute inset-x-3 top-3 h-[64%] rounded-[14px] grayscale" />
       <div aria-hidden="true" className="monolith-sheen pointer-events-none absolute inset-0" />
       <div className="absolute inset-x-[18px] bottom-[18px]">
         <div className="break-words font-display text-[28px] leading-none">{sp.name}</div>

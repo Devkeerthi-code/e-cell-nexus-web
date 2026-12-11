@@ -33,7 +33,7 @@ export default function Events() {
       <section className="mx-auto max-w-page px-6 pt-16">
         <div className="on-gold flex flex-wrap items-center gap-8 rounded-[28px] bg-gold p-6 text-graphite md:p-10">
           <div className="min-w-0 flex-[1_1_300px]">
-            <Photo src={f.poster} alt="E-Summit ’27 poster" placeholder={f.posterLabel} className="aspect-[16/10] w-full rounded-[20px] bg-graphite" />
+            <Photo src={f.poster} alt={f.posterAlt ?? "E-Summit ’27 poster"} placeholder={f.posterLabel} className="aspect-[16/10] w-full rounded-[20px] bg-graphite" />
           </div>
           <div className="min-w-0 flex-[2_1_420px]">
             <span className="inline-block rounded-full bg-graphite px-3.5 py-1.5 text-xs font-bold tracking-[0.08em] text-cream">{f.badge}</span>

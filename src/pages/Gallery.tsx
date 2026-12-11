@@ -56,7 +56,7 @@ export default function Gallery() {
                   aria-label={`Instagram ${p.kind}, ${p.date}: ${p.caption}`}
                   className="relative block aspect-square overflow-hidden rounded-[18px] border border-line bg-raised no-underline"
                 >
-                  <Photo src={p.image} alt="" placeholder="[Post image]" className="absolute inset-0 h-full w-full" />
+                  <Photo src={p.image} alt={p.imageAlt ?? ""} placeholder="[Post image]" className="absolute inset-0 h-full w-full" />
                   <span className="absolute right-3 top-3 rounded-full border border-line bg-graphite/80 px-2.5 py-1 text-[11px] font-bold text-cream">{p.kind}</span>
                   <span className="absolute inset-x-0 bottom-0 bg-gradient-to-b from-graphite/0 to-graphite/90 p-3.5 text-[13px] leading-snug text-cream">
                     <span className="line-clamp-3">{p.caption}</span>
@@ -95,7 +95,7 @@ export default function Gallery() {
                   className="w-full cursor-pointer overflow-hidden rounded-3xl border border-line bg-panel p-0 text-left text-cream"
                 >
                   <span className="grid aspect-[16/10] grid-cols-[2fr_1fr] grid-rows-2 gap-1">
-                    <Photo src={a.cover} alt="" placeholder="[Cover]" className="row-span-2 h-full w-full" />
+                    <Photo src={a.cover} alt={a.coverAlt ?? ""} placeholder="[Cover]" className="row-span-2 h-full w-full" />
                     <span className="bg-line-soft" />
                     <span className="bg-raised" />
                   </span>

@@ -17,6 +17,11 @@ export default {
         raised: c("raised"),
         line: { DEFAULT: c("line"), soft: c("line-soft"), strong: c("line-strong") },
         ghost: c("ghost"),
+        danger: c("danger"),
+        info: c("info"),
+        ok: c("ok"),
+        alarm: c("alarm"),
+        warn: c("warn"),
       },
       fontFamily: {
         display: ['"Bebas Neue"', "Impact", "sans-serif"],

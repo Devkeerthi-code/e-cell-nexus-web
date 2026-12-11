@@ -2,6 +2,10 @@ import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { usePageContent } from "@/content";
 import { cn } from "@/lib/utils";
+import { SmartLink } from "@/components/SmartLink";
+
+// Today in India, as YYYY-MM-DD.
+const todayIst = () => new Date(Date.now() + 5.5 * 3600_000).toISOString().slice(0, 10);
 
 export function Nav({ overlay }: { overlay: boolean }) {
   const site = usePageContent("site");
@@ -11,6 +15,11 @@ export function Nav({ overlay }: { overlay: boolean }) {
 
   return (
     <div className={cn("z-30 w-full", overlay ? "absolute inset-x-0 top-0" : "relative border-b border-line-soft")}>
+      {site.ticker && site.ticker.from <= todayIst() && todayIst() <= site.ticker.until && (
+        <p className="m-0 bg-gold px-6 py-2 text-center text-sm font-bold text-graphite on-gold">
+          {site.ticker.url ? <SmartLink href={site.ticker.url} className="text-graphite">{site.ticker.text} →</SmartLink> : site.ticker.text}
+        </p>
+      )}
       <nav aria-label="Main" className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-[18px] px-6 py-7">
         <Link to="/" className="font-display text-[30px] leading-none tracking-[0.04em] no-underline" aria-label="E-Cell RVCE home">
           E-CELL <span className="text-gold">RVCE</span>

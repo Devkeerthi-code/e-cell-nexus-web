@@ -3,6 +3,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { usePageContent } from "@/content";
 import type { FormField, JoinContent } from "@/content/schema";
 import { submitForm } from "@/lib/forms";
+import { FormGuard } from "@/components/FormGuard";
 import { usePageMeta } from "@/lib/usePageMeta";
 import { PageHeader } from "@/components/PageHeader";
 import { TabList } from "@/components/TabList";
@@ -218,7 +219,8 @@ function FormPanel({ form, page }: { form: JoinForm; page: JoinContent }) {
       <p className="kicker m-0 text-gold">{form.kicker}</p>
       <h2 className="m-0 mt-2.5 font-display text-[clamp(44px,4.5vw,64px)] font-normal leading-[0.92]">{form.title}</h2>
       {closed && <p className="m-0 mt-6 text-base leading-relaxed text-muted">{page.closedText}</p>}
-      <form noValidate onSubmit={onSubmit} aria-busy={busy} className="mt-7 grid grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-[18px]">
+      <form noValidate onSubmit={onSubmit} aria-busy={busy} className="relative mt-7 grid grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-[18px]">
+        <FormGuard />
         {fields.map(renderField)}
         <div className="col-span-full mt-1.5 flex flex-wrap items-center gap-4">
           <button type="submit" disabled={busy} className="btn btn-gold cursor-pointer border-0 text-base disabled:cursor-wait disabled:opacity-70">

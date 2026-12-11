@@ -18,6 +18,12 @@
   --c-line-soft: 38 38 38; /* #262626 */
   --c-line-strong: 85 85 85; /* #555555 */
   --c-ghost: 20 20 20; /* #141414 */
+  /* Operator mode status colours */
+  --c-danger: 240 138 115; /* #F08A73 */
+  --c-info: 127 184 255; /* #7FB8FF */
+  --c-ok: 111 207 151; /* #6FCF97 */
+  --c-alarm: 58 29 22; /* #3A1D16 */
+  --c-warn: 42 36 24; /* #2A2418 */
   color-scheme: dark;
 }
 

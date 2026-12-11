@@ -1,14 +1,20 @@
 import { getPageContent } from "@/content";
 import type { GalleryContent } from "@/content/schema";
+import { supabase } from "@/lib/supabase";
 
 export type InstagramPost = GalleryContent["instagram"]["posts"][number];
 
 /**
- * The latest posts from @ecell_rvce.
- * Phase 1: the static list in the gallery content. Phase 2: an Instagram Graph API fetch, cached server-side,
- * that falls back to this static list.
+ * The latest posts from @ecell_rvce, from the instagram-feed function (Graph API, cached 30 minutes
+ * server-side). Falls back to the static list in the gallery content on any error.
  */
 export async function getInstagramPosts(limit = 8): Promise<InstagramPost[]> {
-  const gallery = await getPageContent("gallery");
-  return gallery.instagram.posts.slice(0, limit);
+  const fallback = async () => (await getPageContent("gallery")).instagram.posts.slice(0, limit);
+  if (!supabase) return fallback();
+  try {
+    const { data } = await supabase.functions.invoke<{ posts: InstagramPost[] | null }>("instagram-feed", { method: "GET" });
+    return data?.posts?.length ? data.posts.slice(0, limit) : fallback();
+  } catch {
+    return fallback();
+  }
 }
