@@ -7,7 +7,8 @@ const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
 export const supabase: SupabaseClient | null =
   url && anonKey
     ? createClient(url, anonKey, {
-        auth: { flowType: "pkce", persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
+        // The sign-in page exchanges the OAuth code itself, so it can read the access hook's refusal reason.
+        auth: { flowType: "pkce", persistSession: true, autoRefreshToken: true, detectSessionInUrl: false },
       })
     : null;
 

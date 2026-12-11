@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Layout from "@/components/layout/Layout";
@@ -10,6 +11,8 @@ import Kit from "@/pages/Kit";
 import Faq from "@/pages/Faq";
 import NotFound from "@/pages/NotFound";
 
+const OperatorApp = lazy(() => import("@/operator/OperatorApp"));
+
 const queryClient = new QueryClient();
 
 export default function App() {
@@ -17,6 +20,14 @@ export default function App() {
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
         <Routes>
+          <Route
+            path="/operator/*"
+            element={
+              <Suspense fallback={<p className="p-10 text-muted">Loading operator mode…</p>}>
+                <OperatorApp />
+              </Suspense>
+            }
+          />
           <Route element={<Layout />}>
             <Route path="/" element={<Home />} />
             <Route path="/events" element={<Events />} />
