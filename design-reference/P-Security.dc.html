@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Operators and security</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0A0A}
+a{color:#F2F0EA}a:hover{color:#E3C48E}
+input,select{font:inherit}
+button:disabled{opacity:0.4;cursor:not-allowed}
+input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid #C9A46A;outline-offset:2px}
+</style>
+</helmet>
+<div style="position: relative; min-height: 2600px; background: #0A0A0A; color: #F2F0EA; font-family: 'DM Sans', system-ui, sans-serif">
+
+<header style="position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 18px; border-bottom: 1px solid #262626; background: #111111">
+<div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
+<a href="Obsidian.dc.html" style="font-family: 'Bebas Neue', sans-serif; font-size: 26px; text-decoration: none; line-height: 1">E-CELL <span style="color: #C9A46A">RVCE</span></a>
+<span style="background: #C9A46A; color: #0A0A0A; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 0.12em">CONVENERS ONLY</span>
+</div>
+<a href="P-Operator.dc.html" style="display: inline-flex; align-items: center; height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #555555; text-decoration: none; font-weight: 700; font-size: 14px; box-sizing: border-box">← Back to editor</a>
+</header>
+
+<sc-if value="{{frozen}}" hint-placeholder-val="{{ false }}">
+<div role="alert" style="padding: 14px 18px; background: #3A1D16; border-bottom: 1px solid #F08A73; font-size: 14px; font-weight: 700">Editing is frozen for every operator. The live site is untouched; nobody can save, publish or rewind until a convener unfreezes it.</div>
+</sc-if>
+
+<main style="max-width: 1180px; margin: 0 auto; padding: 40px 20px 80px">
+<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.16em; color: #C9A46A">OPERATOR MODE</p>
+<h1 style="margin: 10px 0 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: clamp(52px, 8vw, 96px); line-height: 0.9">Operators &amp; security</h1>
+<p style="margin: 14px 0 0; max-width: 640px; font-size: 16px; line-height: 1.6; color: #B8B5AC">Who can edit which page, where they're signed in, and the switch that freezes everything. Every change here needs a fresh 2-step check and is written to the security log.</p>
+
+<section aria-labelledby="em-h" style="margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 22px; border-radius: 22px; background: #111111; border: 1px solid {{freezeBorder}}">
+<div style="flex: 1 1 320px"><h2 id="em-h" style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 32px; line-height: 1">Emergency freeze</h2><p style="margin: 6px 0 0; color: #B8B5AC; font-size: 15px; line-height: 1.55">Something looks wrong? Freeze all editing instantly, sign everyone out, then rewind from the editor once you're sure.</p></div>
+<button type="button" onClick="{{toggleFreeze}}" style="{{freezeBtn}}">{{freezeLabel}}</button>
+</section>
+
+<section aria-labelledby="op-h" style="margin-top: 48px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px">
+<h2 id="op-h" style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 44px; line-height: 1">Operators</h2>
+<span style="font-size: 14px; color: #B8B5AC">{{convenerCount}} conveners · {{editorCount}} editors · at least 2 conveners always</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 14px; margin-top: 18px">
+<sc-for list="{{ops}}" as="o" hint-placeholder-count="6">
+<article style="{{o.box}}">
+<div style="display: flex; align-items: center; gap: 12px">
+<span style="width: 44px; height: 44px; flex: 0 0 auto; border-radius: 50%; background: #262626; border: 1px solid #C9A46A; display: flex; align-items: center; justify-content: center; font-weight: 700">{{o.initial}}</span>
+<div style="min-width: 0"><div style="font-weight: 700; font-size: 16px">{{o.name}}<sc-if value="{{o.me}}" hint-placeholder-val="{{ false }}"><span style="color: #C9A46A"> · you</span></sc-if></div><div style="font-size: 13px; color: #B8B5AC; overflow-wrap: anywhere">{{o.email}}</div></div>
+</div>
+<dl style="margin: 14px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; font-size: 13px">
+<div><dt style="font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: #8C8A83">ROLE</dt><dd style="margin: 3px 0 0">{{o.role}}</dd></div>
+<div><dt style="font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: #8C8A83">CAN EDIT</dt><dd style="margin: 3px 0 0">{{o.scope}}</dd></div>
+<div><dt style="font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: #8C8A83">2-STEP</dt><dd style="{{o.mfaStyle}}">{{o.mfa}}</dd></div>
+<div><dt style="font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: #8C8A83">LAST SIGN-IN</dt><dd style="margin: 3px 0 0">{{o.last}}</dd></div>
+</dl>
+<sc-if value="{{o.hasNote}}" hint-placeholder-val="{{ false }}"><p style="margin: 12px 0 0; font-size: 13px; color: #E3C48E">{{o.note}}</p></sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px">
+<button type="button" disabled="{{o.noRole}}" title="{{o.roleTitle}}" onClick="{{o.flip}}" style="padding: 10px 14px; border-radius: 999px; border: 1px solid #555555; background: transparent; color: #F2F0EA; font: inherit; font-weight: 700; font-size: 13px; cursor: pointer">{{o.flipLabel}}</button>
+<button type="button" onClick="{{o.signOut}}" style="padding: 10px 14px; border-radius: 999px; border: 1px solid #555555; background: transparent; color: #F2F0EA; font: inherit; font-weight: 700; font-size: 13px; cursor: pointer">Sign out everywhere</button>
+<button type="button" disabled="{{o.noRemove}}" title="{{o.removeTitle}}" onClick="{{o.remove}}" style="padding: 10px 14px; border-radius: 999px; border: 1px solid #F08A73; background: transparent; color: #F08A73; font: inherit; font-weight: 700; font-size: 13px; cursor: pointer">Remove</button>
+</div>
+</article>
+</sc-for>
+</div>
+</section>
+
+<section aria-labelledby="inv-h" style="margin-top: 48px; display: flex; flex-wrap: wrap; gap: 20px">
+<form onSubmit="{{invite}}" style="flex: 1 1 420px; min-width: 0; padding: 24px; border-radius: 22px; background: #111111; border: 1px solid #333333; display: flex; flex-direction: column; gap: 14px">
+<h2 id="inv-h" style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 34px; line-height: 1">Add an operator</h2>
+<p style="margin: 0; font-size: 14px; color: #B8B5AC; line-height: 1.55">Only @rvce.edu.in Google accounts. A second convener must approve before access starts, and the new operator must turn on 2-step verification before their first edit.</p>
+<label for="inv-email" style="font-size: 14px; font-weight: 700">RVCE email</label>
+<input id="inv-email" type="email" value="{{invEmail}}" onInput="{{setEmail}}" placeholder="name@rvce.edu.in" aria-invalid="{{invInvalid}}" aria-describedby="inv-err" style="{{invInput}}">
+<sc-if value="{{hasInvErr}}" hint-placeholder-val="{{ false }}"><p id="inv-err" role="alert" style="margin: 0; color: #F08A73; font-size: 13px; font-weight: 700">{{invErr}}</p></sc-if>
+<label for="inv-role" style="font-size: 14px; font-weight: 700">Role</label>
+<select id="inv-role" value="{{invRole}}" onChange="{{setRole}}" style="padding: 12px 14px; background: #0A0A0A; border: 1px solid #333333; border-radius: 12px; color: #F2F0EA"><option value="Editor">Editor — only the pages below</option><option value="Convener">Convener — every page, operators and security</option></select>
+<sc-if value="{{isEditorInvite}}" hint-placeholder-val="{{ true }}">
+<fieldset style="border: 0; margin: 0; padding: 0"><legend style="font-size: 14px; font-weight: 700; margin-bottom: 8px">Pages they can edit</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{pageChips}}" as="c" hint-placeholder-count="8"><button type="button" aria-pressed="{{c.on}}" onClick="{{c.pick}}" style="{{c.style}}">{{c.label}}</button></sc-for></div>
+</fieldset>
+</sc-if>
+<button type="submit" style="align-self: flex-start; margin-top: 4px; padding: 14px 22px; border-radius: 999px; border: 0; background: #C9A46A; color: #0A0A0A; font: inherit; font-weight: 700; cursor: pointer">Send for approval</button>
+</form>
+<div style="flex: 1 1 360px; min-width: 0; padding: 24px; border-radius: 22px; background: #111111; border: 1px solid #333333">
+<h3 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 30px; line-height: 1">Waiting for approval</h3>
+<ul style="list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{invites}}" as="i" hint-placeholder-count="2">
+<li style="padding: 14px; border-radius: 14px; background: #0A0A0A; border: 1px solid #333333">
+<div style="font-weight: 700; overflow-wrap: anywhere">{{i.email}}</div>
+<div style="font-size: 13px; color: #B8B5AC; margin-top: 2px">{{i.role}} · {{i.scope}} · asked by {{i.by}}</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px">
+<button type="button" disabled="{{i.mine}}" title="{{i.approveTitle}}" onClick="{{i.approve}}" style="padding: 9px 14px; border-radius: 999px; border: 0; background: #C9A46A; color: #0A0A0A; font: inherit; font-weight: 700; font-size: 13px; cursor: pointer">Approve</button>
+<button type="button" onClick="{{i.decline}}" style="padding: 9px 14px; border-radius: 999px; border: 1px solid #555555; background: transparent; color: #F2F0EA; font: inherit; font-weight: 700; font-size: 13px; cursor: pointer">{{i.declineLabel}}</button>
+</div>
+<sc-if value="{{i.mine}}" hint-placeholder-val="{{ false }}"><p style="margin: 8px 0 0; font-size: 12px; color: #8C8A83">You asked for this, so a different convener has to approve it.</p></sc-if>
+</li>
+</sc-for>
+</ul>
+<sc-if value="{{noInvites}}" hint-placeholder-val="{{ false }}"><p style="margin: 14px 0 0; color: #B8B5AC; font-size: 14px">Nothing waiting.</p></sc-if>
+</div>
+</section>
+
+<section aria-labelledby="ses-h" style="margin-top: 48px; display: flex; flex-wrap: wrap; gap: 20px">
+<div style="flex: 1 1 420px; min-width: 0">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 10px"><h2 id="ses-h" style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 34px; line-height: 1">Your signed-in devices</h2><button type="button" disabled="{{noOthers}}" onClick="{{revokeOthers}}" style="padding: 10px 14px; border-radius: 999px; border: 1px solid #555555; background: transparent; color: #F2F0EA; font: inherit; font-weight: 700; font-size: 13px; cursor: pointer">Sign out other devices</button></div>
+<ul style="list-style: none; margin: 14px 0 0; padding: 0; border-top: 1px solid #333333">
+<sc-for list="{{sessions}}" as="d" hint-placeholder-count="3">
+<li style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 0; border-bottom: 1px solid #333333">
+<div><div style="font-weight: 700">{{d.device}}<sc-if value="{{d.here}}" hint-placeholder-val="{{ false }}"><span style="margin-left: 8px; background: #C9A46A; color: #0A0A0A; padding: 2px 8px; border-radius: 999px; font-size: 11px">This device</span></sc-if></div><div style="font-size: 13px; color: #B8B5AC; margin-top: 2px">{{d.where}} · {{d.when}}</div></div>
+<sc-if value="{{d.notHere}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{d.revoke}}" style="padding: 9px 14px; border-radius: 999px; border: 1px solid #F08A73; background: transparent; color: #F08A73; font: inherit; font-weight: 700; font-size: 13px; cursor: pointer">Sign out</button></sc-if>
+</li>
+</sc-for>
+</ul>
+</div>
+<div style="flex: 1 1 360px; min-width: 0; padding: 24px; border-radius: 22px; background: #111111; border: 1px solid #333333; display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 30px; line-height: 1">Rules</h3>
+<label for="idle" style="font-size: 14px; font-weight: 700">Sign out after inactivity</label>
+<select id="idle" value="{{idle}}" onChange="{{setIdle}}" style="padding: 12px 14px; background: #0A0A0A; border: 1px solid #333333; border-radius: 12px; color: #F2F0EA"><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">60 minutes</option></select>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><span style="font-size: 14px; font-weight: 700">Conveners must use a passkey</span><button type="button" role="switch" aria-checked="{{passkeyOn}}" aria-label="Conveners must use a passkey" onClick="{{togglePasskey}}" style="{{switchStyle}}"><span aria-hidden="true" style="{{knobStyle}}"></span></button></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 14px"><span style="font-weight: 700">Allowed sign-in domain</span><span style="color: #B8B5AC">rvce.edu.in · locked</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 14px"><span style="font-weight: 700">Wrong 2-step codes before lockout</span><span style="color: #B8B5AC">5, then 15 min</span></div>
+</div>
+</section>
+
+<section aria-labelledby="log-h" style="margin-top: 48px">
+<h2 id="log-h" style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 34px; line-height: 1">Security log</h2>
+<p style="margin: 6px 0 0; font-size: 14px; color: #B8B5AC">Append-only: entries can't be edited or deleted, even by conveners.</p>
+<ul style="list-style: none; margin: 14px 0 0; padding: 0; border-top: 1px solid #333333">
+<sc-for list="{{log}}" as="l" hint-placeholder-count="6">
+<li style="display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid #262626; font-size: 14px; line-height: 1.5"><span aria-hidden="true" style="{{l.dot}}"></span><span style="flex: 1; min-width: 0"><span>{{l.t}}</span><br><span style="font-size: 12px; color: #8C8A83">{{l.when}}</span></span></li>
+</sc-for>
+</ul>
+</section>
+
+<section aria-labelledby="how-h" style="margin-top: 56px">
+<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.16em; color: #C9A46A">FOR THE TECH TEAM</p>
+<h2 id="how-h" style="margin: 8px 0 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 44px; line-height: 1">How the backend keeps strangers out</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 14px; margin-top: 18px">
+<sc-for list="{{layers}}" as="y" hint-placeholder-count="10">
+<article style="padding: 20px; border-radius: 18px; background: #111111; border: 1px solid #333333">
+<div style="font-family: 'Bebas Neue', sans-serif; font-size: 18px; color: #C9A46A; letter-spacing: 0.06em">{{y.n}}</div>
+<h3 style="margin: 4px 0 0; font-size: 17px">{{y.t}}</h3>
+<p style="margin: 8px 0 0; font-size: 14px; line-height: 1.6; color: #B8B5AC">{{y.d}}</p>
+</article>
+</sc-for>
+</div>
+</section>
+</main>
+
+<sc-if value="{{modal}}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; z-index: 30; background: rgba(10,10,10,0.78); display: flex; align-items: center; justify-content: center; padding: 20px">
+<div role="alertdialog" aria-modal="true" aria-labelledby="md-h" style="width: 100%; max-width: 440px; box-sizing: border-box; background: #111111; border: 1px solid #C9A46A; border-radius: 24px; padding: 28px">
+<div id="md-h" style="font-family: 'Bebas Neue', sans-serif; font-size: 34px; line-height: 0.95">{{md.title}}</div>
+<p style="margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: #B8B5AC">{{md.text}}</p>
+<form onSubmit="{{stepSubmit}}" style="margin-top: 16px; display: flex; flex-direction: column; gap: 10px">
+<label for="sec-code" style="font-size: 14px; font-weight: 700">6-digit code, or use your passkey</label>
+<input id="sec-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" value="{{code}}" onInput="{{setCode}}" style="padding: 14px; background: #0A0A0A; border: 1px solid #333333; border-radius: 12px; color: #F2F0EA; font-size: 22px; letter-spacing: 0.4em; text-align: center">
+<sc-if value="{{hasCodeErr}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; color: #F08A73; font-size: 13px; font-weight: 700">{{codeErr}}</p></sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px">
+<button type="submit" style="padding: 13px 20px; border-radius: 999px; border: 0; background: #C9A46A; color: #0A0A0A; font: inherit; font-weight: 700; cursor: pointer">{{md.cta}}</button>
+<button type="button" onClick="{{passkey}}" style="padding: 13px 20px; border-radius: 999px; border: 1px solid #C9A46A; background: transparent; color: #C9A46A; font: inherit; font-weight: 700; cursor: pointer">Use passkey</button>
+<button type="button" onClick="{{closeModal}}" style="padding: 13px 20px; border-radius: 999px; border: 1px solid #555555; background: transparent; color: #F2F0EA; font: inherit; font-weight: 700; cursor: pointer">Cancel</button>
+</div>
+</form>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="position: fixed; left: 50%; bottom: 24px; z-index: 40; transform: translateX(-50%); width: max-content; max-width: calc(100% - 32px); box-sizing: border-box; display: flex; align-items: center; gap: 12px; background: #F2F0EA; color: #0A0A0A; padding: 10px 10px 10px 18px; border-radius: 999px; font-weight: 700; font-size: 14px"><span>{{toast}}</span><button type="button" aria-label="Dismiss" onClick="{{dismiss}}" style="width: 32px; height: 32px; border-radius: 50%; border: 0; background: transparent; font-size: 18px; cursor: pointer">×</button></div>
+</sc-if>
+<p style="margin: 0; padding: 14px 16px 10px; text-align: center; font-size: 9px; letter-spacing: 0.12em; color: #141414; background: #0A0A0A">Engineered and developed for E-Cell RVCE by Dev Keerthi P</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3700}}'>
+var PAGES = ['Home', 'Programs', 'Events', 'Gallery', 'Resource Kit', 'FAQ', 'Apply / Join', 'Site-wide'];
+var LAYERS = [
+  ['Sign-in', 'Google sign-in, verified properly', 'OpenID Connect with PKCE, state and nonce. The server checks the ID token’s RS256 signature against Google’s published keys, plus issuer, audience, expiry, email_verified and the rvce.edu.in hosted domain — then looks the email up in the operator table. Not on it: no session is created.'],
+  ['2-step', 'Passkeys first, codes second', 'WebAuthn passkeys are phishing-resistant: the private key never leaves the person’s phone or laptop. Authenticator codes follow RFC 6238; their secrets are encrypted at rest with AES-256-GCM using a key held in a managed key service, never in the database.'],
+  ['Sessions', 'Unguessable, short-lived sessions', '256-bit random tokens from a cryptographic generator. Only a SHA-256 hash is stored, so a database leak gives nothing usable. Cookies are __Host-, Secure, HttpOnly and SameSite=Strict; 30-minute idle and 8-hour hard limits; rotated at sign-in and every 2-step check; revocable instantly.'],
+  ['Every save', 'Checked twice, on the server', 'Each write re-checks the session, role and page scope in the API, and Postgres row-level security enforces the same rules as a second wall. Hiding buttons in the browser is never relied on.'],
+  ['Step-up', 'Fresh proof for risky actions', 'Publishing, rewinding, freezing and any change to operators need a 2-step check from the last 5 minutes. Five wrong codes lock sensitive actions for 15 minutes and alert the conveners.'],
+  ['Two people', 'No one can add themselves', 'New operators and promotions to Convener need approval from a different convener. There must always be at least two conveners, so the cell can’t be locked out.'],
+  ['History', 'Tamper-evident versions and log', 'Every version stores the SHA-256 of its content and of the entry before it, forming a hash chain: altering any old version or log line breaks the chain and is detected. The log is append-only for everyone.'],
+  ['Requests', 'Forged requests rejected', 'SameSite=Strict cookies, an Origin check and a per-session CSRF token on every change. Rate limits on sign-in and saves; the hosting firewall blocks abusive traffic.'],
+  ['Content', 'Nothing executable gets published', 'Text is stored as plain text and escaped when shown. Uploads are checked by their real file signature, size-limited, re-encoded and stripped of metadata. A strict Content-Security-Policy with nonces blocks injected scripts.'],
+  ['Transport & keys', 'Encrypted everywhere, secrets server-side', 'TLS 1.3 with HSTS preload. API keys live only in server environment variables and the key service, never in browser code or Git. Least-privilege database roles; encrypted daily backups kept 30 days.']
+];
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      ops: [
+        { id: 1, name: 'Convener', email: 'ecell@rvce.edu.in', role: 'Convener', scope: 'Every page', mfa: 'Passkey', last: 'Today, 09:12', me: true },
+        { id: 2, name: '[Co-convener]', email: '[co-convener]@rvce.edu.in', role: 'Convener', scope: 'Every page', mfa: 'Authenticator app', last: 'Yesterday, 22:05' },
+        { id: 3, name: 'HR', email: '[hr]@rvce.edu.in', role: 'Editor', scope: 'Apply / Join', mfa: 'Passkey', last: 'Yesterday, 17:20' },
+        { id: 4, name: 'Head of Events & Operations', email: '[events.head]@rvce.edu.in', role: 'Editor', scope: 'Events', mfa: 'Passkey', last: 'Today, 08:40' },
+        { id: 5, name: 'Head of Design & Tech', email: '[designtech.head]@rvce.edu.in', role: 'Editor', scope: 'Home, Gallery', mfa: 'Authenticator app', last: '2 hours ago' },
+        { id: 6, name: 'Head of Marketing', email: '[marketing.head]@rvce.edu.in', role: 'Editor', scope: 'Resource Kit, FAQ', mfa: 'Not set up', last: 'Never' }
+      ],
+      invites: [{ email: '[new.head]@rvce.edu.in', role: 'Editor', scope: 'Programs', by: '[Co-convener]', mine: false }],
+      sessions: [
+        { device: 'Chrome on MacBook', where: 'Bengaluru', when: 'Active now', here: true },
+        { device: 'Safari on iPhone', where: 'Bengaluru', when: '3 hours ago' },
+        { device: 'Firefox on Windows', where: '[Unrecognised city]', when: 'Yesterday, 23:47' }
+      ],
+      log: [
+        { t: 'Blocked sign-in: [someone]@gmail.com isn’t on the operator list', when: 'Yesterday, 23:02', c: '#F08A73' },
+        { t: '5 wrong 2-step codes for [marketing.head]@rvce.edu.in — locked 15 min, conveners alerted', when: 'Yesterday, 19:30', c: '#F08A73' },
+        { t: 'Head of Events & Operations published Events v24', when: 'Yesterday, 18:40', c: '#C9A46A' },
+        { t: '[Co-convener] asked to add [new.head]@rvce.edu.in as Editor (Programs)', when: '[DD MON]', c: '#7FB8FF' },
+        { t: 'Hash chain verified — 412 versions, no gaps', when: 'Today, 03:00 (nightly)', c: '#6FCF97' }
+      ],
+      frozen: false, idle: '30', passkeyOn: true,
+      invEmail: '', invRole: 'Editor', invPages: ['Events'], invErr: '',
+      modal: null, code: '', codeErr: '', tries: 0, toast: ''
+    };
+  }
+  logIt(t, c) { return [{ t: t, when: 'Just now', c: c || '#C9A46A' }].concat(this.state.log); }
+  step(title, text, cta, go) { this.setState({ modal: { title: title, text: text, cta: cta, go: go }, code: '', codeErr: '' }); }
+  renderVals() {
+    var self = this, s = this.state;
+    var conveners = s.ops.filter(function (o) { return o.role === 'Convener'; }).length;
+    var ops = s.ops.map(function (o) {
+      var isConvener = o.role === 'Convener', lastConveners = isConvener && conveners <= 2;
+      return {
+        name: o.name, email: o.email, role: o.role, scope: o.scope, mfa: o.mfa, last: o.last, me: !!o.me, initial: o.name.replace(/[^A-Za-z]/g, '').charAt(0) || '?',
+        mfaStyle: 'margin: 3px 0 0; color: ' + (o.mfa === 'Not set up' ? '#F08A73' : '#F2F0EA'),
+        hasNote: o.mfa === 'Not set up', note: 'Can’t edit anything until 2-step verification is turned on.',
+        box: 'padding: 20px; border-radius: 20px; background: #111111; border: 1px solid ' + (o.me ? '#C9A46A' : '#333333'),
+        flipLabel: isConvener ? 'Make Editor' : 'Make Convener', noRole: (isConvener && lastConveners) || !!o.me,
+        roleTitle: o.me ? 'Another convener has to change your role' : (isConvener && lastConveners ? 'At least two conveners are required' : ''),
+        noRemove: !!o.me || (isConvener && lastConveners),
+        removeTitle: o.me ? 'Another convener has to remove you' : (isConvener && lastConveners ? 'At least two conveners are required' : ''),
+        flip: function () {
+          if (!isConvener) { self.setState({ invites: s.invites.concat([{ email: o.email, role: 'Convener', scope: 'Every page', by: 'you', mine: true }]), log: self.logIt('You asked to promote ' + o.name + ' to Convener — needs a second convener'), toast: 'Promotion sent for a second convener’s approval' }); return; }
+          self.step('Make ' + o.name + ' an Editor?', 'They keep their pages but lose operator and security controls.', 'Confirm', function () {
+            self.setState({ ops: s.ops.map(function (x) { return x.id === o.id ? Object.assign({}, x, { role: 'Editor', scope: 'Home' }) : x; }), modal: null, log: self.logIt(o.name + ' changed to Editor'), toast: o.name + ' is now an Editor' });
+          });
+        },
+        signOut: function () { self.step('Sign ' + o.name + ' out everywhere?', 'All their sessions end now. Their drafts are kept.', 'Sign them out', function () { self.setState({ modal: null, log: self.logIt('Signed ' + o.name + ' out of all devices'), toast: o.name + ' was signed out everywhere' }); }); },
+        remove: function () { self.step('Remove ' + o.name + '?', 'Their access ends immediately and all their sessions are closed. Everything they published stays in history.', 'Remove access', function () { self.setState({ ops: s.ops.filter(function (x) { return x.id !== o.id; }), modal: null, log: self.logIt('Removed ' + o.name + ' (' + o.email + ')', '#F08A73'), toast: o.name + ' no longer has access' }); }); }
+      };
+    });
+    var chipBase = 'border: 1px solid #333333; padding: 9px 14px; border-radius: 999px; font: inherit; font-weight: 700; font-size: 13px; cursor: pointer; ';
+    var pageChips = PAGES.map(function (p) {
+      var on = s.invPages.indexOf(p) >= 0;
+      return { label: p, on: on ? 'true' : 'false', style: chipBase + (on ? 'background: #F2F0EA; color: #0A0A0A; border-color: #F2F0EA' : 'background: transparent; color: #F2F0EA'),
+        pick: function () { self.setState({ invPages: on ? s.invPages.filter(function (x) { return x !== p; }) : s.invPages.concat([p]) }); } };
+    });
+    var invites = s.invites.map(function (inv, i) {
+      return { email: inv.email, role: inv.role, scope: inv.scope, by: inv.by, mine: inv.mine, declineLabel: inv.mine ? 'Cancel request' : 'Decline',
+        approveTitle: inv.mine ? 'A different convener must approve' : '',
+        approve: function () { self.step('Approve ' + inv.email + '?', 'They can sign in once they set up 2-step verification. Their access: ' + inv.role + ' · ' + inv.scope + '.', 'Approve', function () {
+          var exists = s.ops.filter(function (o) { return o.email === inv.email; })[0];
+          var ops2 = exists ? s.ops.map(function (o) { return o.email === inv.email ? Object.assign({}, o, { role: inv.role, scope: inv.scope }) : o; }) : s.ops.concat([{ id: Date.now(), name: inv.email.split('@')[0], email: inv.email, role: inv.role, scope: inv.scope, mfa: 'Not set up', last: 'Never' }]);
+          self.setState({ ops: ops2, invites: s.invites.filter(function (_, j) { return j !== i; }), modal: null, log: self.logIt('Approved ' + inv.email + ' as ' + inv.role), toast: inv.email + ' approved' });
+        }); },
+        decline: function () { self.setState({ invites: s.invites.filter(function (_, j) { return j !== i; }), log: self.logIt((inv.mine ? 'Cancelled request for ' : 'Declined ') + inv.email), toast: inv.mine ? 'Request cancelled' : 'Declined' }); } };
+    });
+    var others = s.sessions.filter(function (d) { return !d.here; }).length;
+    var sessions = s.sessions.map(function (d, i) {
+      return { device: d.device, where: d.where, when: d.when, here: !!d.here, notHere: !d.here,
+        revoke: function () { self.setState({ sessions: s.sessions.filter(function (_, j) { return j !== i; }), log: self.logIt('Signed out ' + d.device + ' (' + d.where + ')'), toast: d.device + ' signed out' }); } };
+    });
+    var dot = function (c) { return 'flex: 0 0 auto; width: 8px; height: 8px; margin-top: 7px; border-radius: 50%; background: ' + c; };
+    return {
+      frozen: s.frozen, freezeBorder: s.frozen ? '#F08A73' : '#333333',
+      freezeLabel: s.frozen ? 'Unfreeze editing' : 'Freeze all editing',
+      freezeBtn: 'padding: 14px 22px; border-radius: 999px; font: inherit; font-weight: 700; cursor: pointer; ' + (s.frozen ? 'border: 1px solid #555555; background: transparent; color: #F2F0EA' : 'border: 0; background: #F08A73; color: #0A0A0A'),
+      toggleFreeze: function () { var on = !s.frozen; self.step(on ? 'Freeze all editing?' : 'Unfreeze editing?', on ? 'Every operator, you included, is signed out of the editor and can’t save until a convener unfreezes.' : 'Operators can sign in and edit again.', on ? 'Freeze now' : 'Unfreeze', function () { self.setState({ frozen: on, modal: null, log: self.logIt(on ? 'Editing frozen and all operators signed out' : 'Editing unfrozen', on ? '#F08A73' : '#6FCF97'), toast: on ? 'Editing frozen' : 'Editing unfrozen' }); }); },
+      convenerCount: conveners, editorCount: s.ops.length - conveners, ops: ops,
+      invEmail: s.invEmail, setEmail: function (e) { self.setState({ invEmail: e.target.value, invErr: '' }); },
+      invRole: s.invRole, setRole: function (e) { self.setState({ invRole: e.target.value }); },
+      isEditorInvite: s.invRole === 'Editor', pageChips: pageChips,
+      hasInvErr: !!s.invErr, invErr: s.invErr, invInvalid: s.invErr ? 'true' : 'false',
+      invInput: 'padding: 12px 14px; background: #0A0A0A; border-radius: 12px; color: #F2F0EA; border: 1px solid ' + (s.invErr ? '#F08A73' : '#333333'),
+      invite: function (e) {
+        if (e && e.preventDefault) e.preventDefault();
+        var em = s.invEmail.trim().toLowerCase();
+        var err = !em ? 'Enter an email address.' : (!/^[a-z0-9._%+-]+@rvce\.edu\.in$/.test(em) ? 'Only @rvce.edu.in accounts can be operators.' : (s.ops.some(function (o) { return o.email === em; }) ? 'That person is already an operator.' : (s.invites.some(function (i) { return i.email === em; }) ? 'There’s already a request for this email.' : (s.invRole === 'Editor' && !s.invPages.length ? 'Pick at least one page they can edit.' : ''))));
+        if (err) { self.setState({ invErr: err }); return; }
+        var scope = s.invRole === 'Convener' ? 'Every page' : s.invPages.join(', ');
+        self.step('Send for approval?', em + ' as ' + s.invRole + ' (' + scope + '). Another convener must approve it.', 'Send', function () {
+          self.setState({ invites: s.invites.concat([{ email: em, role: s.invRole, scope: scope, by: 'you', mine: true }]), invEmail: '', modal: null, log: self.logIt('You asked to add ' + em + ' as ' + s.invRole, '#7FB8FF'), toast: 'Sent — a second convener needs to approve' });
+        });
+      },
+      invites: invites, noInvites: invites.length === 0,
+      sessions: sessions, noOthers: others === 0,
+      revokeOthers: function () { self.setState({ sessions: s.sessions.filter(function (d) { return d.here; }), log: self.logIt('Signed out all your other devices'), toast: 'All other devices signed out' }); },
+      idle: s.idle, setIdle: function (e) { var v = e.target.value; self.setState({ idle: v, log: self.logIt('Inactivity sign-out set to ' + v + ' minutes'), toast: 'Saved' }); },
+      passkeyOn: s.passkeyOn ? 'true' : 'false',
+      togglePasskey: function () { var on = !s.passkeyOn; self.step(on ? 'Require passkeys for conveners?' : 'Allow conveners to use codes?', on ? 'Conveners without a passkey will be asked to add one at their next sign-in.' : 'Authenticator codes are weaker against phishing than passkeys.', 'Confirm', function () { self.setState({ passkeyOn: on, modal: null, log: self.logIt('Convener passkey requirement turned ' + (on ? 'on' : 'off'), on ? '#6FCF97' : '#F08A73'), toast: 'Saved' }); }); },
+      switchStyle: 'flex: 0 0 auto; width: 52px; height: 30px; border-radius: 999px; border: 0; padding: 3px; cursor: pointer; display: flex; justify-content: ' + (s.passkeyOn ? 'flex-end' : 'flex-start') + '; background: ' + (s.passkeyOn ? '#C9A46A' : '#333333'),
+      knobStyle: 'width: 24px; height: 24px; border-radius: 50%; background: #F2F0EA',
+      log: s.log.map(function (l) { return { t: l.t, when: l.when, dot: dot(l.c) }; }),
+      layers: LAYERS.map(function (l, i) { return { n: ('0' + (i + 1)).slice(-2) + ' · ' + l[0].toUpperCase(), t: l[1], d: l[2] }; }),
+      modal: !!s.modal, md: s.modal || {}, code: s.code,
+      setCode: function (e) { self.setState({ code: e.target.value.replace(/\D/g, '').slice(0, 6), codeErr: '' }); },
+      hasCodeErr: !!s.codeErr, codeErr: s.codeErr,
+      stepSubmit: function (e) {
+        if (e && e.preventDefault) e.preventDefault();
+        if (s.tries >= 5) { self.setState({ codeErr: 'Locked for 15 minutes after 5 wrong codes. The other conveners have been alerted.' }); return; }
+        if (!/^\d{6}$/.test(s.code)) { self.setState({ codeErr: 'Enter all 6 digits.' }); return; }
+        if (s.code === '000000') { var t = s.tries + 1; self.setState({ tries: t, code: '', codeErr: 'That code didn’t match. ' + (5 - t) + ' tries left.' }); return; }
+        self.setState({ tries: 0 }); s.modal.go();
+      },
+      passkey: function () { if (s.tries < 5) s.modal.go(); },
+      closeModal: function () { self.setState({ modal: null }); },
+      hasToast: !!s.toast, toast: s.toast, dismiss: function () { self.setState({ toast: '' }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

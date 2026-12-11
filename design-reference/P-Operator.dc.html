@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Operator editor</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0A0A}
+a{color:#F2F0EA}a:hover{color:#E3C48E}
+input,textarea,select{font:inherit}
+button:disabled{opacity:0.4;cursor:not-allowed}
+input:focus,textarea:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid #C9A46A;outline-offset:2px}
+@media (max-width: 900px){
+.op-body{flex-direction:column !important}
+.op-rail{max-width:none !important;border-right:0 !important;border-bottom:1px solid #262626}
+.op-pages{flex-direction:row !important;overflow-x:auto;padding-bottom:6px}
+.op-pages > li{flex:0 0 auto}
+.op-prev{max-width:none !important;border-left:0 !important;border-top:1px solid #262626}
+.hide-sm{display:none !important}
+.op-main{padding:18px !important}
+}
+</style>
+</helmet>
+<div style="position: relative; min-height: 1300px; background: #0A0A0A; color: #F2F0EA; font-family: 'DM Sans', system-ui, sans-serif">
+
+<header style="position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px; padding: 12px 18px; border-bottom: 1px solid #262626; background: #111111">
+<div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; min-width: 0">
+<a href="Obsidian.dc.html" onClick="{{guardLeave}}" style="font-family: 'Bebas Neue', sans-serif; font-size: 26px; text-decoration: none; line-height: 1">E-CELL <span style="color: #C9A46A">RVCE</span></a>
+<span style="background: #C9A46A; color: #0A0A0A; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 0.12em">OPERATOR</span>
+<span role="status" style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #B8B5AC"><span aria-hidden="true" style="{{statusDot}}"></span>{{status}}</span>
+</div>
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
+<button type="button" aria-label="Undo" title="Undo" disabled="{{noUndo}}" onClick="{{undo}}" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid #333333; background: transparent; color: #F2F0EA; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"></path><path d="M4 9h10a6 6 0 0 1 0 12h-3"></path></svg></button>
+<button type="button" aria-label="Redo" title="Redo" disabled="{{noRedo}}" onClick="{{redo}}" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid #333333; background: transparent; color: #F2F0EA; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"></path><path d="M20 9H10a6 6 0 0 0 0 12h3"></path></svg></button>
+<button type="button" onClick="{{openDrawer}}" style="display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #C9A46A; background: transparent; color: #C9A46A; font: inherit; font-weight: 700; font-size: 14px; cursor: pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"></path><path d="M3 4v5h5"></path><path d="M12 7v5l3 2"></path></svg>Rewind</button>
+<sc-if value="{{isConvener}}" hint-placeholder-val="{{ true }}"><a href="P-Security.dc.html" onClick="{{guardLeave}}" style="display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid #555555; text-decoration: none; font-weight: 700; font-size: 14px; box-sizing: border-box"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path></svg><span class="hide-sm">Operators &amp; security</span></a></sc-if>
+<button type="button" disabled="{{cantPublish}}" onClick="{{publish}}" style="height: 44px; padding: 0 18px; border-radius: 999px; border: 0; background: #C9A46A; color: #0A0A0A; font: inherit; font-weight: 700; font-size: 14px; cursor: pointer">{{publishLabel}}</button>
+<span title="{{me.name}} · {{me.roleLabel}}" style="width: 40px; height: 40px; border-radius: 50%; background: #262626; border: 1px solid #C9A46A; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700">{{me.initial}}</span>
+</div>
+</header>
+
+<sc-if value="{{offline}}" hint-placeholder-val="{{ false }}">
+<div role="alert" style="padding: 12px 18px; background: #262626; border-bottom: 1px solid #333333; font-size: 14px">You're offline. Edits stay saved on this device and sync when you reconnect. Publishing is paused.</div>
+</sc-if>
+<sc-if value="{{sessionWarn}}" hint-placeholder-val="{{ false }}">
+<div role="alert" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 18px; background: #2A2418; border-bottom: 1px solid #C9A46A; font-size: 14px"><span>Your session ends in <strong>{{sessionLeft}}</strong> for safety. Drafts are saved either way.</span><button type="button" onClick="{{extend}}" style="padding: 10px 16px; border-radius: 999px; border: 0; background: #C9A46A; color: #0A0A0A; font: inherit; font-weight: 700; font-size: 13px; cursor: pointer">Stay signed in</button></div>
+</sc-if>
+
+<div class="op-body" style="display: flex; align-items: stretch; min-height: 1230px">
+
+<nav aria-label="Pages and sections" class="op-rail" style="flex: 0 0 260px; max-width: 260px; border-right: 1px solid #262626; padding: 18px 14px; box-sizing: border-box">
+<div style="font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: #8C8A83; padding: 0 6px">PAGES</div>
+<ul class="op-pages" style="list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px">
+<sc-for list="{{pages}}" as="p" hint-placeholder-count="8">
+<li><button type="button" aria-current="{{p.cur}}" onClick="{{p.pick}}" style="{{p.style}}"><span>{{p.name}}</span><sc-if value="{{p.hasBadge}}" hint-placeholder-val="{{ false }}"><span style="{{p.badgeStyle}}">{{p.badge}}</span></sc-if></button></li>
+</sc-for>
+</ul>
+<sc-if value="{{canEdit}}" hint-placeholder-val="{{ true }}">
+<div style="font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: #8C8A83; padding: 0 6px; margin-top: 22px">SECTIONS ON {{pageNameUp}}</div>
+<ul style="list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px">
+<sc-for list="{{sections}}" as="s" hint-placeholder-count="6">
+<li style="{{s.row}}">
+<button type="button" aria-pressed="{{s.on}}" onClick="{{s.pick}}" style="flex: 1; min-width: 0; text-align: left; background: none; border: 0; padding: 11px 10px; font: inherit; font-size: 14px; font-weight: 700; color: inherit; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px"><span>{{s.name}}</span><sc-if value="{{s.hasErr}}" hint-placeholder-val="{{ false }}"><span style="background: #F08A73; color: #0A0A0A; padding: 2px 8px; border-radius: 999px; font-size: 11px">{{s.errs}}</span></sc-if></button>
+<button type="button" aria-label="{{s.eyeLabel}}" title="{{s.eyeTitle}}" disabled="{{s.fixed}}" onClick="{{s.toggle}}" style="flex: 0 0 auto; min-width: 44px; height: 36px; margin-right: 4px; border-radius: 10px; border: 0; background: transparent; color: {{s.eyeColor}}; cursor: pointer; font: inherit; font-size: 11px; font-weight: 700">{{s.eye}}</button>
+</li>
+</sc-for>
+</ul>
+</sc-if>
+</nav>
+
+<main class="op-main" style="flex: 999 1 480px; min-width: 0; padding: 26px 28px; box-sizing: border-box">
+
+<sc-if value="{{locked}}" hint-placeholder-val="{{ false }}">
+<div style="max-width: 560px; margin: 40px auto; background: #111111; border: 1px solid #333333; border-radius: 24px; padding: 32px; text-align: center">
+<svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#C9A46A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+<h1 style="margin: 12px 0 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 40px; line-height: 1">{{pageName}} is outside your access</h1>
+<p style="margin: 10px 0 0; color: #B8B5AC; line-height: 1.6">You can edit <strong style="color: #F2F0EA">{{me.scope}}</strong>. Conveners decide who edits which page; the server checks this on every save, so hiding this screen wouldn't change it.</p>
+<button type="button" onClick="{{requestAccess}}" style="margin-top: 18px; padding: 13px 22px; border-radius: 999px; border: 1px solid #C9A46A; background: transparent; color: #C9A46A; font: inherit; font-weight: 700; cursor: pointer">{{requestLabel}}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{canEdit}}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{presence}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px; padding: 14px 16px; border-radius: 16px; background: #111111; border: 1px solid #7FB8FF; font-size: 14px; line-height: 1.5"><span><strong>Head of Design & Tech</strong> is editing this page right now. You're viewing it read-only so neither of you overwrites the other.</span><button type="button" onClick="{{takeOver}}" style="padding: 10px 16px; border-radius: 999px; border: 1px solid #7FB8FF; background: transparent; color: #F2F0EA; font: inherit; font-weight: 700; font-size: 13px; cursor: pointer">Ask to take over</button></div>
+</sc-if>
+<sc-if value="{{conflict}}" hint-placeholder-val="{{ false }}">
+<div role="alert" style="margin-bottom: 16px; padding: 14px 16px; border-radius: 16px; background: #111111; border: 1px solid #E3C48E; font-size: 14px; line-height: 1.5">
+<div><strong>The live FAQ changed after you started this draft.</strong> v31 was published by Head of Events & Operations 12 minutes ago. Publishing now would overwrite their change.</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px"><button type="button" onClick="{{mergeConflict}}" style="padding: 10px 16px; border-radius: 999px; border: 0; background: #E3C48E; color: #0A0A0A; font: inherit; font-weight: 700; font-size: 13px; cursor: pointer">Keep both changes</button><button type="button" onClick="{{dropDraft}}" style="padding: 10px 16px; border-radius: 999px; border: 1px solid #555555; background: transparent; color: #F2F0EA; font: inherit; font-weight: 700; font-size: 13px; cursor: pointer">Discard my draft</button></div>
+</div>
+</sc-if>
+
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px">
+<div><div style="font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: #8C8A83">{{pageNameUp}} · EDITING</div><h1 style="margin: 6px 0 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 44px; line-height: 1">{{secName}}</h1></div>
+<sc-if value="{{secHidden}}" hint-placeholder-val="{{ false }}"><span style="background: #262626; color: #B8B5AC; padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700">Hidden on the live site</span></sc-if>
+</div>
+<sc-if value="{{pageHasErrors}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 12px 0 0; color: #F08A73; font-size: 14px; font-weight: 700">{{errorSummary}}</p></sc-if>
+
+<div style="display: flex; flex-direction: column; gap: 12px; margin-top: 18px">
+<sc-for list="{{items}}" as="it" hint-placeholder-count="2">
+<div style="{{it.box}}">
+<sc-if value="{{it.isList}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; align-items: center; gap: 6px">
+<button type="button" aria-expanded="{{it.open}}" onClick="{{it.toggle}}" style="flex: 1; min-width: 0; text-align: left; background: none; border: 0; padding: 14px 16px; font: inherit; font-weight: 700; color: #F2F0EA; cursor: pointer; display: flex; gap: 10px; align-items: center"><span style="color: #8C8A83; font-size: 13px">{{it.num}}</span><span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{it.title}}</span><sc-if value="{{it.hasErr}}" hint-placeholder-val="{{ false }}"><span style="flex: 0 0 auto; background: #F08A73; color: #0A0A0A; padding: 2px 8px; border-radius: 999px; font-size: 11px">Fix</span></sc-if></button>
+<button type="button" aria-label="Move up" disabled="{{it.first}}" onClick="{{it.up}}" style="width: 40px; height: 40px; border-radius: 10px; border: 1px solid #333333; background: transparent; color: #F2F0EA; cursor: pointer">↑</button>
+<button type="button" aria-label="Move down" disabled="{{it.last}}" onClick="{{it.down}}" style="width: 40px; height: 40px; border-radius: 10px; border: 1px solid #333333; background: transparent; color: #F2F0EA; cursor: pointer">↓</button>
+<button type="button" aria-label="Delete" disabled="{{it.noDel}}" title="{{it.delTitle}}" onClick="{{it.del}}" style="width: 40px; height: 40px; margin-right: 8px; border-radius: 10px; border: 1px solid #333333; background: transparent; color: #F08A73; cursor: pointer">×</button>
+</div>
+</sc-if>
+<sc-if value="{{it.open}}" hint-placeholder-val="{{ true }}">
+<div style="{{it.fieldsBox}}">
+<sc-for list="{{it.fields}}" as="f" hint-placeholder-count="4">
+<div style="{{f.wrap}}">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><label for="{{f.id}}" style="font-size: 14px; font-weight: 700">{{f.label}}<sc-if value="{{f.req}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="color: #C9A46A"> *</span></sc-if></label><span style="{{f.countStyle}}">{{f.count}}</span></div>
+<sc-if value="{{f.isText}}" hint-placeholder-val="{{ true }}"><input id="{{f.id}}" type="{{f.inputType}}" value="{{f.value}}" onInput="{{f.set}}" readOnly="{{f.ro}}" required="{{f.req}}" aria-invalid="{{f.invalid}}" aria-describedby="{{f.msgId}}" placeholder="{{f.ph}}" style="{{f.inputStyle}}"></sc-if>
+<sc-if value="{{f.isLong}}" hint-placeholder-val="{{ false }}"><textarea id="{{f.id}}" rows="3" value="{{f.value}}" onInput="{{f.set}}" readOnly="{{f.ro}}" aria-invalid="{{f.invalid}}" aria-describedby="{{f.msgId}}" style="{{f.inputStyle}}"></textarea></sc-if>
+<sc-if value="{{f.isSelect}}" hint-placeholder-val="{{ false }}"><select id="{{f.id}}" value="{{f.value}}" onChange="{{f.set}}" disabled="{{f.ro}}" style="{{f.inputStyle}}"><sc-for list="{{f.opts}}" as="o" hint-placeholder-count="4"><option value="{{o}}">{{o}}</option></sc-for></select></sc-if>
+<sc-if value="{{f.isImage}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+<label for="{{f.id}}" style="padding: 11px 16px; border-radius: 12px; border: 1px dashed #555555; font-size: 14px; font-weight: 700; cursor: pointer">Choose image</label>
+<input id="{{f.id}}" type="file" accept="image/jpeg,image/png,image/webp" onChange="{{f.pickFile}}" disabled="{{f.ro}}" style="position: absolute; left: -9999px; width: 1px; height: 1px">
+<span style="font-size: 14px; color: #B8B5AC">{{f.fileName}}</span>
+</div>
+<label for="{{f.altId}}" style="font-size: 13px; font-weight: 700; margin-top: 4px">Alt text — describe the image</label>
+<input id="{{f.altId}}" value="{{f.alt}}" onInput="{{f.setAlt}}" readOnly="{{f.ro}}" placeholder="e.g. Founders pitching on stage at E-Summit" style="{{f.inputStyle}}">
+</sc-if>
+<sc-if value="{{f.hasErr}}" hint-placeholder-val="{{ false }}"><p id="{{f.msgId}}" style="margin: 0; color: #F08A73; font-size: 13px; font-weight: 700">{{f.err}}</p></sc-if>
+<sc-if value="{{f.hasWarn}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; color: #E3C48E; font-size: 13px">{{f.warn}}</p></sc-if>
+<sc-if value="{{f.hasHint}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; color: #8C8A83; font-size: 13px">{{f.hint}}</p></sc-if>
+</div>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+
+<sc-if value="{{isList}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 14px">
+<button type="button" disabled="{{addDisabled}}" onClick="{{addItem}}" style="padding: 13px 20px; border-radius: 999px; border: 1px dashed #C9A46A; background: transparent; color: #C9A46A; font: inherit; font-weight: 700; cursor: pointer">{{addLabel}}</button>
+<span style="font-size: 13px; color: #8C8A83">{{listNote}}</span>
+</div>
+</sc-if>
+<p style="margin: 22px 0 0; font-size: 13px; line-height: 1.6; color: #8C8A83">Drafts save automatically and only go live when you publish. Formatting, links and code pasted into text are removed when the page is published.</p>
+</sc-if>
+</main>
+
+<aside class="op-prev" aria-label="Preview" style="flex: 0 0 320px; max-width: 320px; border-left: 1px solid #262626; padding: 22px 18px; box-sizing: border-box">
+<div style="font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: #8C8A83">PREVIEW · DRAFT</div>
+<div style="{{prevBox}}">
+<div style="font-size: 11px; font-weight: 700; letter-spacing: 0.14em; color: #C9A46A">{{prev.kicker}}</div>
+<div style="margin-top: 8px; font-family: 'Bebas Neue', sans-serif; font-size: 34px; line-height: 0.95; overflow-wrap: anywhere">{{prev.title}}</div>
+<p style="margin: 8px 0 0; font-size: 13px; line-height: 1.55; color: #B8B5AC; overflow-wrap: anywhere">{{prev.body}}</p>
+<sc-if value="{{prev.hasCta}}" hint-placeholder-val="{{ false }}"><span style="display: inline-block; margin-top: 12px; background: #F2F0EA; color: #0A0A0A; padding: 9px 14px; border-radius: 999px; font-weight: 700; font-size: 12px">{{prev.cta}}</span></sc-if>
+</div>
+<div style="margin-top: 18px; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: #8C8A83">THIS PAGE</div>
+<ul style="list-style: none; margin: 8px 0 0; padding: 0; font-size: 13px; color: #B8B5AC; display: flex; flex-direction: column; gap: 6px">
+<li>{{pageStat.draft}}</li><li>{{pageStat.live}}</li><li>{{pageStat.who}}</li>
+</ul>
+</aside>
+</div>
+
+<sc-if value="{{drawer}}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; z-index: 20; background: rgba(10,10,10,0.6)">
+<div role="dialog" aria-modal="true" aria-label="Rewind {{pageName}}" style="position: absolute; top: 0; right: 0; bottom: 0; width: 100%; max-width: 460px; box-sizing: border-box; background: #111111; border-left: 1px solid #333333; padding: 22px; overflow-y: auto">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px"><div style="font-family: 'Bebas Neue', sans-serif; font-size: 38px; line-height: 1">Rewind · {{pageName}}</div><button type="button" aria-label="Close" onClick="{{closeDrawer}}" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #333333; background: transparent; color: #F2F0EA; font-size: 20px; cursor: pointer">×</button></div>
+<p style="margin: 6px 0 0; font-size: 14px; line-height: 1.55; color: #B8B5AC">Every publish is kept for a year. Restoring publishes a copy of the old version, so nothing is ever lost and you can rewind the rewind.</p>
+<ol style="list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{versions}}" as="v" hint-placeholder-count="3">
+<li style="{{v.box}}">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px"><span style="font-family: 'Bebas Neue', sans-serif; font-size: 26px; line-height: 1">v{{v.v}}</span><sc-if value="{{v.live}}" hint-placeholder-val="{{ false }}"><span style="background: #C9A46A; color: #0A0A0A; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700">LIVE</span></sc-if></div>
+<div style="margin-top: 6px; font-weight: 700; font-size: 15px">{{v.summary}}</div>
+<div style="margin-top: 2px; font-size: 13px; color: #B8B5AC">{{v.by}} · {{v.when}}</div>
+<div style="margin-top: 4px; font-size: 12px; color: #8C8A83">Fingerprint {{v.hash}}</div>
+<sc-if value="{{v.past}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{v.ask}}" style="margin-top: 12px; padding: 10px 16px; border-radius: 999px; border: 1px solid #C9A46A; background: transparent; color: #C9A46A; font: inherit; font-weight: 700; font-size: 13px; cursor: pointer">Restore this version</button></sc-if>
+</li>
+</sc-for>
+</ol>
+<sc-if value="{{noVersions}}" hint-placeholder-val="{{ false }}"><p style="margin: 16px 0 0; color: #B8B5AC; font-size: 14px">Only one version exists so far — there's nothing earlier to rewind to.</p></sc-if>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{modal}}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; z-index: 30; background: rgba(10,10,10,0.78); display: flex; align-items: center; justify-content: center; padding: 20px">
+<div role="alertdialog" aria-modal="true" aria-labelledby="md-h" style="width: 100%; max-width: 440px; box-sizing: border-box; background: #111111; border: 1px solid #C9A46A; border-radius: 24px; padding: 28px">
+<div id="md-h" style="font-family: 'Bebas Neue', sans-serif; font-size: 36px; line-height: 0.95">{{md.title}}</div>
+<p style="margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: #B8B5AC">{{md.text}}</p>
+<sc-if value="{{md.isStep}}" hint-placeholder-val="{{ false }}">
+<form onSubmit="{{stepSubmit}}" style="margin-top: 16px; display: flex; flex-direction: column; gap: 10px">
+<label for="step-code" style="font-size: 14px; font-weight: 700">6-digit code from your authenticator, or use your passkey</label>
+<input id="step-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" value="{{stepCode}}" onInput="{{setStep}}" disabled="{{stepLocked}}" aria-invalid="{{stepInvalid}}" style="padding: 14px; background: #0A0A0A; border: 1px solid #333333; border-radius: 12px; color: #F2F0EA; font-size: 22px; letter-spacing: 0.4em; text-align: center">
+<sc-if value="{{hasStepErr}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; color: #F08A73; font-size: 13px; font-weight: 700">{{stepErr}}</p></sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px">
+<button type="submit" disabled="{{stepLocked}}" style="padding: 13px 20px; border-radius: 999px; border: 0; background: #C9A46A; color: #0A0A0A; font: inherit; font-weight: 700; cursor: pointer">{{md.cta}}</button>
+<button type="button" disabled="{{stepLocked}}" onClick="{{usePasskey}}" style="padding: 13px 20px; border-radius: 999px; border: 1px solid #C9A46A; background: transparent; color: #C9A46A; font: inherit; font-weight: 700; cursor: pointer">Use passkey</button>
+<button type="button" onClick="{{closeModal}}" style="padding: 13px 20px; border-radius: 999px; border: 1px solid #555555; background: transparent; color: #F2F0EA; font: inherit; font-weight: 700; cursor: pointer">Cancel</button>
+</div>
+</form>
+</sc-if>
+<sc-if value="{{md.isConfirm}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px">
+<sc-if value="{{md.isLink}}" hint-placeholder-val="{{ false }}"><a href="{{md.href}}" style="padding: 13px 20px; border-radius: 999px; background: #C9A46A; color: #0A0A0A; font-weight: 700; text-decoration: none">{{md.cta}}</a></sc-if>
+<sc-if value="{{md.isAction}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{md.go}}" style="padding: 13px 20px; border-radius: 999px; border: 0; background: #C9A46A; color: #0A0A0A; font: inherit; font-weight: 700; cursor: pointer">{{md.cta}}</button></sc-if>
+<button type="button" onClick="{{closeModal}}" style="padding: 13px 20px; border-radius: 999px; border: 1px solid #555555; background: transparent; color: #F2F0EA; font: inherit; font-weight: 700; cursor: pointer">{{md.cancel}}</button>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="position: fixed; left: 50%; bottom: 24px; z-index: 40; transform: translateX(-50%); width: max-content; max-width: calc(100% - 32px); box-sizing: border-box; display: flex; align-items: center; gap: 12px; background: #F2F0EA; color: #0A0A0A; padding: 10px 10px 10px 18px; border-radius: 999px; font-weight: 700; font-size: 14px; box-shadow: 0 20px 40px -12px rgba(0,0,0,0.7)">
+<span>{{toast.text}}</span>
+<sc-if value="{{toast.canUndo}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{toastUndo}}" style="padding: 8px 14px; border-radius: 999px; border: 0; background: #0A0A0A; color: #F2F0EA; font: inherit; font-weight: 700; font-size: 13px; cursor: pointer">Undo</button></sc-if>
+<button type="button" aria-label="Dismiss" onClick="{{dismiss}}" style="width: 32px; height: 32px; border-radius: 50%; border: 0; background: transparent; font-size: 18px; cursor: pointer">×</button>
+</div>
+</sc-if>
+<p style="margin: 0; padding: 14px 16px 10px; text-align: center; font-size: 9px; letter-spacing: 0.12em; color: #141414; background: #0A0A0A">Engineered and developed for E-Cell RVCE by Dev Keerthi P</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"role":{"editor":"enum","options":["convener","events-editor"],"default":"convener"},"sessionWarning":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":1350}}'>
+function clone(o) { return JSON.parse(JSON.stringify(o)); }
+function F(k, label, type, o) { o = o || {}; return { k: k, label: label, type: type, max: o.max, req: !!o.req, opts: o.opts, min: o.min, maxN: o.maxN, past: o.past, ph: o.ph, hint: o.hint }; }
+function hash(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return ('00000000' + (h >>> 0).toString(16)).slice(-8); }
+function today() { var d = new Date(); return d.toISOString().slice(0, 10); }
+var IMG = { file: '', alt: '' };
+var URL_RE = /^https:\/\/[^\s/$.?#][^\s]*\.[^\s]+$/;
+var STATUS = ['Open', 'Rolling', 'Opens soon', 'Closed'];
+var SCHEMA = [
+  { id: 'home', name: 'Home', sections: [
+    { id: 'hero', name: 'Hero', fixed: true, fields: [F('kicker', 'Small line above', 'text', { max: 70 }), F('heading', 'Heading', 'text', { max: 40, req: 1 }), F('tagline', 'Tagline', 'text', { max: 60 }), F('body', 'Intro text', 'long', { max: 220 }), F('cta', 'Button label', 'text', { max: 28, req: 1 }), F('ctaUrl', 'Button link', 'url', { req: 1 })] },
+    { id: 'summit', name: 'E-Summit block', fields: [F('heading', 'Heading', 'text', { max: 30, req: 1 }), F('dates', 'Dates line', 'text', { max: 50, req: 1 }), F('body', 'Description', 'long', { max: 240 }), F('countdown', 'Countdown ends on', 'date', { hint: 'Leave empty while dates are TBA. The countdown hides itself once this date passes.' }), F('cta', 'Button label', 'text', { max: 28 }), F('ctaUrl', 'Button link', 'url')] },
+    { id: 'milestones', name: 'Milestones dial', list: { noun: 'milestone', min: 6, max: 6, note: 'The dial has exactly six stops: edit or reorder these six rather than adding more.', title: 'title' }, fields: [F('year', 'Year', 'text', { max: 6, req: 1 }), F('title', 'Title', 'text', { max: 50, req: 1 }), F('desc', 'Story', 'long', { max: 200 })] },
+    { id: 'startups', name: 'Startups', list: { noun: 'startup', min: 0, max: 12, title: 'name' }, fields: [F('name', 'Startup name', 'text', { max: 30, req: 1 }), F('sector', 'Sector', 'select', { opts: ['Fintech', 'Health', 'Climate', 'Edtech', 'Deeptech', 'Mobility', 'Other'] }), F('stat', 'Highlight', 'text', { max: 16 }), F('logo', 'Logo', 'image'), F('url', 'Website', 'url')] },
+    { id: 'speakers', name: 'Speakers', list: { noun: 'speaker', min: 0, max: 24, title: 'name' }, fields: [F('name', 'Name', 'text', { max: 40, req: 1 }), F('role', 'Role, company', 'text', { max: 50 }), F('photo', 'Photo', 'image')] },
+    { id: 'team', name: 'Team orbit', list: { noun: 'vertical', min: 1, max: 10, title: 'name' }, fields: [F('name', 'Vertical', 'text', { max: 22, req: 1 }), F('role', 'Role line', 'text', { max: 24 }), F('lead', 'Lead name', 'text', { max: 40 })] },
+    { id: 'partners', name: 'Partners', list: { noun: 'partner', min: 0, max: 12, title: 'name' }, fields: [F('name', 'Partner name', 'text', { max: 30, req: 1 }), F('tier', 'Tier', 'select', { opts: ['Title', 'Incubation', 'Venture', 'Knowledge', 'Community'] }), F('logo', 'Logo', 'image'), F('url', 'Website', 'url')] }
+  ] },
+  { id: 'programs', name: 'Programs', sections: [
+    { id: 'intro', name: 'Page header', fixed: true, fields: [F('heading', 'Heading', 'text', { max: 30, req: 1 }), F('body', 'Intro', 'long', { max: 200 })] },
+    { id: 'list', name: 'Programs', list: { noun: 'program', min: 1, max: 20, title: 'title' }, fields: [F('title', 'Program', 'text', { max: 40, req: 1 }), F('stage', 'Stage', 'select', { opts: ['Explore', 'Ideate', 'Build', 'Scale'] }), F('status', 'Status', 'select', { opts: STATUS }), F('len', 'Duration', 'text', { max: 20 }), F('next', 'Next intake', 'date', {}), F('url', 'Apply link', 'url')] }
+  ] },
+  { id: 'events', name: 'Events', sections: [
+    { id: 'flagship', name: 'Flagship banner', fields: [F('heading', 'Event name', 'text', { max: 30, req: 1 }), F('body', 'Description', 'long', { max: 200 }), F('date', 'Starts on', 'date', { hint: 'Leave empty while the dates are TBA — the site shows “Dates announced soon”.' }), F('url', 'Pass link', 'url', { req: 1 })] },
+    { id: 'list', name: 'All events', list: { noun: 'event', min: 0, max: 60, title: 'title' }, fields: [F('title', 'Title', 'text', { max: 50, req: 1 }), F('type', 'Type', 'select', { opts: ['Talk', 'Workshop', 'Competition', 'Cohort', 'Networking'] }), F('date', 'Date', 'date', { req: 1, past: 1 }), F('venue', 'Venue and time', 'text', { max: 50 }), F('url', 'Registration link', 'url', { hint: 'Leave empty to show “Registration opens soon”.' })] }
+  ] },
+  { id: 'gallery', name: 'Gallery', sections: [
+    { id: 'insta', name: 'Instagram feed', fields: [F('handle', 'Instagram handle', 'text', { max: 30, req: 1 }), F('count', 'Posts to show', 'number', { min: 1, maxN: 12, req: 1 })] },
+    { id: 'albums', name: 'Event albums', list: { noun: 'album', min: 0, max: 40, title: 'title' }, fields: [F('title', 'Album name', 'text', { max: 40, req: 1 }), F('date', 'Event date', 'date', {}), F('cover', 'Cover photo', 'image'), F('url', 'Full album link', 'url')] }
+  ] },
+  { id: 'kit', name: 'Resource Kit', sections: [
+    { id: 'blogs', name: 'Blogs', list: { noun: 'post', min: 0, max: 50, title: 'title' }, fields: [F('title', 'Title', 'text', { max: 70, req: 1 }), F('cat', 'Category', 'select', { opts: ['Case study', 'Ideas', 'Founder story', 'How-to', 'Funding', 'Interview', 'Recap', 'Legal'] }), F('author', 'Author', 'text', { max: 40 }), F('url', 'Link', 'url', { req: 1 })] },
+    { id: 'opps', name: 'Opportunity board', list: { noun: 'opportunity', min: 0, max: 50, title: 'title' }, fields: [F('title', 'Opportunity', 'text', { max: 60, req: 1 }), F('org', 'Organisation', 'text', { max: 50, req: 1 }), F('type', 'Type', 'select', { opts: ['Internship', 'Hackathon', 'Grant', 'Fellowship', 'Incubator'] }), F('due', 'Deadline', 'date', { req: 1, past: 1 }), F('url', 'Apply link', 'url', { req: 1 })] },
+    { id: 'mentors', name: 'Mentors', list: { noun: 'mentor', min: 0, max: 30, title: 'name' }, fields: [F('name', 'Name', 'text', { max: 40, req: 1 }), F('role', 'Role, company', 'text', { max: 50 }), F('tags', 'Expertise (comma separated)', 'text', { max: 80 }), F('url', 'Booking link', 'url')] }
+  ] },
+  { id: 'faq', name: 'FAQ', sections: [
+    { id: 'list', name: 'Questions', list: { noun: 'question', min: 1, max: 60, title: 'q' }, fields: [F('cat', 'Topic', 'select', { opts: ['General', 'Membership', 'Events', 'E-Summit', 'Startups', 'Sponsors'] }), F('q', 'Question', 'text', { max: 90, req: 1 }), F('a', 'Answer', 'long', { max: 500, req: 1 })] }
+  ] },
+  { id: 'join', name: 'Apply / Join', sections: [
+    { id: 'forms', name: 'Applications', list: { noun: 'form', min: 1, max: 8, title: 'name' }, fields: [F('name', 'Form name', 'text', { max: 30, req: 1 }), F('status', 'Status', 'select', { opts: STATUS }), F('closes', 'Closes on', 'date', { past: 1, hint: 'After this date the form switches to Closed by itself.' }), F('desc', 'Short description', 'long', { max: 140 })] }
+  ] },
+  { id: 'site', name: 'Site-wide', sections: [
+    { id: 'ticker', name: 'Announcement bar', fields: [F('text', 'Announcement', 'text', { max: 90, req: 1 }), F('url', 'Link', 'url'), F('from', 'Show from', 'date', { req: 1 }), F('until', 'Show until', 'date', { req: 1 })] },
+    { id: 'nav', name: 'Navigation links', list: { noun: 'link', min: 2, max: 7, title: 'label' }, fields: [F('label', 'Label', 'text', { max: 16, req: 1 }), F('url', 'Goes to', 'text', { max: 80, req: 1, ph: '/events or https://…' })] },
+    { id: 'footer', name: 'Footer and contact', fixed: true, fields: [F('email', 'Contact email', 'email', { req: 1 }), F('address', 'Address', 'long', { max: 140, req: 1 }), F('insta', 'Instagram link', 'url', { req: 1 }), F('linkedin', 'LinkedIn link', 'url')] }
+  ] }
+];
+function vals(o) { return { hidden: false, values: o }; }
+function list(arr) { return { hidden: false, items: arr }; }
+var DEFAULT = {
+  home: { hero: vals({ kicker: 'THE ENTREPRENEURSHIP CELL OF RV COLLEGE OF ENGINEERING', heading: 'E-CELL RVCE', tagline: 'Kindle. Create. Incubate.', body: 'From hostel-room ideas to funded startups, since [Year].', cta: 'E-Summit ’27', ctaUrl: 'https://[ecell-site]/esummit' }),
+    summit: vals({ heading: 'E-Summit ’27', dates: '26–27 FEB 2027 · RVCE Campus', body: 'Venture Arena: the flagship entrepreneurship summit of E-Cell RVCE, for students, startups, investors and industry leaders.', countdown: '2027-02-26', cta: 'See the events', ctaUrl: '' }),
+    milestones: list([{ year: '[Year]', title: 'E-Cell RVCE is founded', desc: '' }, { year: '2018', title: 'E-Summit ’18 · Manifesting Millennials', desc: '' }, { year: '2022', title: 'E-Summit 2022', desc: 'Raj Shamani and Aman Dhattarwal; 10,000+ footfall.' }, { year: '2024', title: 'E-Summit 2024', desc: '' }, { year: '2026', title: 'TRADEVERSE, SCALE Access & a new team', desc: '' }, { year: '2027', title: 'E-Summit ’27 · Venture Arena', desc: '26–27 February 2027.' }]),
+    startups: list([{ name: '[Startup one]', sector: 'Fintech', stat: '₹[0]Cr', logo: clone(IMG), url: '' }, { name: '[Startup two]', sector: 'Health', stat: '[00]K users', logo: clone(IMG), url: '' }]),
+    speakers: list([{ name: 'Raj Shamani', role: 'Founder, Figuring Out', photo: clone(IMG) }, { name: 'Aman Dhattarwal', role: 'Founder, Apni Kaksha', photo: clone(IMG) }, { name: 'KK', role: 'Singer', photo: clone(IMG) }, { name: 'Shalini Sankarshana', role: 'Managing Director, Planview', photo: clone(IMG) }]),
+    team: list([{ name: 'Core team', role: 'CO-CONVENERS', lead: '' }, { name: 'Corporate Partnerships', role: 'VERTICAL', lead: '' }, { name: 'Events & Operations', role: 'VERTICAL', lead: '' }, { name: 'Startup & Innovation', role: 'VERTICAL', lead: '' }, { name: 'Media & Tech', role: 'VERTICAL', lead: '' }, { name: 'Marketing & PR', role: 'VERTICAL', lead: '' }]),
+    partners: list([{ name: 'Google', tier: 'Community', logo: clone(IMG), url: '' }, { name: 'Intel', tier: 'Community', logo: clone(IMG), url: '' }, { name: 'AWS', tier: 'Community', logo: clone(IMG), url: '' }, { name: 'Red Bull', tier: 'Community', logo: clone(IMG), url: '' }]) },
+  programs: { intro: vals({ heading: 'Programs', body: 'Whether you have never thought about startups or you are about to raise, there is a program for you.' }),
+    list: list([{ title: 'Mock IPL Auction', stage: 'Explore', status: 'Open', len: '1 day', next: '', url: '' }, { title: 'SCALE Access', stage: 'Ideate', status: 'Open', len: '1 day', next: '', url: '' }, { title: 'Hult Prize campus round', stage: 'Build', status: 'Open', len: '', next: '', url: '' }]) },
+  events: { flagship: vals({ heading: 'E-Summit ’27', body: 'Venture Arena. Business Marathon, Mock IPL Auction, TradeVerse, Overnight Hackathon, Startup Saga and a Fashion Show.', date: '2027-02-26', url: '' }),
+    list: list([{ title: '[B-plan competition]', type: 'Competition', date: '2026-12-20', venue: '[Venue] · [Time]', url: '' }, { title: '[Founder talk]', type: 'Talk', date: '2026-11-28', venue: '[Venue] · [Time]', url: 'https://[form-link]' }]) },
+  gallery: { insta: vals({ handle: '@ecell_rvce', count: '8' }), albums: list([{ title: 'Passing the baton', date: '2026-12-01', cover: clone(IMG), url: '' }, { title: 'SCALE Access Startup Accelerator', date: '2026-09-29', cover: clone(IMG), url: '' }, { title: 'TRADEVERSE 2026', date: '2026-06-08', cover: clone(IMG), url: '' }]) },
+  kit: { blogs: list([{ title: 'The brand behind a household antiseptic', cat: 'Case study', author: 'E-Cell RVCE', url: 'https://www.instagram.com/p/Db3ntsCiKQ1/' }, { title: 'Cheaper and simpler: the quiet startup opportunity', cat: 'Ideas', author: 'E-Cell RVCE', url: 'https://www.instagram.com/p/Dc9I8rLk9aJ/' }]),
+    opps: list([{ title: '[Product intern]', org: '[RVCE startup]', type: 'Internship', due: '2026-12-31', url: 'https://[apply-link]' }]),
+    mentors: list([{ name: '[Mentor name]', role: '[Founder, Company]', tags: 'Product, Fundraising', url: '' }]) },
+  faq: { list: list([{ cat: 'General', q: 'What is E-Cell RVCE?', a: 'The student-run Entrepreneurship Cell of RV College of Engineering.' }, { cat: 'Membership', q: 'How do I join the core team?', a: 'Recruitment opens around October: Google Form, then a group discussion and an interview.' }]) },
+  join: { forms: list([{ name: 'Join E-Cell', status: 'Closed', closes: '', desc: 'Annual recruitment: Google Form → group discussion → interview.' }, { name: 'Pitch your startup', status: 'Open', closes: '', desc: '' }]) },
+  site: { ticker: vals({ text: 'Welcome to the new E-Cell RVCE team', url: 'https://www.instagram.com/p/DgZTmV5TBjB/', from: '2026-12-01', until: '2026-12-31' }),
+    nav: list([{ label: 'Programs', url: '/programs' }, { label: 'Events', url: '/events' }, { label: 'Gallery', url: '/gallery' }, { label: 'Resource Kit', url: '/kit' }, { label: 'FAQ', url: '/faq' }]),
+    footer: vals({ email: 'e_cell@rvce.edu.in', address: 'RV College of Engineering, Mysuru Road, Bengaluru 560059', insta: 'https://www.instagram.com/ecell_rvce/', linkedin: 'https://www.linkedin.com/company/entrepreneurship-cell-rvce/' }) }
+};
+function pageSchema(id) { for (var i = 0; i < SCHEMA.length; i++) if (SCHEMA[i].id === id) return SCHEMA[i]; return SCHEMA[0]; }
+
+function checkField(f, v, item, sec) {
+  var r = { err: '', warn: '' };
+  if (f.type === 'image') {
+    if (v && v.file && !String(v.alt || '').trim()) r.err = 'Add alt text so screen readers can describe this image.';
+    return r;
+  }
+  var s = v === undefined || v === null ? '' : String(v);
+  var t = s.trim();
+  if (f.req && !t) { r.err = 'This can’t be empty.'; return r; }
+  if (f.max && s.length > f.max) { r.err = 'Too long — ' + s.length + ' of ' + f.max + ' characters.'; return r; }
+  if (f.type === 'url' && t && !URL_RE.test(t)) { r.err = 'Use a full link that starts with https://'; return r; }
+  if (f.type === 'email' && t && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(t)) { r.err = 'That doesn’t look like an email address.'; return r; }
+  if (f.type === 'number' && t) { var n = Number(t); if (!/^\d+$/.test(t) || n < f.min || n > f.maxN) { r.err = 'Choose a whole number from ' + f.min + ' to ' + f.maxN + '.'; return r; } }
+  if (f.type === 'date' && t && f.past && t < today()) r.warn = 'This date has passed — it will move to the past list automatically.';
+  if (sec === 'ticker' && f.k === 'until' && t && item.from && t < item.from) { r.err = '“Show until” must be after “Show from”.'; return r; }
+  if (/<[^>]+>/.test(s)) r.warn = 'HTML and code are stripped out when published — only plain text goes live.';
+  return r;
+}
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    var live = clone(DEFAULT);
+    var drafts = clone(DEFAULT);
+    drafts.faq.list.items.push({ cat: 'Events', q: 'Can I volunteer at E-Summit?', a: 'Yes — sign up through the Join page.' });
+    var versions = [];
+    var vno = 31;
+    SCHEMA.forEach(function (p) { versions.push({ v: vno--, page: p.id, live: true, summary: 'Published ' + p.name, by: '[Head]', when: '[DD MON]', snap: clone(DEFAULT[p.id]) }); });
+    var old = clone(DEFAULT.home); old.hero.values.body = '[Earlier hero sentence.]';
+    versions.push({ v: 18, page: 'home', live: false, summary: 'Changed hero text', by: 'Head of Design & Tech', when: '[DD MON], 11:05', snap: old });
+    var old2 = clone(DEFAULT.home); old2.partners.hidden = true;
+    versions.push({ v: 14, page: 'home', live: false, summary: 'Hid the Partners section', by: 'Convener', when: '[DD MON], 21:12', snap: old2 });
+    this.state = { page: 'home', sec: 'hero', open: 0, drafts: drafts, live: live, versions: versions, undo: [], redo: [],
+      drawer: false, modal: null, step: '', stepErr: '', tries: 0, toast: null, offline: false,
+      conflict: true, takeover: false, requested: {}, fileErr: {}, left: 299, extended: false };
+    this.lastKey = ''; this.lastT = 0;
+  }
+  componentDidMount() {
+    var self = this;
+    this.onOff = function () { self.setState({ offline: !navigator.onLine }); };
+    window.addEventListener('online', this.onOff); window.addEventListener('offline', this.onOff);
+    this.onOff();
+    this.timer = setInterval(function () { if (self.props.sessionWarning && !self.state.extended && self.state.left > 0) self.setState({ left: self.state.left - 1 }); }, 1000);
+  }
+  componentWillUnmount() { window.removeEventListener('online', this.onOff); window.removeEventListener('offline', this.onOff); clearInterval(this.timer); }
+
+  role() { return this.props.role === 'events-editor' ? 'editor' : 'convener'; }
+  canEditPage(id) { return this.role() === 'convener' || id === 'events'; }
+  readOnly() { return this.state.page === 'gallery' && !this.state.takeover; }
+  dirty(id) { return JSON.stringify(this.state.drafts[id]) !== JSON.stringify(this.state.live[id]); }
+  pageErrors(id) {
+    var n = 0, d = this.state.drafts[id];
+    pageSchema(id).sections.forEach(function (sec) {
+      var c = d[sec.id];
+      var rows = sec.list ? c.items : [c.values];
+      rows.forEach(function (row) { sec.fields.forEach(function (f) { if (checkField(f, row[f.k], row, sec.id).err) n++; }); });
+    });
+    return n;
+  }
+  change(mut, key) {
+    var s = this.state, now = Date.now(), page = s.page;
+    var undo = s.undo;
+    if (key !== this.lastKey || now - this.lastT > 1000) undo = undo.concat([{ page: page, data: clone(s.drafts[page]) }]).slice(-80);
+    this.lastKey = key; this.lastT = now;
+    var drafts = clone(s.drafts); mut(drafts[page]);
+    this.setState({ drafts: drafts, undo: undo, redo: [] });
+  }
+  stepUp(kind, title, text, cta, go) { this.setState({ modal: { kind: 'step', title: title, text: text, cta: cta, go: go }, step: '', stepErr: '' }); }
+  confirm(title, text, cta, go, cancel) { this.setState({ modal: { kind: 'confirm', title: title, text: text, cta: cta, go: go, cancel: cancel || 'Cancel' } }); }
+  doPublish() {
+    var s = this.state, p = s.page, nv = s.versions.reduce(function (m, v) { return Math.max(m, v.v); }, 0) + 1;
+    var vs = [{ v: nv, page: p, live: true, summary: this.role() === 'convener' ? 'Published ' + pageSchema(p).name : 'Approved and published', by: '[You]', when: 'just now', snap: clone(s.drafts[p]) }]
+      .concat(s.versions.map(function (v) { return v.page === p ? Object.assign({}, v, { live: false }) : v; }));
+    var live = clone(s.live); live[p] = clone(s.drafts[p]);
+    this.lastKey = '';
+    this.setState({ versions: vs, live: live, undo: [], redo: [], modal: null, conflict: p === 'faq' ? false : s.conflict, toast: { text: pageSchema(p).name + ' is live — v' + nv } });
+  }
+  restore(v, toastBack) {
+    var s = this.state, p = v.page, prev = s.versions.filter(function (x) { return x.page === p && x.live; })[0];
+    var nv = s.versions.reduce(function (m, x) { return Math.max(m, x.v); }, 0) + 1;
+    var vs = [{ v: nv, page: p, live: true, summary: 'Rewound to v' + v.v, by: '[You]', when: 'just now', snap: clone(v.snap) }]
+      .concat(s.versions.map(function (x) { return x.page === p ? Object.assign({}, x, { live: false }) : x; }));
+    var live = clone(s.live), drafts = clone(s.drafts);
+    live[p] = clone(v.snap); drafts[p] = clone(v.snap);
+    this.lastKey = '';
+    this.setState({ versions: vs, live: live, drafts: drafts, undo: [], redo: [], modal: null, drawer: false,
+      toast: toastBack ? { text: pageSchema(p).name + ' rewound to v' + v.v, canUndo: true, back: prev } : { text: 'Back on v' + v.v } });
+  }
+
+  renderVals() {
+    var self = this, s = this.state, role = this.role();
+    var me = role === 'convener' ? { name: 'Convener', roleLabel: 'Convener', initial: 'C', scope: 'every page' } : { name: 'Head of Events & Operations', roleLabel: 'Editor', initial: 'E', scope: 'the Events page' };
+    var ps = pageSchema(s.page), canEdit = this.canEditPage(s.page), ro = this.readOnly();
+    var secDef = ps.sections.filter(function (x) { return x.id === s.sec; })[0] || ps.sections[0];
+    var draft = s.drafts[s.page], cur = draft[secDef.id];
+
+    var pages = SCHEMA.map(function (p) {
+      var on = p.id === s.page, ok = self.canEditPage(p.id), d = self.dirty(p.id), errs = self.pageErrors(p.id);
+      var badge = !ok ? 'Locked' : (p.id === 'gallery' && !s.takeover ? 'In use' : (errs ? errs + ' to fix' : (d ? 'Draft' : '')));
+      var bcol = !ok ? '#262626;color:#B8B5AC' : (badge === 'In use' ? '#7FB8FF;color:#0A0A0A' : (errs ? '#F08A73;color:#0A0A0A' : '#E3C48E;color:#0A0A0A'));
+      return { name: p.name, cur: on ? 'page' : 'false', hasBadge: !!badge, badge: badge,
+        badgeStyle: 'flex: 0 0 auto; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: ' + bcol,
+        pick: function () { self.setState({ page: p.id, sec: pageSchema(p.id).sections[0].id, open: 0 }); },
+        style: 'width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 10px; text-align: left; padding: 11px 12px; border-radius: 12px; border: 0; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap; ' + (on ? 'background: #1F1F1F; color: #F2F0EA; box-shadow: inset 3px 0 0 #C9A46A' : 'background: transparent; color: #B8B5AC') };
+    });
+
+    var sections = ps.sections.map(function (sec) {
+      var c = draft[sec.id], on = sec.id === secDef.id, rows = sec.list ? c.items : [c.values], errs = 0;
+      rows.forEach(function (row) { sec.fields.forEach(function (f) { if (checkField(f, row[f.k], row, sec.id).err) errs++; }); });
+      return { name: sec.name, on: on ? 'true' : 'false', fixed: !!sec.fixed || ro, hasErr: errs > 0, errs: errs,
+        eye: c.hidden ? 'Hidden' : 'Shown', eyeColor: c.hidden ? '#8C8A83' : '#C9A46A',
+        eyeLabel: (c.hidden ? 'Show ' : 'Hide ') + sec.name, eyeTitle: sec.fixed ? 'This section is always shown' : (c.hidden ? 'Show on site' : 'Hide from site'),
+        pick: function () { self.setState({ sec: sec.id, open: 0 }); },
+        toggle: function () { self.change(function (d) { d[sec.id].hidden = !d[sec.id].hidden; }, 'hide' + sec.id + Math.random()); },
+        row: 'display: flex; align-items: center; border-radius: 12px; ' + (on ? 'background: #1F1F1F; box-shadow: inset 3px 0 0 #C9A46A' : '') + (c.hidden ? '; opacity: 0.6' : '') };
+    });
+
+    var isList = !!secDef.list, rows = isList ? cur.items : [cur.values];
+    var baseInput = 'width: 100%; box-sizing: border-box; padding: 12px 14px; background: #0A0A0A; border-radius: 12px; color: #F2F0EA; font-size: 15px; resize: vertical; border: 1px solid ';
+    var items = rows.map(function (row, idx) {
+      var open = !isList || s.open === idx, hasErr = false;
+      var fields = secDef.fields.map(function (f) {
+        var v = row[f.k], chk = checkField(f, v, row, secDef.id), id = 'f-' + secDef.id + '-' + idx + '-' + f.k;
+        var ferr = s.fileErr[id] || '';
+        var err = ferr || chk.err; if (err) hasErr = true;
+        var len = typeof v === 'string' ? v.length : 0;
+        var set = function (e) { var val = e.target.value; self.change(function (d) { var r = secDef.list ? d[secDef.id].items[idx] : d[secDef.id].values; r[f.k] = val; }, id); };
+        return {
+          id: id, altId: id + '-alt', msgId: id + '-msg', label: f.label, req: f.req, ro: ro,
+          isText: ['text', 'url', 'date', 'number', 'email'].indexOf(f.type) >= 0, isLong: f.type === 'long', isSelect: f.type === 'select', isImage: f.type === 'image',
+          inputType: f.type === 'url' ? 'url' : (f.type === 'date' ? 'date' : (f.type === 'email' ? 'email' : (f.type === 'number' ? 'number' : 'text'))),
+          value: f.type === 'image' ? '' : (v === undefined ? '' : String(v)), opts: f.opts || [], ph: f.ph || (f.type === 'url' ? 'https://' : ''),
+          set: set, invalid: err ? 'true' : 'false',
+          count: f.max ? len + '/' + f.max : '', countStyle: 'font-size: 12px; color: ' + (f.max && len > f.max ? '#F08A73' : '#8C8A83'),
+          hasErr: !!err, err: err, hasWarn: !err && !!chk.warn, warn: chk.warn, hasHint: !!f.hint && !err, hint: f.hint || '',
+          wrap: 'display: flex; flex-direction: column; gap: 6px' + (f.type === 'long' || f.type === 'image' ? '; grid-column: 1 / -1' : ''),
+          inputStyle: baseInput + (err ? '#F08A73' : '#333333') + (ro ? '; opacity: 0.6' : ''),
+          fileName: v && v.file ? v.file : 'No image yet', alt: v && v.alt ? v.alt : '',
+          setAlt: function (e) { var val = e.target.value; self.change(function (d) { var r = secDef.list ? d[secDef.id].items[idx] : d[secDef.id].values; r[f.k] = Object.assign({}, r[f.k] || {}, { alt: val }); }, id + 'alt'); },
+          pickFile: function (e) {
+            var file = e.target.files && e.target.files[0]; if (!file) return;
+            var fe = clone(self.state.fileErr);
+            var okType = ['image/jpeg', 'image/png', 'image/webp'].indexOf(file.type) >= 0;
+            if (!okType) fe[id] = '“' + file.name + '” isn’t a JPG, PNG or WebP image.';
+            else if (file.size > 5 * 1024 * 1024) fe[id] = '“' + file.name + '” is ' + (file.size / 1048576).toFixed(1) + ' MB — the limit is 5 MB.';
+            else delete fe[id];
+            self.setState({ fileErr: fe });
+            e.target.value = '';
+            if (fe[id]) return;
+            self.change(function (d) { var r = secDef.list ? d[secDef.id].items[idx] : d[secDef.id].values; r[f.k] = Object.assign({}, r[f.k] || {}, { file: file.name }); }, id + 'file' + Math.random());
+          }
+        };
+      });
+      var lim = secDef.list || {}, n = rows.length;
+      return {
+        isList: isList, open: open, num: String(idx + 1).padStart(2, '0'), title: String(row[lim.title] || '').trim() || 'Untitled ' + (lim.noun || ''),
+        hasErr: hasErr, fields: fields, first: idx === 0 || ro, last: idx === n - 1 || ro, noDel: ro || n <= (lim.min || 0),
+        delTitle: n <= (lim.min || 0) ? 'At least ' + lim.min + ' ' + lim.noun + (lim.min > 1 ? 's are' : ' is') + ' needed' : 'Delete',
+        box: isList ? 'border-radius: 18px; background: #111111; border: 1px solid ' + (hasErr ? '#F08A73' : '#333333') : '',
+        fieldsBox: 'display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px; ' + (isList ? 'padding: 4px 16px 18px; border-top: 1px solid #262626; padding-top: 16px' : ''),
+        toggle: function () { self.setState({ open: s.open === idx ? -1 : idx }); },
+        up: function () { self.change(function (d) { var a = d[secDef.id].items; var t = a[idx - 1]; a[idx - 1] = a[idx]; a[idx] = t; }, 'mv' + Math.random()); self.setState({ open: idx - 1 }); },
+        down: function () { self.change(function (d) { var a = d[secDef.id].items; var t = a[idx + 1]; a[idx + 1] = a[idx]; a[idx] = t; }, 'mv' + Math.random()); self.setState({ open: idx + 1 }); },
+        del: function () {
+          var label = String(row[lim.title] || 'this ' + lim.noun);
+          self.confirm('Delete “' + label + '”?', 'It disappears from your draft now and from the site when you publish. Undo brings it back.', 'Delete', function () {
+            self.change(function (d) { d[secDef.id].items.splice(idx, 1); }, 'del' + Math.random());
+            self.setState({ modal: null, open: -1, toast: { text: 'Deleted “' + label + '”', canUndo: true, isEdit: true } });
+          });
+        }
+      };
+    });
+    var lim = secDef.list || {}, n = rows.length;
+    var pageErrs = this.pageErrors(s.page);
+    var dirty = this.dirty(s.page);
+
+    var first = rows[0] || {};
+    var pv = isList ? { kicker: secDef.name.toUpperCase() + ' · ' + n, title: String(first[lim.title] || 'Nothing added yet'), body: n > 1 ? '+ ' + (n - 1) + ' more' : '', cta: '' }
+      : { kicker: String(first.kicker || first.dates || ps.name.toUpperCase()), title: String(first.heading || first.text || first.handle || first.email || secDef.name), body: String(first.body || first.address || ''), cta: String(first.cta || '') };
+    pv.hasCta = !!pv.cta;
+
+    var versions = s.versions.filter(function (v) { return v.page === s.page; }).sort(function (a, b) { return b.v - a.v; }).map(function (v) {
+      return { v: v.v, summary: v.summary, by: v.by, when: v.when, live: v.live, past: !v.live, hash: hash(JSON.stringify(v.snap)),
+        box: 'padding: 14px 16px; border-radius: 16px; background: #0A0A0A; border: 1px solid ' + (v.live ? '#C9A46A' : '#333333'),
+        ask: function () { self.stepUp('rewind', 'Rewind ' + ps.name + ' to v' + v.v + '?', '“' + v.summary + '” — ' + v.by + ', ' + v.when + '. The live page switches straight away; the current version stays in history.', 'Confirm & rewind', function () { self.restore(v, true); }); } };
+    });
+
+    var md = s.modal ? { title: s.modal.title, text: s.modal.text, cta: s.modal.cta, cancel: s.modal.cancel || 'Cancel', isStep: s.modal.kind === 'step', isConfirm: s.modal.kind === 'confirm', isLink: !!s.modal.href, isAction: !s.modal.href, href: s.modal.href || '#', go: s.modal.go || function () {} } : {};
+    var locked = s.tries >= 3;
+    var anyDirty = SCHEMA.filter(function (p) { return self.dirty(p.id); }).length;
+    var mm = Math.floor(s.left / 60), ss = ('0' + (s.left % 60)).slice(-2);
+    var liveV = (s.versions.filter(function (v) { return v.page === s.page && v.live; })[0] || {}).v;
+
+    return {
+      me: me, isConvener: role === 'convener',
+      pages: pages, sections: sections, canEdit: canEdit, locked: !canEdit,
+      pageName: ps.name, pageNameUp: ps.name.toUpperCase(), secName: secDef.name, secHidden: cur.hidden,
+      requestLabel: s.requested[s.page] ? 'Request sent to the conveners' : 'Request edit access',
+      requestAccess: function () { var r = clone(s.requested); r[s.page] = true; self.setState({ requested: r, toast: { text: 'The conveners have been asked to give you access to ' + ps.name } }); },
+      presence: canEdit && ro, takeOver: function () { self.setState({ takeover: true, toast: { text: 'Head of Design & Tech was notified and handed over editing' } }); },
+      conflict: canEdit && s.page === 'faq' && s.conflict,
+      mergeConflict: function () { self.setState({ conflict: false, toast: { text: 'Merged — your new question and v31’s edits are both in the draft' } }); },
+      dropDraft: function () { var d = clone(s.drafts); d.faq = clone(s.live.faq); self.lastKey = ''; self.setState({ drafts: d, conflict: false, toast: { text: 'Draft discarded — showing the live FAQ' } }); },
+      items: items, isList: isList,
+      addDisabled: ro || n >= (lim.max || 0), addLabel: '+ Add ' + (lim.noun || ''),
+      listNote: lim.note ? lim.note : n >= (lim.max || 0) ? 'Limit reached — ' + lim.max + ' ' + lim.noun + 's at most keeps the page fast.' : n + ' of ' + (lim.max || 0) + ' used',
+      addItem: function () {
+        var blank = {}; secDef.fields.forEach(function (f) { blank[f.k] = f.type === 'image' ? clone(IMG) : (f.type === 'select' ? f.opts[0] : ''); });
+        self.change(function (d) { d[secDef.id].items.push(blank); }, 'add' + Math.random()); self.setState({ open: n });
+      },
+      pageHasErrors: pageErrs > 0, errorSummary: pageErrs + (pageErrs === 1 ? ' thing needs' : ' things need') + ' fixing on ' + ps.name + ' before it can be published.',
+      status: s.offline ? 'Offline · saved on this device' : (dirty ? 'Draft saved · not live yet' : 'Live · v' + liveV),
+      statusDot: 'width: 8px; height: 8px; border-radius: 50%; background: ' + (s.offline ? '#8C8A83' : (dirty ? '#E3C48E' : '#6FCF97')),
+      noUndo: s.undo.length === 0, noRedo: s.redo.length === 0,
+      undo: function () { var u = s.undo.slice(), e = u.pop(), d = clone(s.drafts); var r = s.redo.concat([{ page: e.page, data: clone(d[e.page]) }]); d[e.page] = e.data; self.lastKey = ''; self.setState({ drafts: d, undo: u, redo: r, page: e.page }); },
+      redo: function () { var r = s.redo.slice(), e = r.pop(), d = clone(s.drafts); var u = s.undo.concat([{ page: e.page, data: clone(d[e.page]) }]); d[e.page] = e.data; self.lastKey = ''; self.setState({ drafts: d, undo: u, redo: r, page: e.page }); },
+      cantPublish: !canEdit || !dirty || pageErrs > 0 || s.offline || ro,
+      publishLabel: role === 'convener' ? 'Publish ' + ps.name : 'Submit for review',
+      publish: function () {
+        if (role !== 'convener') { self.setState({ toast: { text: 'Sent to the conveners for review — they’ll publish or reply' } }); return; }
+        self.stepUp('publish', 'Publish ' + ps.name + '?', 'Confirm it’s you. This change goes live for everyone immediately and is saved as a new version you can rewind.', 'Confirm & publish', function () { self.doPublish(); });
+      },
+      guardLeave: function (e) {
+        if (!anyDirty) return;
+        if (e && e.preventDefault) e.preventDefault();
+        var href = e && e.currentTarget ? e.currentTarget.getAttribute('href') : 'Obsidian.dc.html';
+        self.setState({ modal: { kind: 'confirm', title: 'Leave the editor?', text: anyDirty + (anyDirty === 1 ? ' page has' : ' pages have') + ' unpublished drafts. They stay saved and will be here when you come back — visitors keep seeing the live site.', cta: 'Leave', href: href, cancel: 'Stay' } });
+      },
+      drawer: s.drawer, openDrawer: function () { self.setState({ drawer: true }); }, closeDrawer: function () { self.setState({ drawer: false }); },
+      versions: versions, noVersions: versions.length < 2,
+      modal: !!s.modal, md: md, closeModal: function () { self.setState({ modal: null, step: '', stepErr: '' }); },
+      stepCode: s.step, setStep: function (e) { self.setState({ step: e.target.value.replace(/\D/g, '').slice(0, 6), stepErr: '' }); },
+      stepLocked: locked, stepInvalid: s.stepErr ? 'true' : 'false', hasStepErr: !!s.stepErr || locked,
+      stepErr: locked ? 'Too many wrong codes. Sensitive actions are locked for 15 minutes and the conveners have been alerted.' : s.stepErr,
+      stepSubmit: function (e) {
+        if (e && e.preventDefault) e.preventDefault();
+        if (locked) return;
+        if (!/^\d{6}$/.test(s.step)) { self.setState({ stepErr: 'Enter all 6 digits.' }); return; }
+        if (s.step === '000000') { var t = s.tries + 1; self.setState({ tries: t, step: '', stepErr: 'That code didn’t match. ' + (3 - t) + ' tries left.' }); return; }
+        self.setState({ tries: 0 }); s.modal.go();
+      },
+      usePasskey: function () { if (!locked) { self.setState({ tries: 0 }); s.modal.go(); } },
+      hasToast: !!s.toast, toast: s.toast || { text: '', canUndo: false },
+      toastUndo: function () {
+        if (s.toast && s.toast.isEdit) { var u = s.undo.slice(), e = u.pop(); if (!e) { self.setState({ toast: null }); return; } var d = clone(s.drafts); d[e.page] = e.data; self.lastKey = ''; self.setState({ drafts: d, undo: u, toast: null }); return; }
+        if (s.toast && s.toast.back) self.restore(s.toast.back, false);
+      },
+      dismiss: function () { self.setState({ toast: null }); },
+      offline: s.offline,
+      sessionWarn: !!this.props.sessionWarning && !s.extended, sessionLeft: mm + ':' + ss,
+      extend: function () { self.stepUp('session', 'Stay signed in', 'Confirm it’s you to extend your session by another 30 minutes.', 'Confirm', function () { self.setState({ extended: true, modal: null, toast: { text: 'Session extended by 30 minutes' } }); }); },
+      prev: pv, prevBox: 'margin-top: 10px; padding: 18px; border-radius: 16px; background: #0D0D0D; border: 1px solid #333333' + (cur.hidden ? '; opacity: 0.45' : ''),
+      pageStat: { draft: dirty ? 'Draft has unpublished changes' : 'Draft matches the live page', live: 'Live version: v' + liveV, who: s.page === 'gallery' && !s.takeover ? 'Also open: Head of Design & Tech' : 'Only you are editing' }
+    };
+  }
+}
+</script>
+</body>
+</html>
