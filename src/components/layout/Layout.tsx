@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import { Nav } from "./Nav";
 import { Footer } from "./Footer";
+import { ErrorBoundary } from "@/components/ErrorBoundary";
 
 /** Shared shell for every route: nav, page, footer and the credit line. */
 export default function Layout() {
@@ -24,7 +25,10 @@ export default function Layout() {
       </a>
       <Nav overlay={pathname === "/"} />
       <main id="main" tabIndex={-1} className="flex-1 outline-none">
-        <Outlet />
+        {/* A page crash keeps the nav and footer; navigating away clears it. */}
+        <ErrorBoundary resetKey={pathname}>
+          <Outlet />
+        </ErrorBoundary>
       </main>
       <Footer />
     </div>

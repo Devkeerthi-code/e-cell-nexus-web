@@ -123,8 +123,8 @@ test("security page renders for conveners with a clean console", async ({ page }
   await mockSupabase(page, "convener");
   await page.goto("/operator/security");
   await expect(page.getByRole("heading", { name: "Operators & security" })).toBeVisible();
-  await expect(page.getByText("You asked for this, so a different convener has to approve it.")).toBeVisible();
-  await expect(page.getByRole("button", { name: "Approve" })).toBeDisabled();
+  // a request from another convener can be approved
+  await expect(page.getByRole("button", { name: "Approve", exact: true })).toBeEnabled();
   await expect(page.getByRole("button", { name: "Make Editor" }).first()).toBeDisabled();
   await expect(page.getByText("How the backend keeps strangers out")).toBeVisible();
   await expect(page.locator("ol li").filter({ hasText: "· SIGN-IN" })).toHaveCount(1);
@@ -133,6 +133,15 @@ test("security page renders for conveners with a clean console", async ({ page }
   await page.getByLabel("RVCE email").fill("someone@gmail.com");
   await page.getByRole("button", { name: "Send for approval" }).click();
   await expect(page.getByText("Only @rvce.edu.in accounts can be operators.")).toBeVisible();
+
+  // a valid invite goes out for approval; its asker can't approve it
+  await page.getByLabel("RVCE email").fill("new.convener@rvce.edu.in");
+  await page.getByLabel("Role").selectOption("convener");
+  await page.getByRole("button", { name: "Send for approval" }).click();
+  // (no code prompt: the session verified 2-step under 5 minutes ago)
+  const mine = page.getByRole("listitem").filter({ hasText: "new.convener@rvce.edu.in" });
+  await expect(mine.getByText("You asked for this, so a different convener has to approve it.")).toBeVisible();
+  await expect(mine.getByRole("button", { name: "Approve" })).toBeDisabled();
 
   await page.goto("/operator/submissions");
   await expect(page.getByRole("heading", { name: "Form submissions" })).toBeVisible();
@@ -159,4 +168,16 @@ test("operator routes are not indexable", async ({ request }) => {
   expect(res.headers()["x-robots-tag"]).toContain("noindex");
   expect(res.headers()["cache-control"]).toContain("no-store");
   expect(res.headers()["content-security-policy"]).toContain("frame-ancestors 'none'");
+});
+
+test("unknown pages show the designed 404 with a way back", async ({ page }) => {
+  const errors = watchConsole(page);
+  await page.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.fulfill({ status: 200, contentType: "text/css", body: "" }));
+  await page.goto("/no-such-page");
+  await expect(page.getByRole("heading", { level: 1, name: "Off the map" })).toBeVisible();
+  await expect(page.getByText("/no-such-page")).toBeVisible();
+  await expect(page).toHaveTitle(/Page not found/);
+  await page.getByRole("navigation", { name: "Popular pages" }).getByRole("link", { name: /FAQ/ }).click();
+  await expect(page).toHaveURL(/\/faq$/);
+  expect(errors).toEqual([]);
 });

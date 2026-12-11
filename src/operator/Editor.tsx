@@ -565,7 +565,7 @@ export default function Editor() {
           names={names}
           canRestore={isConvener && !frozen}
           onClose={() => setRewindOpen(false)}
-          onPreview={async (v) => setPreviewOverride({ label: `v${v.version}`, content: await versionContent(v.id) })}
+          onPreview={(v) => versionContent(v.id).then((content) => setPreviewOverride({ label: `v${v.version}`, content }), fail)}
           onRestore={(v) => setModal({ kind: "restore", v })}
         />
       )}

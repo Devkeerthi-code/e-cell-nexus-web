@@ -22,8 +22,8 @@ export async function callFn<T = Record<string, unknown>>(name: string, body: un
   if (typeof navigator !== "undefined" && !navigator.onLine) throw new OpError("offline", "You're offline. Try again when you reconnect.");
   const { data, error } = await client().functions.invoke<T>(name, { body: body as Record<string, unknown> });
   if (error) {
-    const ctx = (error as { context?: Response }).context;
-    const parsed = ctx && typeof ctx.json === "function" ? ((await ctx.json().catch(() => null)) as { error?: { code: string; message: string } & Record<string, unknown> } | null) : null;
+    const ctx = (error as { context?: unknown }).context;
+    const parsed = ctx instanceof Response ? ((await ctx.json().catch(() => null)) as { error?: { code: string; message: string } & Record<string, unknown> } | null) : null;
     if (parsed?.error) {
       const { code, message, ...extra } = parsed.error;
       throw new OpError(code, message, extra);

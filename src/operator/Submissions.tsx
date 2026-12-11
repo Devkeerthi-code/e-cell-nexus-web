@@ -26,7 +26,12 @@ export default function Submissions() {
   const [err, setErr] = useState("");
 
   useEffect(() => {
-    const db = client();
+    let db: ReturnType<typeof client>;
+    try {
+      db = client();
+    } catch (e) {
+      return setErr(e instanceof Error ? e.message : "Not connected.");
+    }
     void Promise.all([
       db.from("form_submissions").select("id,form,data,created_at").order("created_at", { ascending: false }).limit(2000),
       db.from("newsletter_subscribers").select("email,created_at").order("created_at", { ascending: false }).limit(5000),
@@ -34,7 +39,7 @@ export default function Submissions() {
       if (f.error || n.error) return setErr("Couldn't load submissions.");
       setRows(f.data as Row[]);
       setSubs(n.data ?? []);
-    });
+    }, () => setErr("Couldn't load submissions. Check your connection."));
   }, []);
 
   const forms = useMemo(() => [...new Set(rows.map((r) => r.form))].sort(), [rows]);

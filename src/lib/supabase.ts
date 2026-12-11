@@ -11,5 +11,3 @@ export const supabase: SupabaseClient | null =
         auth: { flowType: "pkce", persistSession: true, autoRefreshToken: true, detectSessionInUrl: false },
       })
     : null;
-
-export const backendConfigured = supabase !== null;

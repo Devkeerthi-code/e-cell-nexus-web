@@ -181,3 +181,12 @@
     transform: translateX(-50%);
   }
 }
+
+/* Huge outlined numeral behind error pages (404, crash). */
+.numeral-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(var(--c-gold) / 0.35);
+  background: linear-gradient(180deg, rgb(var(--c-gold) / 0.1), rgb(var(--c-gold) / 0));
+  -webkit-background-clip: text;
+  background-clip: text;
+}

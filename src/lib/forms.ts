@@ -23,11 +23,14 @@ export async function submitForm(form: string, data: Record<string, string>): Pr
     elapsedMs: Date.now() - Number(data.startedAt || Date.now()),
   };
   const body = form === "newsletter" ? { kind: "newsletter", email: answers.email, ...guard } : { kind: "form", form, data: answers, ...guard };
-  const { data: res, error } = await supabase.functions.invoke<{ ok?: boolean }>("submit-form", { body });
-  if (error || !res?.ok) {
-    const ctx = (error as { context?: Response } | null)?.context;
-    const detail = ctx ? ((await ctx.json().catch(() => null)) as { error?: { message?: string } } | null) : null;
-    return { ok: false, error: detail?.error?.message ?? "We couldn't send that." };
+  try {
+    const { data: res, error } = await supabase.functions.invoke<{ ok?: boolean }>("submit-form", { body });
+    if (!error && res?.ok) return { ok: true };
+    // On an HTTP error `context` is the Response; on a network failure it's an Error.
+    const ctx = (error as { context?: unknown } | null)?.context;
+    const detail = ctx instanceof Response ? ((await ctx.json().catch(() => null)) as { error?: { message?: string } } | null) : null;
+    return { ok: false, error: detail?.error?.message ?? "We couldn't reach the server." };
+  } catch {
+    return { ok: false, error: "We couldn't reach the server." };
   }
-  return { ok: true };
 }

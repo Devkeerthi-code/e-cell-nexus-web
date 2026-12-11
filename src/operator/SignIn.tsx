@@ -56,7 +56,7 @@ export default function SignIn() {
       setStep({ kind: "checking", email: data.session.user.email });
       await next();
     };
-    void run();
+    run().catch(() => setStep({ kind: "denied", reason: "error", email: "", text: "We couldn't reach the sign-in service. Check your connection and try again." }));
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   async function next() {
