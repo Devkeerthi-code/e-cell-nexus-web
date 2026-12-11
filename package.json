@@ -11,7 +11,8 @@
     "test": "node --test \"src/**/*.test.ts\" \"supabase/functions/_shared/*.test.ts\"",
     "preview": "vite preview",
     "test:db": "node scripts/test-db.mjs",
-    "check:functions": "deno check --config supabase/functions/deno.json supabase/functions/*/index.ts"
+    "check:functions": "npx deno check --config supabase/functions/deno.json supabase/functions/*/index.ts",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@headlessui/react": "^2.2.2",
