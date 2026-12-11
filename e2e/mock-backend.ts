@@ -144,7 +144,7 @@ export function createMockBackend(initial: Identity) {
     // ---- Public content (the demo's stand-in for Vercel's /api/content)
     if (path === "/api/content") {
       const v = versions.find((x) => x.id === live[url.searchParams.get("page") ?? ""]);
-      return v ? ok({ version: v.version, content: v.content }) : { status: 404, body: "Not published" };
+      return ok(v ? { version: v.version, content: v.content } : { content: null });
     }
 
     // ---- Database reads (RLS-protected in the real project)

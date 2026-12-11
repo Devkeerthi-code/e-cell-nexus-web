@@ -15,7 +15,7 @@ function signInPage(redirectTo: string): string {
   const refusal = (reason: string, email: string) => back(`error_description=${encodeURIComponent(`${reason}:${email}:refused`)}`);
   const option = (href: string, title: string, sub: string) =>
     `<a href="${href}"><strong>${title}</strong><span>${sub}</span></a>`;
-  return `<!doctype html><html lang="en"><meta charset="utf-8"><title>Demo sign-in</title>
+  return `<!doctype html><html lang="en"><meta charset="utf-8"><title>Demo sign-in</title><link rel="icon" href="data:,">
 <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0A0A0A;color:#F2F0EA;font:16px system-ui,sans-serif}
 main{max-width:440px;padding:24px}h1{font-size:28px;margin:0 0 6px}p{color:#B8B5AC;line-height:1.5}
 a{display:flex;flex-direction:column;gap:2px;margin-top:10px;padding:14px 18px;border:1px solid #333;border-radius:14px;color:#F2F0EA;text-decoration:none}

@@ -18,7 +18,8 @@ export default async function handler(req: Request): Promise<Response> {
     });
     if (!res.ok) return new Response("Upstream error", { status: 502 });
     const body = await res.text();
-    if (body === "null") return new Response("Not published", { status: 404, headers: { "Cache-Control": "public, s-maxage=60" } });
+    // Never published yet: a normal state, so 200 with no content (the site uses its bundled copy).
+    if (body === "null") return new Response('{"content":null}', { headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=0, s-maxage=60" } });
     return new Response(body, {
       headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=0, s-maxage=60, stale-while-revalidate=600" },
     });
