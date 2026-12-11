@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { canEditPage, scopeLabel } from "./pages.ts";
 import { contentWarnings, pathKey, stripHtml, validateContent } from "./validate.ts";
 import { checkImage, sniffImage } from "./image-sniff.ts";
+import { secretMatches } from "./secret.ts";
 import home from "../../../src/content/home.ts";
 import site from "../../../src/content/site.ts";
 import faq from "../../../src/content/faq.ts";
@@ -104,4 +105,14 @@ test("images are typed by signature, not by name", () => {
   assert.deepEqual(checkImage(jpg, " "), { ok: false, code: "alt_required", message: "Add alt text so screen readers can describe this image." });
   assert.equal(checkImage(new Uint8Array(5 * 1024 * 1024 + 1).fill(0xff), "x").ok, false);
   assert.deepEqual(checkImage(jpg, "Team photo"), { ok: true, kind: "jpeg" });
+});
+
+test("cron secret: exact match only, and short secrets always fail", async () => {
+  const secret = "s".repeat(40);
+  assert.equal(await secretMatches(`Bearer ${secret}`, secret), true);
+  assert.equal(await secretMatches(`Bearer ${secret}x`, secret), false);
+  assert.equal(await secretMatches(secret, secret), false);
+  assert.equal(await secretMatches(null, secret), false);
+  assert.equal(await secretMatches("Bearer short", "short"), false);
+  assert.equal(await secretMatches("Bearer ", undefined), false);
 });

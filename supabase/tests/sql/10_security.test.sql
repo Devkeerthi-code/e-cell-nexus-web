@@ -149,4 +149,11 @@ select tests.expect_fail('revoked editor submits', format($$select public.op_sub
 select public.op_remove_operator(:'conv_a', tests.auth(:'conv_a'), :'editor_op');
 select tests.ok('removed operator gets no token', public.hook_access_token(jsonb_build_object('user_id', :'editor', 'authentication_method', 'token_refresh', 'claims', '{}'::jsonb)) ? 'error');
 
+-- 10. moving a '|' between log fields is caught (the old '|'-joined hash missed this) -------------------------
+select private.audit(null, 'note', 'faq|home', '{}', '{}'::jsonb);
+set local session_replication_role = replica;
+update public.audit_log set action = 'note|faq', target = 'home' where id = (select max(id) from public.audit_log);
+set local session_replication_role = origin;
+select tests.ok('verify finds a shifted field boundary', not (select ok from private.verify_audit_chain()));
+
 rollback;

@@ -49,7 +49,7 @@ Every rule is checked in Postgres. Most are also checked in the Edge Function ga
 | Sessions: 30 min idle, 8 h absolute, revocable | Auth config (`timebox`, `inactivity_timeout`); every write also checks that the session row exists and is < 8 h old; Revoke deletes the row; tokens last 10 min | db §9 |
 | Anonymous visitors read only published content | RLS on every table; `anon` can execute only `get_live_page` | db §1 |
 | Editors only on their pages | RLS (`jwt_can_write_page`) and gateway (`canEditPage`) and `op_assert` | db §2, unit |
-| Versions and log are append-only and hash-chained | Triggers compute `sha256(prev_hash‖…)`; update, delete and truncate are revoked and refused by triggers, **even for the service role** | db §3 |
+| Versions and log are append-only and hash-chained | Triggers compute SHA-256 over a canonical `jsonb` of `prev_hash` and every field, so no field boundary can be shifted unnoticed; update, delete and truncate are revoked and refused by triggers, **even for the service role** | db §3 |
 | At least 2 conveners | Row trigger `keep_two_conveners` | db §4 |
 | Only conveners approve, never their own request | `op_decide_*` + table constraints `approved_by <> requested_by` | db §5 |
 | Nobody changes their own role or removes themselves | `op_change_role`, `op_remove_operator` | db §4 |
@@ -101,6 +101,12 @@ Every rule is checked in Postgres. Most are also checked in the Edge Function ga
      url := 'https://<ref>.supabase.co/functions/v1/instagram-refresh',
      headers := jsonb_build_object('Authorization', 'Bearer <CRON_SECRET>'))$$);
    ```
+
+### Cryptography settings to switch on in the dashboard
+
+- **Auth → JWT signing keys:** move to an asymmetric key (ES256 or RS256) and revoke the legacy shared secret. Then a leaked config value can't be used to mint tokens. Every function also checks that the session row exists, so a forged token alone already fails.
+- **`CRON_SECRET`:** 32 characters or more (`openssl rand -hex 32`). Shorter values are refused.
+- **Chain heads:** a convener should run Security → Verify now and then and keep the newest hashes somewhere outside Supabase. Anyone with full database (superuser) access could rewrite a whole chain and recompute it. A copy kept elsewhere shows that.
 
 ### 2. Google OAuth, restricted to RVCE
 
@@ -156,7 +162,7 @@ npm run test:e2e                 # Playwright, uses the installed Chrome; Supaba
 TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:54329/postgres npm run test:db
 ```
 
-`test:db` needs a throwaway local Postgres (15 or newer) with `pgcrypto`. It creates and drops its own database, `ecell_security_test`. `supabase/tests/sql/00_supabase_shim.sql` adds the small parts of Supabase it depends on (`auth.*`, roles, `storage.buckets`, `realtime.messages`). It runs 76 checks covering every refusal the brief lists. With Docker available, `supabase start` gives a full local stack instead.
+`test:db` needs a throwaway local Postgres (15 or newer) with `pgcrypto`. It creates and drops its own database, `ecell_security_test`. `supabase/tests/sql/00_supabase_shim.sql` adds the small parts of Supabase it depends on (`auth.*`, roles, `storage.buckets`, `realtime.messages`). It runs 77 checks covering every refusal the brief lists. With Docker available, `supabase start` gives a full local stack instead.
 
 ## What E-Cell must provide
 

@@ -1,6 +1,7 @@
 // Deno only. Shared front door for every operator Edge Function.
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { canEditPage, isPageId, type OperatorScope } from "./pages.ts";
+import { secretMatches } from "./secret.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL") ?? "";
 const SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
@@ -178,7 +179,6 @@ export function publicFunction(handler: (req: Request) => Promise<Response>) {
   });
 }
 
-export function requireCronSecret(req: Request): void {
-  const secret = Deno.env.get("CRON_SECRET");
-  if (!secret || req.headers.get("authorization") !== `Bearer ${secret}`) throw new HttpError("unauthorized", "Not allowed.");
+export async function requireCronSecret(req: Request): Promise<void> {
+  if (!(await secretMatches(req.headers.get("authorization"), Deno.env.get("CRON_SECRET")))) throw new HttpError("unauthorized", "Not allowed.");
 }

@@ -2,7 +2,7 @@ import { json, publicFunction, requireCronSecret, rpc } from "../_shared/gateway
 
 // Scheduled weekly (see docs/PHASE-2-NOTES.md). Long-lived tokens last 60 days; refreshing resets that.
 publicFunction(async (req) => {
-  requireCronSecret(req);
+  await requireCronSecret(req);
   const token = (await rpc<string | null>("ig_token_get", {})) ?? Deno.env.get("INSTAGRAM_TOKEN");
   if (!token) return json(req, { refreshed: false, reason: "no token" }, 200);
   const res = await fetch(`https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=${encodeURIComponent(token)}`);

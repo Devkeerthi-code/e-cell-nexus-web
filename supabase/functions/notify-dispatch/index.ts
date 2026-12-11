@@ -16,7 +16,7 @@ const SUBJECTS: Record<string, (p: Record<string, string>) => string> = {
 
 // Runs every minute (pg_cron). Sends queued notifications to the conveners.
 publicFunction(async (req) => {
-  requireCronSecret(req);
+  await requireCronSecret(req);
   const { data: conveners } = await admin.from("operators").select("email").eq("role", "convener").eq("status", "active");
   const to = (Deno.env.get("NOTIFY_TO") ?? "").split(",").map((s) => s.trim()).filter(Boolean);
   const recipients = to.length ? to : (conveners ?? []).map((c) => c.email);

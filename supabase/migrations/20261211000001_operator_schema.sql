@@ -111,9 +111,10 @@ create table public.page_versions (
 
 create or replace function private.version_hash(p_prev text, p_page text, p_version int, p_content jsonb, p_by uuid, p_at timestamptz)
 returns text language sql stable set search_path = '' as $$
-  select encode(extensions.digest(
-    p_prev || '|' || p_page || '|' || p_version::text || '|' || p_content::text || '|' || p_by::text || '|' ||
-    to_char(p_at at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"'), 'sha256'), 'hex')
+  -- Canonical jsonb text, not a '|'-joined string: a '|' inside a field can't shift where one field ends.
+  select encode(extensions.digest(jsonb_build_object(
+    'chain', 'page_versions/v2', 'prev', p_prev, 'page', p_page, 'version', p_version, 'content', p_content,
+    'by', p_by, 'at', to_char(p_at at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"'))::text, 'sha256'), 'hex')
 $$;
 
 create or replace function private.page_versions_chain() returns trigger
@@ -198,10 +199,9 @@ create table public.audit_log (
 
 create or replace function private.audit_hash(p_prev text, p_id bigint, p_at timestamptz, p_actor uuid, p_email text, p_action text, p_target text, p_details jsonb)
 returns text language sql stable set search_path = '' as $$
-  select encode(extensions.digest(
-    p_prev || '|' || p_id::text || '|' || to_char(p_at at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"') || '|' ||
-    coalesce(p_actor::text, '') || '|' || coalesce(p_email, '') || '|' || p_action || '|' || coalesce(p_target, '') || '|' || p_details::text,
-    'sha256'), 'hex')
+  select encode(extensions.digest(jsonb_build_object(
+    'chain', 'audit_log/v2', 'prev', p_prev, 'id', p_id, 'at', to_char(p_at at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"'),
+    'actor', p_actor, 'email', p_email, 'action', p_action, 'target', p_target, 'details', p_details)::text, 'sha256'), 'hex')
 $$;
 
 create or replace function private.audit_log_chain() returns trigger
