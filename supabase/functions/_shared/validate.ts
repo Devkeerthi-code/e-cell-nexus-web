@@ -40,6 +40,7 @@ export function friendlyMessage(issue: ZodIssue, root: unknown): string {
   switch (issue.code) {
     case "invalid_type":
       if (issue.received === "undefined" || issue.received === "null") return "This can’t be empty.";
+      if (issue.expected === "integer") return "Use a whole number.";
       if (issue.expected === "number") return "Enter a number.";
       return "This value isn’t the right kind.";
     case "too_small":
@@ -63,8 +64,6 @@ export function friendlyMessage(issue: ZodIssue, root: unknown): string {
       return "Pick a date, or leave it empty.";
     case "invalid_literal":
       return "This line can’t be changed.";
-    case "not_integer":
-      return "Use a whole number.";
     default:
       return issue.message;
   }

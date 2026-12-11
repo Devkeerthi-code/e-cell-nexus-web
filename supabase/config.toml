@@ -1,0 +1,73 @@
+# Supabase project config (local `supabase start` and the reference for the hosted dashboard settings).
+project_id = "ecell-rvce"
+
+[api]
+schemas = ["public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+major_version = 15
+
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql"]
+
+[auth]
+site_url = "env(SITE_URL)"
+additional_redirect_urls = ["env(SITE_URL)/operator/sign-in"]
+# Short access tokens: revoked sessions stop working within minutes even for direct reads.
+jwt_expiry = 600
+enable_refresh_token_rotation = true
+refresh_token_reuse_interval = 10
+# OAuth needs sign-ups on; the access-token hook still refuses anyone not on the operator list.
+enable_signup = true
+
+[auth.sessions]
+timebox = "8h"
+inactivity_timeout = "30m"
+
+[auth.rate_limit]
+# Per IP, per 5 minutes.
+sign_in_sign_ups = 20
+token_refresh = 150
+token_verifications = 20
+
+[auth.email]
+enable_signup = false
+
+[auth.mfa]
+max_enrolled_factors = 4
+
+[auth.mfa.totp]
+enroll_enabled = true
+verify_enabled = true
+
+[auth.external.google]
+enabled = true
+client_id = "env(GOOGLE_CLIENT_ID)"
+secret = "env(GOOGLE_CLIENT_SECRET)"
+skip_nonce_check = false
+
+[auth.hook.custom_access_token]
+enabled = true
+uri = "pg-functions://postgres/public/hook_access_token"
+
+[auth.hook.mfa_verification_attempt]
+enabled = true
+uri = "pg-functions://postgres/public/hook_mfa_verification_attempt"
+
+[storage]
+file_size_limit = "5MiB"
+
+# Operator functions also verify the JWT themselves; public ones check what they need.
+[functions.submit-form]
+verify_jwt = false
+[functions.instagram-feed]
+verify_jwt = false
+[functions.image]
+verify_jwt = false
+[functions.instagram-refresh]
+verify_jwt = false
+[functions.notify-dispatch]
+verify_jwt = false

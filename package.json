@@ -10,7 +10,8 @@
     "typecheck": "tsc -p tsconfig.app.json && tsc -p tsconfig.node.json",
     "test": "node --test \"src/**/*.test.ts\" \"supabase/functions/_shared/*.test.ts\"",
     "preview": "vite preview",
-    "test:db": "node scripts/test-db.mjs"
+    "test:db": "node scripts/test-db.mjs",
+    "check:functions": "deno check --config supabase/functions/deno.json supabase/functions/*/index.ts"
   },
   "dependencies": {
     "@headlessui/react": "^2.2.2",
