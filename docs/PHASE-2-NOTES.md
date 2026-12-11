@@ -137,6 +137,16 @@ If images are ever served from somewhere other than Supabase or Instagram, add t
 
 Create a widget for the live domain, then set `VITE_TURNSTILE_SITE_KEY` in Vercel and `TURNSTILE_SECRET_KEY` as a Supabase secret.
 
+## Trying it locally
+
+`npm run demo` serves the whole site at http://localhost:5173 with an in-memory backend on port 54321, so operator mode works without a Supabase project.
+
+- "Continue with Google" opens a pretend account picker. You can choose a convener, an editor (Resource Kit and FAQ), or one of two refused accounts.
+- The 2-step code is `123456`. Any other code shows the "didn't match" error.
+- Published edits appear on the public pages.
+- Nothing is saved: restarting the demo resets it. Image upload needs the real backend.
+- The demo backend trusts the browser completely. It's for local use only (`scripts/demo-server.ts` binds to 127.0.0.1).
+
 ## Running the tests
 
 ```sh
