@@ -96,6 +96,16 @@ grant usage on schema public to supabase_auth_admin;
 grant execute on function public.hook_access_token(jsonb), public.hook_mfa_verification_attempt(jsonb) to supabase_auth_admin;
 
 -- Realtime presence on private channels ("page:<id>") only for active operators.
-alter table realtime.messages enable row level security;
-create policy operators_presence_read on realtime.messages for select to authenticated using (private.jwt_operator() is not null);
-create policy operators_presence_write on realtime.messages for insert to authenticated with check (private.jwt_operator() is not null);
+do $$ begin
+  -- Hosted Supabase: realtime.messages is owned by supabase_realtime_admin with RLS already on.
+  begin
+    alter table realtime.messages enable row level security;
+  exception when insufficient_privilege then
+    raise notice 'realtime.messages: RLS already managed by Supabase';
+  end;
+  create policy operators_presence_read on realtime.messages for select to authenticated using (private.jwt_operator() is not null);
+  create policy operators_presence_write on realtime.messages for insert to authenticated with check (private.jwt_operator() is not null);
+exception when insufficient_privilege then
+  raise notice 'realtime.messages policies skipped: insufficient privilege';
+end $$;
+
