@@ -156,4 +156,26 @@ update public.audit_log set action = 'note|faq', target = 'home' where id = (sel
 set local session_replication_role = origin;
 select tests.ok('verify finds a shifted field boundary', not (select ok from private.verify_audit_chain()));
 
+
+-- 11. pictures: anon reads them only through the live page, merged by hash; operators can't write the cache ----
+reset role;
+insert into public.media_cache (source_hash, source, resolved, status) values
+  (repeat('a', 64), '{"kind":"instagram"}', '{"status":"gone","sourceHash":"aaaa"}', 'gone'),
+  (repeat('b', 64), '{"kind":"instagram"}', '{"status":"ok"}', 'ok');
+select public.op_publish(:'conv_a', tests.auth(:'conv_a'), 'gallery',
+  jsonb_build_object('albums', jsonb_build_array(jsonb_build_object('media', jsonb_build_object('resolved', jsonb_build_object('sourceHash', repeat('a', 64)))))),
+  0, 'pictures');
+set local role anon;
+select tests.ok('live page carries the newest status of its pictures', public.get_live_page('gallery') -> 'media' -> repeat('a', 64) ->> 'status' = 'gone');
+select tests.ok('live page carries only the pictures it references', not (public.get_live_page('gallery') -> 'media' ? repeat('b', 64)));
+select tests.expect_fail('anon reads the media cache', $$select * from public.media_cache$$, 'permission denied');
+select tests.ok('anon sees no media overview', public.media_overview() is null);
+select tests.expect_fail('anon marks the Instagram connection', $$select public.ig_status_set('ok')$$, 'permission denied');
+reset role;
+select tests.as_jwt(:'conv_a');
+set local role authenticated;
+select tests.expect_fail('an operator writes the media cache directly', $$insert into public.media_cache (source_hash, source, resolved, status) values (repeat('c', 64), '{}', '{}', 'ok')$$, 'permission denied');
+select tests.ok('a convener sees the media overview', public.media_overview() -> 'counts' ->> 'gone' = '1');
+reset role;
+
 rollback;
