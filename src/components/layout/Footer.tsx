@@ -65,7 +65,7 @@ export function Footer() {
         </div>
         <div className="mx-auto max-w-page border-t border-line-soft p-6 text-sm text-dim">{site.copyright}</div>
       </footer>
-      <p className="m-0 bg-graphite px-4 pb-2.5 pt-3.5 text-center text-[9px] tracking-[0.12em] text-ghost">{site.credit}</p>
+      <p data-credit className="m-0 bg-graphite px-4 pb-2.5 pt-3.5 text-center text-[9px] tracking-[0.12em] text-ghost">{site.credit}</p>
     </>
   );
 }

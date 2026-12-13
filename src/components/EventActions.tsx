@@ -40,8 +40,8 @@ export function EventActions({ title, iso, days, location, url, dark }: { title:
         </SmartLink>
       )}
       {ics && (
-        <button type="button" onClick={() => downloadIcs(title, ics)} className={cn(btn, "cursor-pointer bg-transparent")} aria-label={`Download ${title} for Apple Calendar or Outlook`}>
-          + Apple / Outlook
+        <button type="button" onClick={() => downloadIcs(title, ics)} className={cn(btn, "cursor-pointer bg-transparent")}>
+          + Apple / Outlook<span className="sr-only"> calendar file for {title}</span>
         </button>
       )}
       <ShareButton title={title} url={url} className={btn} />

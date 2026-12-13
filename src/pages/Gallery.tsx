@@ -53,7 +53,6 @@ export default function Gallery() {
               <li key={p.url}>
                 <SmartLink
                   href={p.url}
-                  aria-label={`Instagram ${p.kind}, ${p.date}: ${p.caption}`}
                   className="relative block aspect-square overflow-hidden rounded-[18px] border border-line bg-raised no-underline"
                 >
                   <SmartImage media={p.media} variant="square" fill insideLink alt="" fallback={{ kind: "poster", title: p.caption, date: p.date }} sizes="(min-width: 768px) 25vw, 50vw" />

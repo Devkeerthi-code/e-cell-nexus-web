@@ -96,7 +96,7 @@ export default function Programs() {
 
       <section className="mx-auto max-w-page px-6 pt-24">
         <h2 className="m-0 font-display text-[clamp(48px,5vw,72px)] font-normal leading-[0.95]">{page.tableTitle}</h2>
-        <div className="mt-8 overflow-x-auto rounded-[20px] border border-line">
+        <div tabIndex={0} role="region" aria-label={page.tableTitle} className="mt-8 overflow-x-auto rounded-[20px] border border-line">
           <table className="w-full min-w-[720px] border-collapse text-[15px]">
             <thead>
               <tr className="text-left text-xs tracking-[0.12em] text-dim">

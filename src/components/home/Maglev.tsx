@@ -37,7 +37,8 @@ export function Maglev({ startups }: { startups: HomeContent["startups"] }) {
         near = i;
       }
       el.style.transform = `translate3d(0,${(-12 * f).toFixed(2)}px,0)`;
-      el.style.opacity = (0.5 + 0.5 * f).toFixed(3);
+      // Cards away from the rail centre fade, but never below text contrast (WCAG AA).
+      el.style.opacity = (0.72 + 0.28 * f).toFixed(3);
       el.style.boxShadow = `0 44px 46px -30px rgb(var(--c-gold) / ${(0.42 * f).toFixed(3)}), 0 0 0 1px rgb(var(--c-gold) / ${(0.35 * f).toFixed(3)})`;
     });
     if (near !== activeRef.current) {
