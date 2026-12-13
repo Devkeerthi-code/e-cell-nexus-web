@@ -10,6 +10,8 @@ import join from "./join";
 import gallery from "./gallery";
 import kit from "./kit";
 import faq from "./faq";
+import { mergeResolved, upgradeContent } from "../../supabase/functions/_shared/media.ts";
+import type { ResolvedMedia } from "./schema";
 
 const schemas = {
   site: siteSchema,
@@ -31,7 +33,7 @@ const parsed = new Map<PageKey, unknown>();
 
 // Throws on invalid content (e.g. not exactly 6 milestones), so a bad edit fails loudly in dev and in `npm test`.
 function parseLocal<P extends PageKey>(page: P): PageContent<P> {
-  if (!parsed.has(page)) parsed.set(page, schemas[page].parse(local[page]));
+  if (!parsed.has(page)) parsed.set(page, schemas[page].parse(upgradeContent(page, local[page])));
   return parsed.get(page) as PageContent<P>;
 }
 
@@ -48,8 +50,10 @@ export async function getPageContent<P extends PageKey>(page: P): Promise<PageCo
   try {
     const res = await fetch(`${CONTENT_API}?page=${page}`, { signal: AbortSignal.timeout(3000) });
     if (!res.ok) return parseLocal(page);
-    const body = (await res.json()) as { content?: unknown };
-    const result = schemas[page].safeParse(body.content);
+    const body = (await res.json()) as { content?: unknown; media?: Record<string, ResolvedMedia> };
+    // Pictures: older shapes upgraded, and each picture's newest status (e.g. a deleted post is "gone") merged in.
+    const content = mergeResolved(upgradeContent(page, body.content), body.media ?? {});
+    const result = schemas[page].safeParse(content);
     return result.success ? (result.data as PageContent<P>) : parseLocal(page);
   } catch {
     return parseLocal(page);

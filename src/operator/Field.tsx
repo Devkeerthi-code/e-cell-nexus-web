@@ -1,8 +1,8 @@
 import { useId, useState, type ReactNode } from "react";
 import { blankFor, getIn, humanize, itemTitle, setIn, singular, type FormNode } from "./schema-form";
 import { pathKey, type Path } from "../../supabase/functions/_shared/validate.ts";
-import { callFn, OpError } from "./api";
 import { useToast } from "./ui";
+import { MediaField } from "./MediaField";
 
 export interface FormCtx {
   root: unknown;
@@ -15,6 +15,8 @@ export interface FormCtx {
   showAll: boolean;
   readOnly: boolean;
   page: string;
+  /** Applies a change to the newest content (for results that arrive after an await). */
+  apply: (page: string, fn: (latest: unknown) => unknown) => void;
 }
 
 const NOUNS: Record<string, string> = { items: "item", faqs: "question", qa: "question", stops: "stop", links: "link", nav: "link" };
@@ -61,7 +63,7 @@ export function Field({ ctx, node, path, label }: { ctx: FormCtx; node: FormNode
 
   if (node.kind === "list") return <ListField ctx={ctx} node={node} path={path} label={label} />;
 
-  if (node.kind === "image") return <ImageField ctx={ctx} path={path} label={label} />;
+  if (node.kind === "media") return <MediaField ctx={ctx} path={path} label={label} optional={node.optional} />;
 
   const describedBy = [issue && `${id}-err`, warning && `${id}-warn`].filter(Boolean).join(" ") || undefined;
   const common = {
@@ -251,70 +253,5 @@ function IconBtn({ label, disabled, onClick, children }: { label: string; disabl
     <button type="button" aria-label={label} title={label} disabled={disabled} onClick={onClick} className="h-8 w-8 cursor-pointer rounded-full border border-line bg-transparent text-cream disabled:opacity-30">
       {children}
     </button>
-  );
-}
-
-function ImageField({ ctx, path, label }: { ctx: FormCtx; path: Path; label: string }) {
-  const id = useId();
-  const parent = path.slice(0, -1);
-  const imgKey = String(path[path.length - 1]);
-  const altPath = [...parent, `${imgKey}Alt`];
-  const url = getIn(ctx.root, path) as string | undefined;
-  const alt = (getIn(ctx.root, altPath) as string | undefined) ?? "";
-  const [altDraft, setAltDraft] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [err, setErr] = useState("");
-  const altIssue = ctx.issues.get(pathKey(altPath));
-
-  const upload = async (file: File) => {
-    setErr("");
-    if (!altDraft.trim() && !alt.trim()) return setErr("Describe the image first — alt text is required.");
-    if (file.size > 5 * 1024 * 1024) return setErr(`“${file.name}” is ${(file.size / 1048576).toFixed(1)} MB — the limit is 5 MB.`);
-    const form = new FormData();
-    form.append("file", file);
-    form.append("alt", altDraft.trim() || alt);
-    form.append("page", ctx.page);
-    setBusy(true);
-    try {
-      const res = await callFn<{ url: string; alt: string }>("upload-image", form);
-      ctx.onChange(setIn(setIn(ctx.root, path, res.url), altPath, res.alt));
-      setAltDraft("");
-    } catch (e) {
-      setErr(e instanceof OpError ? e.message : "Upload failed.");
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  return (
-    <div className="flex flex-col gap-1.5">
-      <span className="text-sm font-bold">{label}</span>
-      {url && <img src={url} alt={alt} className="max-h-32 w-auto self-start rounded-lg" />}
-      <label htmlFor={`${id}-alt`} className="text-xs text-muted">
-        Alt text — what the image shows, for screen readers
-      </label>
-      <input
-        id={`${id}-alt`}
-        className="field w-full"
-        disabled={ctx.readOnly}
-        value={url ? alt : altDraft}
-        onChange={(e) => (url ? ctx.onChange(setIn(ctx.root, altPath, e.target.value)) : setAltDraft(e.target.value))}
-      />
-      {!ctx.readOnly && (
-        <div className="flex flex-wrap items-center gap-2">
-          <label className="btn-sm btn-outline cursor-pointer">
-            {busy ? "Uploading…" : url ? "Replace image" : "Upload image"}
-            <input type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" disabled={busy} onChange={(e) => e.target.files?.[0] && void upload(e.target.files[0])} />
-          </label>
-          {url && (
-            <button type="button" onClick={() => ctx.onChange(setIn(setIn(ctx.root, path, undefined), altPath, undefined))} className="cursor-pointer border-0 bg-transparent text-sm text-danger underline">
-              Remove
-            </button>
-          )}
-          <span className="text-xs text-dim">JPG, PNG or WebP, up to 5 MB. Location data is removed.</span>
-        </div>
-      )}
-      {(err || altIssue) && <p className="m-0 text-sm font-medium text-danger">{err || altIssue}</p>}
-    </div>
   );
 }

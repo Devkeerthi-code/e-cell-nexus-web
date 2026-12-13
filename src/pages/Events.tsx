@@ -5,7 +5,7 @@ import { eventKinds } from "@/content/schema";
 import { googleCalendarUrl, isPastEvent } from "@/lib/dates";
 import { usePageMeta } from "@/lib/usePageMeta";
 import { PageHeader } from "@/components/PageHeader";
-import { Photo } from "@/components/Photo";
+import { SmartImage } from "@/components/SmartImage";
 import { SmartLink } from "@/components/SmartLink";
 
 const KINDS = ["All", ...eventKinds] as const;
@@ -33,7 +33,7 @@ export default function Events() {
       <section className="mx-auto max-w-page px-6 pt-16">
         <div className="on-gold flex flex-wrap items-center gap-8 rounded-[28px] bg-gold p-6 text-graphite md:p-10">
           <div className="min-w-0 flex-[1_1_300px]">
-            <Photo src={f.poster} alt={f.posterAlt ?? "E-Summit ’27 poster"} placeholder={f.posterLabel} className="aspect-[16/10] w-full rounded-[20px] bg-graphite" />
+            <SmartImage media={f.media} variant="cover" priority alt={f.media?.alt || undefined} fallback={{ kind: "poster", title: f.title, date: f.subtitle, label: f.posterLabel }} sizes="(min-width: 1024px) 400px, 90vw" className="rounded-[20px] bg-graphite" />
           </div>
           <div className="min-w-0 flex-[2_1_420px]">
             <span className="inline-block rounded-full bg-graphite px-3.5 py-1.5 text-xs font-bold tracking-[0.08em] text-cream">{f.badge}</span>
@@ -99,6 +99,9 @@ export default function Events() {
                   <div className="font-display text-[52px] leading-[0.85] text-gold">{e.day}</div>
                   <div className="mt-1 text-[13px] font-bold tracking-[0.12em] text-muted">{e.month}</div>
                 </div>
+                {e.media && e.media.source.kind !== "none" && (
+                  <SmartImage media={e.media} variant="poster" fallback={{ kind: "poster", title: e.title, date: `${e.day} ${e.month}` }} sizes="112px" className="w-28 flex-none rounded-2xl border border-line" />
+                )}
                 <div className="min-w-0 flex-[1_1_320px]">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="rounded-full border border-line bg-panel px-3 py-[5px] text-xs font-bold">{e.kind}</span>

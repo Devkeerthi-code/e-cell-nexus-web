@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from "react";
 import type { HomeContent } from "@/content/schema";
 import { clamp, useFrame, useInView, usePageVisible, useReducedMotion } from "@/lib/motion";
-import { Photo } from "@/components/Photo";
+import { SmartImage } from "@/components/SmartImage";
 
 const GAP = 28;
 
@@ -170,7 +170,7 @@ export function Maglev({ startups }: { startups: HomeContent["startups"] }) {
               className="flex h-[330px] w-[340px] flex-none flex-col gap-3 rounded-3xl border border-line bg-panel p-7 will-change-transform"
             >
               <div className="flex items-center justify-between gap-3">
-                <Photo src={s.logo} alt={s.logoAlt ?? `${s.name} logo`} placeholder="[Logo]" className="h-[46px] w-[46px] rounded-xl border border-line text-[10px]" />
+                <SmartImage media={s.media} variant="square" alt={s.media?.alt || ""} fallback={{ kind: "wordmark", name: s.name.slice(0, 2) }} sizes="46px" className="!w-[46px] flex-none rounded-xl border border-line" />
                 <span className="rounded-full border border-line bg-graphite px-3 py-1.5 text-xs font-bold">{s.sector}</span>
               </div>
               <h3 className="m-0 mt-2 break-words font-display text-[38px] font-normal leading-none">{s.name}</h3>

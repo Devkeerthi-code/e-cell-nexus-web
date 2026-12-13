@@ -6,7 +6,7 @@ import { submitForm } from "@/lib/forms";
 import { FormGuard } from "@/components/FormGuard";
 import { usePageMeta } from "@/lib/usePageMeta";
 import { PageHeader } from "@/components/PageHeader";
-import { Photo } from "@/components/Photo";
+import { SmartImage } from "@/components/SmartImage";
 import { SmartLink } from "@/components/SmartLink";
 import { TabList } from "@/components/TabList";
 import { panelId, tabId } from "@/components/tabIds";
@@ -88,7 +88,7 @@ export default function Kit() {
             {page.mentors.map((m, i) => (
               <li key={i} className="card flex flex-col gap-3 p-6">
                 <div className="flex items-center gap-3.5">
-                  <Photo src={m.photo} alt={m.photoAlt ?? m.name} placeholder="" className="h-14 w-14 flex-none rounded-full border border-gold" />
+                  <SmartImage media={m.media} variant="avatar" alt={m.media?.alt || ""} fallback={{ kind: "person", name: m.name }} sizes="56px" className="!w-14 flex-none border border-gold" />
                   <div className="min-w-0">
                     <h2 className="m-0 break-words font-display text-[28px] font-normal leading-none">{m.name}</h2>
                     <div className="mt-0.5 text-sm text-muted">{m.role}</div>
@@ -124,7 +124,7 @@ function Blogs({ page }: PageProps) {
       {f && (
         <article className="flex flex-wrap items-center gap-8 rounded-[28px] border border-line bg-panel p-7">
           <div className="min-w-0 flex-[1_1_380px]">
-            <Photo src={f.image} alt={f.imageAlt ?? f.title} placeholder="[Feature image]" className="aspect-[16/10] w-full rounded-[18px]" />
+            <SmartImage media={f.media} variant="cover" fallback={{ kind: "poster", title: f.title, date: f.meta }} sizes="(min-width: 1024px) 560px, 90vw" className="rounded-[18px]" />
           </div>
           <div className="min-w-0 flex-[1_1_380px]">
             <span className="text-xs font-bold tracking-[0.12em] text-gold">{f.label}</span>
@@ -140,7 +140,10 @@ function Blogs({ page }: PageProps) {
       <ul className="m-0 mt-6 grid list-none grid-cols-[repeat(auto-fill,minmax(min(100%,280px),1fr))] gap-[18px] p-0">
         {page.blogs.map((b) => (
           <li key={b.url} className="flex">
-            <SmartLink href={b.url} className="flex w-full flex-col gap-2.5 rounded-[22px] border border-line bg-panel p-6 no-underline">
+            <SmartLink href={b.url} className="flex w-full flex-col gap-2.5 overflow-hidden rounded-[22px] border border-line bg-panel p-6 no-underline">
+              {b.media && b.media.source.kind !== "none" && (
+                <SmartImage media={b.media} variant="cover" insideLink alt="" fallback={{ kind: "poster", title: b.title, date: b.category }} sizes="(min-width: 768px) 30vw, 90vw" className="-mx-6 -mt-6 mb-1.5 !w-[calc(100%+3rem)]" />
+              )}
               <span className="text-xs font-bold tracking-[0.12em] text-gold">{b.category}</span>
               <span className="font-display text-[30px] leading-none">{b.title}</span>
               <span className="mt-auto text-sm text-dim">{b.meta}</span>

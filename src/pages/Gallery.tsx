@@ -4,7 +4,7 @@ import { usePageContent } from "@/content";
 import { getInstagramPosts } from "@/lib/instagram";
 import { usePageMeta } from "@/lib/usePageMeta";
 import { PageHeader } from "@/components/PageHeader";
-import { Photo } from "@/components/Photo";
+import { SmartImage } from "@/components/SmartImage";
 import { SmartLink } from "@/components/SmartLink";
 
 const PLACEHOLDER_PHOTOS = 12;
@@ -56,7 +56,7 @@ export default function Gallery() {
                   aria-label={`Instagram ${p.kind}, ${p.date}: ${p.caption}`}
                   className="relative block aspect-square overflow-hidden rounded-[18px] border border-line bg-raised no-underline"
                 >
-                  <Photo src={p.image} alt={p.imageAlt ?? ""} placeholder="[Post image]" className="absolute inset-0 h-full w-full" />
+                  <SmartImage media={p.media} variant="square" fill insideLink alt="" fallback={{ kind: "poster", title: p.caption, date: p.date }} sizes="(min-width: 768px) 25vw, 50vw" />
                   <span className="absolute right-3 top-3 rounded-full border border-line bg-graphite/80 px-2.5 py-1 text-[11px] font-bold text-cream">{p.kind}</span>
                   <span className="absolute inset-x-0 bottom-0 bg-gradient-to-b from-graphite/0 to-graphite/90 p-3.5 text-[13px] leading-snug text-cream">
                     <span className="line-clamp-3">{p.caption}</span>
@@ -95,9 +95,14 @@ export default function Gallery() {
                   className="w-full cursor-pointer overflow-hidden rounded-3xl border border-line bg-panel p-0 text-left text-cream"
                 >
                   <span className="grid aspect-[16/10] grid-cols-[2fr_1fr] grid-rows-2 gap-1">
-                    <Photo src={a.cover} alt={a.coverAlt ?? ""} placeholder="[Cover]" className="row-span-2 h-full w-full" />
-                    <span className="bg-line-soft" />
-                    <span className="bg-raised" />
+                    <span className="relative row-span-2">
+                      <SmartImage media={a.media} variant="cover" fill alt="" fallback={{ kind: "poster", title: a.title, date: a.date }} sizes="(min-width: 768px) 25vw, 66vw" />
+                    </span>
+                    {[0, 1].map((n) => (
+                      <span key={n} className="relative bg-line-soft">
+                        {a.photos[n] && <SmartImage media={a.photos[n]} variant="square" fill alt="" fallback={{ kind: "poster", title: "" }} sizes="15vw" />}
+                      </span>
+                    ))}
                   </span>
                   <span className="block px-[22px] pb-[22px] pt-5">
                     <span className="block text-xs font-bold tracking-[0.12em] text-gold">{a.date}</span>
@@ -140,7 +145,9 @@ export default function Gallery() {
             <ul className="m-0 mt-6 grid list-none grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-2.5 p-0">
               {(current.photos.length > 0 ? current.photos : Array.from({ length: PLACEHOLDER_PHOTOS }, () => undefined)).map((src, n) => (
                 <li key={n}>
-                  <Photo src={src} alt={`${current.title}, photo ${n + 1}`} placeholder={`[Photo ${n + 1}]`} className="aspect-[4/3] w-full rounded-xl" />
+                  <span className="relative block aspect-[4/3] overflow-hidden rounded-xl">
+                    <SmartImage media={src} variant="cover" fill alt={src ? undefined : ""} fallback={{ kind: "poster", title: `Photo ${n + 1}`, label: current.title }} sizes="(min-width: 768px) 25vw, 50vw" />
+                  </span>
                 </li>
               ))}
             </ul>

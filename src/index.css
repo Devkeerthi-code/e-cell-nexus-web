@@ -190,3 +190,8 @@
   -webkit-background-clip: text;
   background-clip: text;
 }
+
+/* Logos render monochrome cream by default (a per-logo "brand colour" switch turns this off). */
+.logo-mono {
+  filter: brightness(0) invert(94%) sepia(6%) saturate(300%) hue-rotate(10deg);
+}

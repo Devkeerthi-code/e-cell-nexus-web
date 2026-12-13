@@ -1,3 +1,4 @@
+import { upgradeContent } from "../../supabase/functions/_shared/media.ts";
 import { useCallback, useEffect, useMemo, useRef, useState, type ComponentType } from "react";
 import { useNavigate } from "react-router-dom";
 import { bundledContent, ContentOverrideProvider } from "@/content";
@@ -78,7 +79,7 @@ export default function Editor() {
       setLoadError("");
       try {
         const data = await loadPage(p, me.id);
-        const liveContent = data.liveContent ?? bundledContent(p);
+        const liveContent = upgradeContent(p, data.liveContent) ?? bundledContent(p);
         const local = (() => {
           try {
             return JSON.parse(localStorage.getItem(localKey(p)) ?? "null") as { content: unknown; base: number; at: string } | null;
@@ -88,7 +89,7 @@ export default function Editor() {
         })();
         const serverAt = data.draft ? new Date(data.draft.updated_at).getTime() : 0;
         const useLocal = local && new Date(local.at).getTime() > serverAt;
-        const content = useLocal ? local.content : (data.draft?.content ?? liveContent);
+        const content = upgradeContent(p, useLocal ? local.content : (data.draft?.content ?? liveContent));
         const base = useLocal ? local.base : (data.draft?.base_version ?? data.live?.version ?? 0);
         setDocs((d) => ({
           ...d,
@@ -197,6 +198,10 @@ export default function Editor() {
     localStorage.setItem(localKey(p), JSON.stringify({ content, base, at: new Date().toISOString() }));
     saveTimer.current = window.setTimeout(() => void saveNow(p, content, base), 1200);
   };
+
+  // Async work (picture resolution) applies its result to the newest content, never to a stale copy.
+  const latest = useRef<{ page: PageId; content: unknown; commit: typeof commit }>();
+  latest.current = { page, content: doc?.content, commit };
 
   const canUndo = !!doc && doc.index > 0 && !readOnly;
   const canRedo = !!doc && doc.index < doc.history.length - 1 && !readOnly;
@@ -342,6 +347,10 @@ export default function Editor() {
         showAll,
         readOnly,
         page,
+        apply: (forPage, fn) => {
+          const l = latest.current;
+          if (l && l.page === forPage && l.content !== undefined) l.commit(fn(l.content));
+        },
       }
     : null;
   const statusText = !online ? "Offline · saved on this device" : doc?.saved === "saving" ? "Saving…" : dirty ? "Draft saved · not live yet" : `Live · v${doc?.live?.version ?? 0}`;

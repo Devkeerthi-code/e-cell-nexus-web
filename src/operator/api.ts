@@ -18,9 +18,10 @@ export function client(): SupabaseClient {
 }
 
 /** Calls an operator Edge Function. Errors come back typed: { code, message, ...extra }. */
-export async function callFn<T = Record<string, unknown>>(name: string, body: unknown): Promise<T> {
+export async function callFn<T = Record<string, unknown>>(name: string, body: unknown, signal?: AbortSignal): Promise<T> {
   if (typeof navigator !== "undefined" && !navigator.onLine) throw new OpError("offline", "You're offline. Try again when you reconnect.");
-  const { data, error } = await client().functions.invoke<T>(name, { body: body as Record<string, unknown> });
+  const { data, error } = await client().functions.invoke<T>(name, { body: body as Record<string, unknown>, signal });
+  if (signal?.aborted) throw new OpError("cancelled", "Cancelled.");
   if (error) {
     const ctx = (error as { context?: unknown }).context;
     const parsed = ctx instanceof Response ? ((await ctx.json().catch(() => null)) as { error?: { code: string; message: string } & Record<string, unknown> } | null) : null;
