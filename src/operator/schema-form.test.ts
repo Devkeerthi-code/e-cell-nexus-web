@@ -22,9 +22,10 @@ test("forms are generated from the schemas", () => {
   assert.equal(field(home, "hero", "title").kind, "text");
   assert.deepEqual(field(home, "summit", "startDate"), { kind: "date", optional: false, allowEmpty: true });
   assert.deepEqual(field(home, "summit", "days"), { kind: "number", min: 1, max: 14, optional: false });
-  assert.equal(field(home, "speakers", "items", "photo").kind, "image");
-  const speaker = field(home, "speakers", "items");
-  assert.ok(speaker.kind === "list" && speaker.item.kind === "object" && !speaker.item.fields.some((f) => f.key === "photoAlt"), "alt is edited with its image");
+  assert.equal(field(home, "speakers", "items", "media").kind, "media");
+  assert.equal(field(home, "meta", "image").kind, "media");
+  const photos = field(describe(pageSchemas.gallery), "albums", "photos");
+  assert.ok(photos.kind === "list" && photos.item.kind === "media", "album photos are a list of pictures");
 
   const site = describe(pageSchemas.site);
   assert.equal(field(site, "email").kind, "email");

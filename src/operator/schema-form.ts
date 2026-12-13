@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { IMAGE_KEYS } from "../../supabase/functions/_shared/content-schema.ts";
+import { mediaSchema } from "../../supabase/functions/_shared/content-schema.ts";
 
 // Turns a page's zod schema into a description the editor renders as a form. No per-page form code.
 export type FormNode =
@@ -10,7 +10,7 @@ export type FormNode =
   | { kind: "number"; min: number | null; max: number | null; optional: boolean }
   | { kind: "select"; options: string[]; optional: boolean }
   | { kind: "boolean"; optional: boolean }
-  | { kind: "image"; optional: boolean }
+  | { kind: "media"; optional: boolean }
   | { kind: "fixed"; value: unknown; optional: boolean };
 
 export interface FieldDef {
@@ -34,6 +34,8 @@ const LABELS: Record<string, string> = {
   days: "Number of days",
   startDate: "Starts on",
   meta: "Search & sharing",
+  media: "Picture",
+  image: "Sharing picture",
   q: "Question",
   a: "Answer",
   numeral: "Numeral",
@@ -64,16 +66,13 @@ export function describe(schema: z.ZodTypeAny, key = "", optional = false): Form
   if (schema instanceof z.ZodDefault) return describe(schema._def.innerType, key, optional);
   if (schema instanceof z.ZodEffects) return describe(schema._def.schema, key, optional);
 
+  // A picture is edited as one unit (source, alt text, focal point), never field by field.
+  if (schema === mediaSchema) return { kind: "media", optional };
   if (schema instanceof z.ZodObject) {
     const shape = schema.shape as Record<string, z.ZodTypeAny>;
     const keys = Object.keys(shape);
     const fields: FieldDef[] = [];
-    for (const k of keys) {
-      // `<image>Alt` is edited together with its image.
-      if (k.endsWith("Alt") && (IMAGE_KEYS as readonly string[]).includes(k.slice(0, -3)) && keys.includes(k.slice(0, -3))) continue;
-      const node = (IMAGE_KEYS as readonly string[]).includes(k) && keys.includes(`${k}Alt`) ? ({ kind: "image", optional: true } as const) : describe(shape[k], k);
-      fields.push({ key: k, label: humanize(k), node });
-    }
+    for (const k of keys) fields.push({ key: k, label: humanize(k), node: describe(shape[k], k) });
     return { kind: "object", fields, optional };
   }
   if (schema instanceof z.ZodArray) {
@@ -125,8 +124,8 @@ export function blankFor(node: FormNode): unknown {
       return false;
     case "fixed":
       return node.value;
-    case "image":
-      return undefined;
+    case "media":
+      return node.optional ? undefined : { source: { kind: "none" }, alt: "" };
     default:
       return "";
   }

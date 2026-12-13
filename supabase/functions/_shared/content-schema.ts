@@ -12,12 +12,64 @@ const long = z.string().trim().min(1).max(LIMITS.long);
 export const httpsUrl = z.string().trim().url().startsWith("https://", "Use a full link that starts with https://");
 const optionalUrl = httpsUrl.optional();
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Use YYYY-MM-DD");
-// Every image sits next to `<key>Alt`; validation requires the alt text whenever the image is set.
-const image = optionalUrl;
-const alt = z.string().trim().max(LIMITS.short).optional();
-export const IMAGE_KEYS = ["photo", "logo", "cover", "image", "poster"] as const;
 
-export const metaSchema = z.object({ title: text, description: long });
+// ---- Pictures --------------------------------------------------------------------------------------------
+// Every picture on the site is one `media` value. Operators pick the source; the server resolves it into
+// files in our own `media` bucket and fills `resolved` (never typed by hand, and overwritten on every save).
+export const INSTAGRAM_POST = /^https:\/\/(?:www\.)?(?:instagram\.com|instagr\.am)\/(?:[A-Za-z0-9_.]+\/)?(?:p|reel|reels|tv)\/([A-Za-z0-9_-]{5,40})\/?(?:[?#].*)?$/;
+export const DRIVE_ALBUM = /^https:\/\/(?:drive\.google\.com\/(?:drive\/(?:u\/\d+\/)?folders\/|open\?id=)([A-Za-z0-9_-]{10,80})|photos\.google\.com\/(?:u\/\d+\/)?(?:share|album)\/[A-Za-z0-9_-]+|photos\.app\.goo\.gl\/[A-Za-z0-9]+)/;
+// Upload asset ids are storage paths written by upload-image: content/<page>/<uuid>.<ext>
+export const ASSET_ID = /^content\/[a-z]+\/[0-9a-f-]{36}\.(?:jpg|png|webp)$/;
+const assetId = z.string().regex(ASSET_ID, "Upload the image again.");
+
+export const mediaSourceSchema = z.discriminatedUnion("kind", [
+  z.object({ kind: z.literal("upload"), assetId }),
+  z.object({ kind: z.literal("instagram"), url: z.string().trim().regex(INSTAGRAM_POST, "Use a link to an Instagram post or reel.") }),
+  z.object({ kind: z.literal("drive-album"), url: z.string().trim().regex(DRIVE_ALBUM, "Use a Google Drive folder or Google Photos album link."), coverAssetId: assetId.optional() }),
+  z.object({ kind: z.literal("logo"), assetId }),
+  z.object({ kind: z.literal("none") }),
+]);
+
+export const mediaStatuses = ["ok", "stale", "gone", "error"] as const;
+export const resolvedMediaSchema = z.object({
+  // srcset strings ("<url> 320w, <url> 640w") pointing only at our own bucket. Absent when only an embed is possible.
+  srcset: z.object({ avif: z.string(), webp: z.string(), jpg: z.string() }).optional(),
+  width: z.number().int().min(1).max(10000),
+  height: z.number().int().min(1).max(10000),
+  blurDataURL: z.string().max(2000).default(""),
+  dominantColor: z.string().regex(/^#[0-9a-f]{6}$/i).default("#141414"),
+  kind: z.enum(["image", "video-poster", "carousel", "embed"]),
+  videoUrl: z.string().optional(),
+  caption: z.string().max(2200).optional(),
+  postedAt: z.string().optional(),
+  permalink: z.string().optional(),
+  count: z.number().int().min(0).optional(),
+  suggestedAlt: z.string().max(LIMITS.short).default(""),
+  focal: z.object({ x: z.number().min(0).max(1), y: z.number().min(0).max(1) }).optional(),
+  resolvedAt: z.string(),
+  sourceHash: z.string().regex(/^[0-9a-f]{64}$/),
+  status: z.enum(mediaStatuses),
+  // Short machine reason for operators (e.g. "not_public", "token_expired"). Never shown to visitors.
+  reason: z.string().max(80).optional(),
+});
+
+export const mediaSchema = z.object({
+  source: mediaSourceSchema,
+  alt: z.string().trim().max(LIMITS.short).default(""),
+  focal: z.object({ x: z.number().min(0).max(1), y: z.number().min(0).max(1) }).optional(),
+  // Logos only: show the logo in its own colours instead of monochrome cream.
+  brandColor: z.boolean().optional(),
+  resolved: resolvedMediaSchema.optional(),
+});
+const media = mediaSchema.optional();
+
+export type MediaSource = z.infer<typeof mediaSourceSchema>;
+export type ResolvedMedia = z.infer<typeof resolvedMediaSchema>;
+export type Media = z.infer<typeof mediaSchema>;
+export type MediaStatus = (typeof mediaStatuses)[number];
+
+// `image` is the page's Open Graph picture (shared links).
+export const metaSchema = z.object({ title: text, description: long, image: media });
 const link = z.object({ label: text, href: text });
 
 export const siteSchema = z.object({
@@ -77,14 +129,14 @@ export const homeSchema = z.object({
     title: text,
     hint: long,
     items: z
-      .array(z.object({ numeral: text, year: text, title: text, description: long }))
+      .array(z.object({ numeral: text, year: text, title: text, description: long, media }))
       .length(6, "The chronometer dial needs exactly 6 milestones"),
   }),
   startups: z.object({
     kicker: text,
     title: text,
     items: z
-      .array(z.object({ name: text, sector: text, stat: text, blurb: long, founded: text, logo: image, logoAlt: alt }))
+      .array(z.object({ name: text, sector: text, stat: text, blurb: long, founded: text, media }))
       .min(1)
       .max(12),
   }),
@@ -92,7 +144,7 @@ export const homeSchema = z.object({
     kicker: text,
     title: text,
     allLink: link,
-    items: z.array(z.object({ name: text, role: text, photo: image, photoAlt: alt })).max(40),
+    items: z.array(z.object({ name: text, role: text, media })).max(40),
   }),
   team: z.object({
     kicker: text,
@@ -101,9 +153,9 @@ export const homeSchema = z.object({
     hubTitle: text,
     hubAccent: text,
     hubCaption: text,
-    items: z.array(z.object({ name: text, role: text, blurb: long })).min(1).max(10),
+    items: z.array(z.object({ name: text, role: text, blurb: long, media })).min(1).max(10),
   }),
-  sponsors: z.object({ kicker: text, cardLabel: text, items: z.array(text).max(60), cta: link }),
+  sponsors: z.object({ kicker: text, cardLabel: text, items: z.array(z.object({ name: text, url: optionalUrl, media })).max(60), cta: link }),
   contact: z.object({ line1: text, line2: text, primaryCta: link, secondaryCta: link }),
 });
 
@@ -115,8 +167,7 @@ export const eventsSchema = z.object({
   title: text,
   lead: long,
   flagship: z.object({
-    poster: image,
-    posterAlt: alt,
+    media,
     posterLabel: text,
     badge: text,
     title: text,
@@ -142,6 +193,7 @@ export const eventsSchema = z.object({
         title: text,
         blurb: long,
         url: optionalUrl,
+        media,
       }),
     )
     .max(60),
@@ -175,6 +227,7 @@ export const programsSchema = z.object({
               who: text,
               fee: text,
               cta: text,
+              media,
             }),
           )
           .max(12),
@@ -238,7 +291,7 @@ export const gallerySchema = z.object({
     kicker: text,
     note: long,
     posts: z
-      .array(z.object({ kind: z.enum(["Reel", "Post"]), url: httpsUrl, caption: long, date: text, image: image, imageAlt: alt }))
+      .array(z.object({ kind: z.enum(["Reel", "Post"]), url: httpsUrl, caption: long, date: text, media }))
       .max(12),
   }),
   albumsTitle: text,
@@ -251,9 +304,8 @@ export const gallerySchema = z.object({
         date: text,
         count: text,
         url: optionalUrl,
-        cover: image,
-        coverAlt: alt,
-        photos: z.array(httpsUrl).max(60).default([]),
+        media,
+        photos: z.array(mediaSchema).max(60).default([]),
       }),
     )
     .max(40),
@@ -268,9 +320,9 @@ export const kitSchema = z.object({
   accent: text,
   lead: long,
   featured: z
-    .object({ label: text, title: text, description: long, meta: text, url: httpsUrl, image: image, imageAlt: alt })
+    .object({ label: text, title: text, description: long, meta: text, url: httpsUrl, media })
     .optional(),
-  blogs: z.array(z.object({ category: text, title: text, url: httpsUrl, meta: text })).max(50),
+  blogs: z.array(z.object({ category: text, title: text, url: httpsUrl, meta: text, media })).max(50),
   resourceGroups: z.array(
     z.object({ title: text, description: long, items: z.array(z.object({ title: text, format: text })) }),
   ),
@@ -279,7 +331,7 @@ export const kitSchema = z.object({
     .max(50),
   postOpportunityLabel: text,
   oppsEmptyText: long,
-  mentors: z.array(z.object({ name: text, role: text, tags: z.array(text).max(8), photo: image, photoAlt: alt })).max(30),
+  mentors: z.array(z.object({ name: text, role: text, tags: z.array(text).max(8), media })).max(30),
   newsletter: z.object({ title: text, text: long, success: long, issuesTitle: text, issues: z.array(text) }),
 });
 

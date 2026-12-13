@@ -1,5 +1,5 @@
 import type { ZodIssue } from "zod";
-import { IMAGE_KEYS } from "./content-schema.ts";
+import { walkMedia } from "./media.ts";
 import { pageSchemas, type PageId } from "./pages.ts";
 
 export type Path = (string | number)[];
@@ -69,21 +69,14 @@ export function friendlyMessage(issue: ZodIssue, root: unknown): string {
   }
 }
 
-function altIssues(value: unknown, path: Path, out: Issue[]): void {
-  if (Array.isArray(value)) {
-    value.forEach((v, i) => altIssues(v, [...path, i], out));
-    return;
-  }
-  if (!value || typeof value !== "object") return;
-  const obj = value as Record<string, unknown>;
-  for (const key of IMAGE_KEYS) {
-    const src = obj[key];
-    const altText = obj[`${key}Alt`];
-    if (typeof src === "string" && src.trim() && !(typeof altText === "string" && altText.trim())) {
-      out.push({ path: [...path, `${key}Alt`], message: "Add alt text so screen readers can describe this image." });
+// Uploaded pictures need alt text before they go live. Instagram and album pictures get a suggested alt text
+// from the resolver instead (Media health lists any that are still missing one).
+function altIssues(value: unknown, out: Issue[]): void {
+  walkMedia(value, ({ media, path }) => {
+    if ((media.source.kind === "upload" || media.source.kind === "logo") && !media.alt?.trim()) {
+      out.push({ path: [...path, "alt"], message: "Add alt text so screen readers can describe this image." });
     }
-  }
-  for (const [k, v] of Object.entries(obj)) altIssues(v, [...path, k], out);
+  });
 }
 
 export type ValidationResult<P extends PageId> =
@@ -95,7 +88,7 @@ export function validateContent<P extends PageId>(page: P, content: unknown): Va
   const issues: Issue[] = [];
   const parsed = pageSchemas[page].safeParse(content);
   if (!parsed.success) for (const i of parsed.error.issues) issues.push({ path: i.path, message: friendlyMessage(i, content) });
-  altIssues(content, [], issues);
+  altIssues(content, issues);
   if (issues.length || !parsed.success) return { ok: false, issues };
   return { ok: true, data: parsed.data as import("zod").infer<(typeof pageSchemas)[P]>, issues: [] };
 }

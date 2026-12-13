@@ -66,12 +66,15 @@ test("validation: ticker 'until' must come after 'from'", () => {
   assert.equal(validateContent("site", s).ok, true);
 });
 
-test("validation: an image needs alt text", () => {
-  const h = clone(home);
-  h.speakers.items[0].photo = "https://example.org/kk.jpg";
-  assert.equal(messages(validateContent("home", h))["speakers.items.0.photoAlt"], "Add alt text so screen readers can describe this image.");
-  h.speakers.items[0].photoAlt = "KK singing on stage";
+test("validation: an uploaded image needs alt text", () => {
+  const h = clone(home) as unknown as { speakers: { items: Record<string, unknown>[] } };
+  h.speakers.items[0].media = { source: { kind: "upload", assetId: "content/home/00000000-0000-4000-8000-000000000001.jpg" }, alt: "" };
+  assert.equal(messages(validateContent("home", h))["speakers.items.0.media.alt"], "Add alt text so screen readers can describe this image.");
+  (h.speakers.items[0].media as { alt: string }).alt = "KK singing on stage";
   assert.equal(validateContent("home", h).ok, true);
+  // A third-party image link isn't a picture source at all: the site never hot-links.
+  h.speakers.items[0].media = { source: { kind: "upload", assetId: "https://example.org/kk.jpg" }, alt: "KK" };
+  assert.equal(validateContent("home", h).ok, false);
 });
 
 test("warnings: pasted HTML and past dates never block", () => {
