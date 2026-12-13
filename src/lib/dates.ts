@@ -17,8 +17,8 @@ export type Countdown =
   | { state: "during" }
   | { state: "after" };
 
-// Events open at 09:00 IST (03:30 UTC) on the start date.
-const START_OFFSET_MS = 3.5 * 3_600_000;
+// Events start at 00:00 IST on the start date (18:30 UTC the day before). Every date on the site is IST.
+const START_OFFSET_MS = -5.5 * 3_600_000;
 
 export function getCountdown(startDate: string, days: number, now: number): Countdown {
   const day = parseIsoDay(startDate);
@@ -69,4 +69,39 @@ export function isPastEvent(fallback: "upcoming" | "past", startDate: string | u
   const day = startDate ? parseIsoDay(startDate) : null;
   if (day === null) return fallback === "past";
   return now >= day + days * DAY_MS - 5.5 * 3_600_000;
+}
+
+const icsText = (s: string) => s.replace(/[\\;,]/g, (c) => `\\${c}`).replace(/\r?\n/g, "\\n");
+
+/**
+ * An all-day calendar file for Apple Calendar and Outlook. All-day dates carry no timezone, so they are the IST
+ * dates whatever the visitor's own timezone. The end date is exclusive, like Google's.
+ */
+export function icsFile(title: string, startDate: string, days: number, location: string, url = ""): string | null {
+  const start = parseIsoDay(startDate);
+  if (start === null) return null;
+  const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+  return [
+    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//E-Cell RVCE//Events//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+    "BEGIN:VEVENT",
+    `UID:${compact(start)}-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}@ecell-rvce`,
+    `DTSTAMP:${stamp}`,
+    `DTSTART;VALUE=DATE:${compact(start)}`,
+    `DTEND;VALUE=DATE:${compact(start + Math.max(1, days) * DAY_MS)}`,
+    `SUMMARY:${icsText(title)}`,
+    `LOCATION:${icsText(location)}`,
+    ...(url ? [`URL:${url}`] : []),
+    "END:VEVENT", "END:VCALENDAR", "",
+  ].join("\r\n");
+}
+
+/** Starts a download of an .ics file in the browser. */
+export function downloadIcs(name: string, ics: string): void {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
+  a.download = `${name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "event"}.ics`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }

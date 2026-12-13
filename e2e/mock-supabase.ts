@@ -10,7 +10,7 @@ export async function mockSupabase(page: Page, role: Role, scopes?: string[]) {
   // Hermetic: no real network for fonts.
   await page.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.fulfill({ status: 200, contentType: "text/css", body: "" }));
   // Top window only: embedded frames (e.g. a blocked Instagram embed) have no storage access.
-  await page.addInitScript((s) => window === window.top && localStorage.setItem("sb-e2e-auth-token", JSON.stringify(s)), backend.session());
+  await page.addInitScript((s) => globalThis === (globalThis as unknown as { top: unknown }).top && localStorage.setItem("sb-e2e-auth-token", JSON.stringify(s)), backend.session());
 
   await page.route(`${SUPABASE}/**`, async (route) => {
     const req = route.request();

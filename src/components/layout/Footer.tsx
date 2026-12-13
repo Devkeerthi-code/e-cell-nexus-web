@@ -1,8 +1,11 @@
 import { usePageContent } from "@/content";
 import { SmartLink } from "@/components/SmartLink";
+import { useToast } from "@/components/Toast";
+import { copyText } from "@/lib/clipboard";
 
 export function Footer() {
   const site = usePageContent("site");
+  const toast = useToast();
   const socials = [
     { label: "Instagram", href: site.socials.instagram },
     { label: "LinkedIn", href: site.socials.linkedin },
@@ -27,9 +30,19 @@ export function Footer() {
               ))}
               <span className="block">{site.facultyCoordinator}</span>
             </address>
-            <a href={`mailto:${site.email}`} className="mt-2.5 inline-block text-gold">
-              {site.email}
-            </a>
+            <span className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1">
+              <a href={`mailto:${site.email}`} className="text-gold">
+                {site.email}
+              </a>
+              <button
+                type="button"
+                onClick={async () => toast((await copyText(site.email)) ? { text: `Copied ${site.email}` } : { text: "Couldn't copy — select the address instead.", tone: "error" })}
+                className="min-h-11 cursor-pointer border-0 bg-transparent p-0 text-sm text-muted underline active:text-cream"
+                aria-label={`Copy ${site.email}`}
+              >
+                Copy
+              </button>
+            </span>
           </div>
           {site.footerColumns.map((col) => (
             <nav key={col.title} aria-label={col.title} className="flex flex-col gap-2.5">

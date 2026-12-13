@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import type { HomeContent } from "@/content/schema";
 import { formatDateRange, getCountdown, type Countdown } from "@/lib/dates";
 import { SmartLink } from "@/components/SmartLink";
+import { EventActions } from "@/components/EventActions";
 
 const LABEL: Record<Countdown["state"], string> = {
   none: "DATES ANNOUNCED SOON",
@@ -55,6 +56,11 @@ export function Summit({ summit }: { summit: HomeContent["summit"] }) {
               {summit.secondaryCta.label}
             </SmartLink>
           </div>
+          {cd.state === "before" && (
+            <div className="mt-4 flex flex-wrap gap-2.5">
+              <EventActions dark title={summit.title} iso={summit.startDate} days={summit.days} location={summit.location} url={`${window.location.origin}/#summit`} />
+            </div>
+          )}
         </div>
         <div className="min-w-0 flex-[1_1_340px]">
           <div role="timer" aria-live="off" aria-label={`Countdown to ${summit.title}`}>

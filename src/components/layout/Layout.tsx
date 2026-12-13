@@ -3,6 +3,7 @@ import { Outlet, useLocation } from "react-router-dom";
 import { Nav } from "./Nav";
 import { Footer } from "./Footer";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
+import { ToastProvider } from "@/components/Toast";
 
 /** Shared shell for every route: nav, page, footer and the credit line. */
 export default function Layout() {
@@ -16,6 +17,7 @@ export default function Layout() {
   }, [pathname, hash]);
 
   return (
+    <ToastProvider>
     <div className="relative flex min-h-screen flex-col">
       <a
         href="#main"
@@ -32,5 +34,6 @@ export default function Layout() {
       </main>
       <Footer />
     </div>
+    </ToastProvider>
   );
 }

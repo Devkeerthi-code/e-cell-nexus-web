@@ -2,10 +2,13 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { usePageContent } from "@/content";
 import { eventKinds } from "@/content/schema";
-import { googleCalendarUrl, isPastEvent } from "@/lib/dates";
+import { isPastEvent } from "@/lib/dates";
 import { usePageMeta } from "@/lib/usePageMeta";
 import { PageHeader } from "@/components/PageHeader";
 import { SmartImage } from "@/components/SmartImage";
+import { EventActions } from "@/components/EventActions";
+
+const eventId = (title: string) => `event-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
 import { SmartLink } from "@/components/SmartLink";
 
 const KINDS = ["All", ...eventKinds] as const;
@@ -92,9 +95,8 @@ export default function Events() {
         <ul className="m-0 mt-8 list-none border-t border-line p-0">
           {list.map((e) => {
             const upcoming = when === "upcoming";
-            const cal = upcoming && e.iso ? googleCalendarUrl(`${e.title} · E-Cell RVCE`, e.iso, e.days, "RV College of Engineering, Bengaluru") : null;
             return (
-              <li key={`${e.title}-${e.month}`} className="flex flex-wrap items-center gap-x-8 gap-y-[18px] border-b border-line py-[26px]">
+              <li key={`${e.title}-${e.month}`} id={eventId(e.title)} className="scroll-mt-28 flex flex-wrap items-center gap-x-8 gap-y-[18px] border-b border-line py-[26px]">
                 <div className="min-w-24">
                   <div className="font-display text-[52px] leading-[0.85] text-gold">{e.day}</div>
                   <div className="mt-1 text-[13px] font-bold tracking-[0.12em] text-muted">{e.month}</div>
@@ -124,11 +126,7 @@ export default function Events() {
                       Registration opens soon
                     </SmartLink>
                   )}
-                  {cal && (
-                    <SmartLink href={cal} className="btn-sm btn-outline" aria-label={`Add ${e.title} to Google Calendar`}>
-                      + Calendar
-                    </SmartLink>
-                  )}
+                  {upcoming && <EventActions title={e.title} iso={e.iso} days={e.days} location={e.where} url={`${window.location.origin}/events#${eventId(e.title)}`} />}
                 </div>
               </li>
             );

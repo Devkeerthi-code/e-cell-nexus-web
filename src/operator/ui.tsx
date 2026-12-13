@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { OpError } from "./api";
 import { totpFactorId, verifyCode } from "./mfa";
 
@@ -143,49 +143,8 @@ export function Banner({ tone, children }: { tone: "warn" | "alarm" | "info"; ch
   );
 }
 
-// Toasts: one at a time, optional Undo.
-interface Toast {
-  text: string;
-  undo?: () => void;
-  tone?: "ok" | "error";
-}
-const ToastContext = createContext<(t: Toast) => void>(() => undefined);
-// eslint-disable-next-line react-refresh/only-export-components -- the hook belongs with its provider
-export const useToast = () => useContext(ToastContext);
-
-export function ToastProvider({ children }: { children: ReactNode }) {
-  const [toast, setToast] = useState<Toast | null>(null);
-  const timer = useRef<number>();
-  const show = useCallback((t: Toast) => {
-    setToast(t);
-    window.clearTimeout(timer.current);
-    timer.current = window.setTimeout(() => setToast(null), t.undo ? 8000 : 4000);
-  }, []);
-  return (
-    <ToastContext.Provider value={show}>
-      {children}
-      <div aria-live="polite" className="pointer-events-none fixed bottom-6 left-1/2 z-[70] -translate-x-1/2">
-        {toast && (
-          <div className={`pointer-events-auto flex items-center gap-4 rounded-full px-5 py-3 text-sm font-medium shadow-lg ${toast.tone === "error" ? "bg-alarm text-danger" : "bg-cream text-graphite"}`}>
-            <span>{toast.text}</span>
-            {toast.undo && (
-              <button
-                type="button"
-                onClick={() => {
-                  toast.undo?.();
-                  setToast(null);
-                }}
-                className="cursor-pointer border-0 bg-transparent p-0 font-bold text-inherit underline"
-              >
-                Undo
-              </button>
-            )}
-          </div>
-        )}
-      </div>
-    </ToastContext.Provider>
-  );
-}
+// eslint-disable-next-line react-refresh/only-export-components -- re-export of the shared toast
+export { ToastProvider, useToast } from "@/components/Toast";
 
 export function OperatorBadge({ children = "OPERATOR" }: { children?: ReactNode }) {
   return <span className="rounded-full bg-gold px-2.5 py-1 text-[11px] font-bold tracking-[0.12em] text-graphite">{children}</span>;
