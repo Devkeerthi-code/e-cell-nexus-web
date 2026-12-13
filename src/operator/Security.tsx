@@ -2,6 +2,8 @@ import { useCallback, useEffect, useId, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { PAGE_IDS, PAGE_NAMES, scopeLabel, type PageId, type Role } from "../../supabase/functions/_shared/pages.ts";
 import { callFn, OpError, rpcRead } from "./api";
+import { InstagramBanner, MediaHealth } from "./MediaHealth";
+import { useMediaOverview } from "./media-text";
 import { useOperator } from "./session";
 import { Banner, ConfirmModal, OperatorBadge, useToast } from "./ui";
 import { ago } from "./format";
@@ -47,6 +49,7 @@ export default function Security() {
   const [busy, setBusy] = useState(false);
   const [confirm, setConfirm] = useState<{ title: string; text: string; cta: string; run: () => Promise<void> } | null>(null);
   const [chain, setChain] = useState<string>("");
+  const media = useMediaOverview();
 
   const reload = useCallback(async () => {
     try {
@@ -92,6 +95,7 @@ export default function Security() {
           <Link to="/operator/submissions">Form submissions</Link>
         </nav>
       </header>
+      <InstagramBanner overview={media} />
       {frozen && <Banner tone="alarm">Editing is frozen for every operator. The live site is untouched; nobody can save, publish or rewind until a convener unfreezes it.</Banner>}
 
       <main id="main" className="mx-auto flex max-w-[1100px] flex-col gap-12 px-5 py-10">
@@ -113,6 +117,11 @@ export default function Security() {
             {frozen ? "Unfreeze editing" : "Freeze all editing"}
           </button>
         </section>
+
+        <Section title="Media health">
+          <p className="m-0 mb-4 max-w-[640px] text-muted">Pictures on the live site that need someone: deleted or private posts, failed fetches, private albums, missing alt text, and anything still on the designed fallback.</p>
+          <MediaHealth />
+        </Section>
 
         <Section title="Operators">
           <div className="grid gap-4 md:grid-cols-2">

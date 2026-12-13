@@ -11,8 +11,10 @@ import Kit from "@/pages/Kit";
 import Faq from "@/pages/Faq";
 import Join from "@/pages/Join";
 import { Footer } from "@/components/layout/Footer";
-import { canEditPage, PAGE_IDS, PAGE_NAMES, pageSchemas, type PageId } from "../../supabase/functions/_shared/pages.ts";
+import { canEditPage, isPageId, PAGE_IDS, PAGE_NAMES, pageSchemas, type PageId } from "../../supabase/functions/_shared/pages.ts";
 import { contentWarnings, pathKey, validateContent } from "../../supabase/functions/_shared/validate.ts";
+import { InstagramBanner } from "./MediaHealth";
+import { useMediaOverview } from "./media-text";
 import { callFn, loadPage, myDraftPages, OpError, operatorNames, versionContent, type ReviewRow, type VersionRow } from "./api";
 import { describe } from "./schema-form";
 import { Field, type FormCtx } from "./Field";
@@ -50,7 +52,12 @@ export default function Editor() {
   const toast = useToast();
   const navigate = useNavigate();
   const me = op!;
-  const [page, setPage] = useState<PageId>(() => (me.role === "convener" ? "home" : (me.scopes[0] ?? "home")));
+  // `?page=gallery#sec-albums` (from Media health) opens that page at that section.
+  const [page, setPage] = useState<PageId>(() => {
+    const asked = new URLSearchParams(window.location.search).get("page");
+    if (isPageId(asked) && canEditPage(me, asked)) return asked;
+    return me.role === "convener" ? "home" : (me.scopes[0] ?? "home");
+  });
   const [docs, setDocs] = useState<Partial<Record<PageId, Doc>>>({});
   const [loadError, setLoadError] = useState("");
   const [online, setOnline] = useState(() => navigator.onLine);
@@ -68,6 +75,12 @@ export default function Editor() {
   const saveTimer = useRef<number>();
 
   const doc = docs[page];
+  const mediaOverview = useMediaOverview(); // null for editors: the renewal banner is for conveners only
+  // Opened from Media health with #sec-…: jump there once the page has loaded.
+  useEffect(() => {
+    if (!doc || !window.location.hash.startsWith("#sec-")) return;
+    document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
+  }, [!!doc]); // eslint-disable-line react-hooks/exhaustive-deps
   const frozen = me.settings.freeze;
   const inScope = canEditPage(me, page);
   const readOnly = !inScope || frozen || (lock !== null && !lock.mine) || !!previewOverride;
@@ -400,6 +413,7 @@ export default function Editor() {
         </div>
       </header>
 
+      {isConvener && <InstagramBanner overview={mediaOverview} />}
       {!online && <Banner tone="warn">You're offline. Edits stay saved on this device and sync when you reconnect. Publishing is paused.</Banner>}
       {frozen && <Banner tone="alarm">Editing is frozen by a convener. Nothing can be saved or published until it's unfrozen.</Banner>}
       {remainingMs !== null && remainingMs < 2 * 60_000 && (

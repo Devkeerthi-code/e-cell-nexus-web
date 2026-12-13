@@ -181,3 +181,38 @@ test("unknown pages show the designed 404 with a way back", async ({ page }) => 
   await expect(page).toHaveURL(/\/faq$/);
   expect(errors).toEqual([]);
 });
+
+test("pictures: Instagram links become sources automatically; the field shows source, status and fixes", async ({ page }) => {
+  const errors = watchConsole(page);
+  const state = await mockSupabase(page, "convener");
+  await page.route(/instagram\.com/, (r) => r.abort());
+  await page.goto("/operator?page=kit");
+  await expect(page.getByRole("heading", { level: 1, name: "Resource Kit" })).toBeVisible();
+  const blogs = page.getByRole("group", { name: "Blogs", exact: true });
+  await blogs.locator("button[aria-expanded]").first().click();
+  const field = blogs.getByRole("group", { name: "Picture" }).first();
+  // The blog card's Instagram link was turned into its picture source without pasting it again.
+  await expect(field.getByLabel("Where the picture comes from")).toHaveValue("instagram");
+  await expect(field.getByText("From Instagram post")).toBeVisible();
+  // Refresh asks the resolver; without a token it explains what the site shows instead.
+  await field.getByRole("button", { name: "Refresh" }).click();
+  await expect(field.getByText("Instagram isn't connected yet, so the site shows Instagram's own embed.")).toBeVisible();
+  expect(state.calls.some((c) => c.fn === "resolve-media")).toBe(true);
+  // A link to anything but Instagram is refused before it reaches the server.
+  await field.getByLabel("Instagram post or reel link").fill("https://evil.example/p/abc");
+  await field.getByLabel("Instagram post or reel link").blur();
+  await expect(field.getByText(/Paste a link to an Instagram post or reel/)).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("media health and the Instagram renewal banner on the Security page", async ({ page }) => {
+  const errors = watchConsole(page);
+  const state = await mockSupabase(page, "convener");
+  state.media.instagram = "needs_renewal";
+  await page.goto("/operator/security");
+  await expect(page.getByRole("alert").filter({ hasText: "Instagram connection needs renewing" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Media health" })).toBeVisible();
+  // Nothing published in the mock yet: an honest "nothing to fix".
+  await expect(page.getByText(/Nothing to fix|Checking every picture/)).toBeVisible();
+  expect(errors).toEqual([]);
+});

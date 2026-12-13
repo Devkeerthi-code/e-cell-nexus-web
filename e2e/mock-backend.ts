@@ -2,6 +2,10 @@
 // Used by the Playwright tests (e2e/mock-supabase.ts) and by the local demo server (scripts/demo-server.ts).
 // It is NOT a security boundary: it trusts the client and checks nothing a real attacker couldn't fake.
 
+import { createHash } from "node:crypto";
+import { canonicalSource, instagramShortcode } from "../supabase/functions/_shared/media.ts";
+import type { MediaSource } from "../supabase/functions/_shared/content-schema.ts";
+
 export type Role = "convener" | "editor";
 
 export interface MockRequest {
@@ -68,6 +72,7 @@ export function createMockBackend(initial: Identity) {
   const log: { id: number; at: string; actor_email: string | null; action: string; target: string | null; ip: string | null; hash: string }[] = [];
   const calls: { fn: string; body: unknown }[] = [];
   let stepUps = 0;
+  const media = { instagram: "ok" as "ok" | "needs_renewal" | "unknown" };
 
   const audit = (action: string, target: string | null = null) =>
     log.unshift({ id: log.length + 1, at: iso(), actor_email: me.email, action, target, ip: "127.0.0.1", hash: (log.length + 1).toString(16).padStart(8, "0") + "c0ffee00" });
@@ -167,6 +172,15 @@ export function createMockBackend(initial: Identity) {
         log: log.slice(0, 100),
       });
     }
+    if (path === "/rest/v1/rpc/get_live_page") {
+      const page = (body as { p_page?: string }).p_page ?? "";
+      const v = versions.find((x) => x.id === live[page]);
+      return ok(v ? { version: v.version, content: v.content, media: {} } : null);
+    }
+    if (path === "/rest/v1/rpc/media_overview") {
+      if (me.role !== "convener") return ok(null);
+      return ok({ instagram: { status: media.instagram, at: iso() }, counts: {} });
+    }
     if (path === "/rest/v1/page_versions") {
       const id = eq("id");
       const page = eq("page");
@@ -251,6 +265,15 @@ export function createMockBackend(initial: Identity) {
         else submissions.push({ id: `f-${++seq}`, form: String(body.form), data: body.data as Record<string, string>, created_at: iso() });
         return ok({ ok: true });
       }
+      case "resolve-media": {
+        // The demo has no Instagram token or Drive key: it answers the way the real resolver does without them.
+        const source = body.source as MediaSource;
+        const sourceHash = createHash("sha256").update(canonicalSource(source)).digest("hex");
+        const base = { width: 4, height: 5, blurDataURL: "", dominantColor: "#141414", kind: "image", suggestedAlt: "", resolvedAt: iso(), sourceHash };
+        if (source?.kind === "instagram" && instagramShortcode(source.url)) return ok({ ok: true, resolved: { ...base, status: "error", reason: "no_token" } });
+        if (source?.kind === "drive-album") return ok({ ok: true, resolved: { ...base, status: "error", reason: "not_public" } });
+        return ok({ ok: true, resolved: { ...base, status: "error", reason: "processing_failed" } });
+      }
       case "instagram-feed":
         return ok({ posts: null, fallback: true });
       default:
@@ -273,6 +296,7 @@ export function createMockBackend(initial: Identity) {
       calls,
       drafts,
       settings,
+      media,
       get stepUps() {
         return stepUps;
       },

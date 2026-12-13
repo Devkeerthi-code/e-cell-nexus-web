@@ -1,4 +1,6 @@
+import { useEffect, useState } from "react";
 import type { Media } from "@/content/schema";
+import { rpcRead } from "./api";
 import { istDate } from "../../supabase/functions/_shared/media.ts";
 
 /** Human source line: "From Instagram post · 8 Jun 2026", "Uploaded", "Fallback". */
@@ -41,5 +43,19 @@ export function statusLine(m: Media | undefined, busy: boolean): { tone: "ok" | 
   if (r.status === "stale") return { tone: "warn", text: `Showing the last good copy. ${REASONS[r.reason ?? ""] ?? "The last refresh failed."}` };
   if (r.status === "gone") return { tone: "error", text: "The post was deleted or made private — the designed fallback is shown." };
   return { tone: "error", text: REASONS[r.reason ?? ""] ?? "We couldn't fetch this picture. Try Refresh, or replace it with an upload." };
+}
+
+
+export interface MediaOverview {
+  instagram: { status: "ok" | "needs_renewal" | "unknown"; at?: string };
+  counts: Record<string, number>;
+}
+
+export function useMediaOverview(): MediaOverview | null {
+  const [o, setO] = useState<MediaOverview | null>(null);
+  useEffect(() => {
+    rpcRead<MediaOverview | null>("media_overview").then(setO, () => setO(null));
+  }, []);
+  return o;
 }
 
