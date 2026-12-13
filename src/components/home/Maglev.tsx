@@ -178,7 +178,7 @@ export function Maglev({ startups }: { startups: HomeContent["startups"] }) {
               <p className="m-0 text-[15px] leading-[1.55] text-muted">{s.blurb}</p>
               <div className="mt-auto flex items-end justify-between border-t border-line pt-3.5">
                 <div>
-                  <div className="text-xs font-bold tracking-[0.1em] text-muted">FOUNDED</div>
+                  <div className="text-xs font-bold tracking-[0.1em] text-muted">{startups.metaLabel}</div>
                   <div className="mt-1 text-sm">{s.founded}</div>
                 </div>
                 <div className="font-display text-[28px] leading-none text-gold">{s.stat}</div>

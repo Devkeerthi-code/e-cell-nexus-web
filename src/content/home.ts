@@ -38,7 +38,7 @@ const home = {
     title: "A chronometer of everything we have built",
     hint: "Drag the dial, use the arrow keys, or keep scrolling — it locks onto each milestone.",
     items: [
-      { numeral: "I", year: "[Year]", title: "E-Cell RVCE is founded", description: "[Who started the cell, in which year, with which faculty mentor.]" },
+      { numeral: "I", year: "2007", title: "E-Cell RVCE is founded", description: "In April 2007 the Entrepreneurship Development Cell is set up at RVCE. In 2009 RVCE wins the NITIE award for Best College for Entrepreneurial Education, and in January 2016 the first E-Summit is held." },
       { numeral: "II", year: "2018", title: "E-Summit ’18 · Manifesting Millennials", description: "E-Summit grows into one of Bengaluru’s best-known college fests, mixing techno-entrepreneurial competitions with cultural nights." },
       { numeral: "III", year: "2022", title: "E-Summit 2022", description: "Raj Shamani and Aman Dhattarwal on stage, 10,000+ footfall, and 40+ cultural and 30+ technical events." },
       { numeral: "IV", year: "2024", title: "E-Summit 2024", description: "Another 10,000+ footfall, with Nikhil D’Souza performing and 70+ events across two tracks." },
@@ -47,15 +47,16 @@ const home = {
     ],
   },
   startups: {
-    kicker: "VENTURES",
-    title: "Incubated at RVCE",
+    kicker: "WHERE VENTURES START",
+    title: "Build it with E-Cell",
+    metaLabel: "NEXT",
     items: [
-      { name: "[Startup one]", sector: "Fintech", stat: "₹[0]Cr", blurb: "[One line on the problem it solves and for whom.]", founded: "Batch [20XX]" },
-      { name: "[Startup two]", sector: "Health", stat: "[00]K users", blurb: "[One line on the problem it solves and for whom.]", founded: "Batch [20XX]" },
-      { name: "[Startup three]", sector: "Climate", stat: "₹[0]Cr", blurb: "[One line on the problem it solves and for whom.]", founded: "Batch [20XX]" },
-      { name: "[Startup four]", sector: "Edtech", stat: "[00] schools", blurb: "[One line on the problem it solves and for whom.]", founded: "Batch [20XX]" },
-      { name: "[Startup five]", sector: "Deeptech", stat: "[0] patents", blurb: "[One line on the problem it solves and for whom.]", founded: "Batch [20XX]" },
-      { name: "[Startup six]", sector: "Mobility", stat: "₹[0]Cr", blurb: "[One line on the problem it solves and for whom.]", founded: "Batch [20XX]" },
+      { name: "Business Marathon", sector: "Overnight sprint", stat: "Overnight", blurb: "The flagship event: teams tackle problems in global development and design sustainable solutions, guided by experts.", founded: "E-Summit ’27" },
+      { name: "Startup Saga", sector: "Pitch competition", stat: "Pitch", blurb: "Pitch an innovative business idea, network with industry leaders and get real entrepreneurial feedback.", founded: "E-Summit ’27" },
+      { name: "Overnight Hackathon", sector: "24-hour build", stat: "24 hrs", blurb: "Build software or a prototype in 24 hours, solo or in a team, and ship under pressure.", founded: "E-Summit ’27" },
+      { name: "TRADEVERSE", sector: "Trading league", stat: "Live", blurb: "Real-time market simulations, solo or in teams: execute trades and grow a portfolio, guided by industry experts.", founded: "E-Summit ’27" },
+      { name: "SCALE Access Accelerator", sector: "One-day accelerator", stat: "60 sec", blurb: "With SCALE Access Network: six challenges that take you from a problem to a 60-second pitch. No idea needed.", founded: "Next edition soon" },
+      { name: "Hult Prize", sector: "Global competition", stat: "Global", blurb: "Pitch a sustainable, high-impact venture to seasoned judges. Campus winners go on to the global Hult Prize.", founded: "Campus round 2027" },
     ],
   },
   speakers: {

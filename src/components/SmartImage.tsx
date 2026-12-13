@@ -223,7 +223,7 @@ function Designed({ fallback, variant, alt, instagram }: { fallback: Fallback; v
   }
   if (fallback.kind === "wordmark") {
     return (
-      <span {...label} className="absolute inset-0 flex items-center justify-center bg-panel px-3 text-center">
+      <span {...label} className="absolute inset-0 flex items-center justify-center bg-panel px-[10%] text-center">
         <span aria-hidden="true" className="line-clamp-2 break-words font-display text-[clamp(18px,2.2vw,28px)] leading-none tracking-[0.04em] text-cream">
           {fallback.name.replace(/^\[|\]$/g, "")}
         </span>

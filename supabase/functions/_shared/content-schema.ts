@@ -135,6 +135,8 @@ export const homeSchema = z.object({
   startups: z.object({
     kicker: text,
     title: text,
+    // The label over each card's `founded` line, e.g. FOUNDED for startups or NEXT for programmes.
+    metaLabel: text.default("FOUNDED"),
     items: z
       .array(z.object({ name: text, sector: text, stat: text, blurb: long, founded: text, media }))
       .min(1)
