@@ -35,5 +35,5 @@ operatorFunction<FormData>({ need: "write", multipart: true, page: (f) => f.get(
   const { error } = await admin.storage.from("content-images").upload(path, clean, { contentType: target.type, upsert: false });
   if (error) throw new Error(`upload failed: ${error.message}`);
   await rpc("op_audit", { ...actor, p_action: "image.uploaded", p_target: path, p_details: { alt } });
-  return { url: `${Deno.env.get("SUPABASE_URL")}/functions/v1/image/${path}`, alt };
+  return { assetId: path, url: `${Deno.env.get("SUPABASE_URL")}/functions/v1/image/${path}`, alt };
 });

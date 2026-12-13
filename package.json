@@ -11,6 +11,7 @@
     "test": "node --test \"src/**/*.test.ts\" \"supabase/functions/_shared/*.test.ts\"",
     "preview": "vite preview",
     "test:db": "node scripts/test-db.mjs",
+    "test:media": "npx deno test -A --config supabase/functions/deno.json supabase/functions/_shared/media-pipeline.deno-test.ts",
     "check:functions": "npx deno check --config supabase/functions/deno.json supabase/functions/*/index.ts",
     "test:e2e": "playwright test",
     "demo": "node scripts/demo.mjs"
